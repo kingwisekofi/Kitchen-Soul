@@ -1,1658 +1,1549 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kitchen Soul | Authentic Ghanaian Meals Tailored to Your Budget</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-
-  <!-- Firebase v10 Compat SDKs (Runs directly on GitHub Pages without build tools) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            soul: {
-              charcoal: '#1C1917',
-              green: '#143D29',
-              greenLight: '#1E563B',
-              gold: '#D97706',
-              goldLight: '#FEF3C7',
-              terracotta: '#B84A27',
-              cream: '#FAF7F2',
-              sand: '#F2ECE1',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focused Wise Ventures | Innovate. Strategize. Thrive.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#070D19',
+                            900: '#0B1325',
+                            800: '#111C35',
+                            700: '#1B2A4A',
+                        },
+                        teal: {
+                            400: '#2DD4BF',
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                        }
+                    }
+                }
             }
-          }
         }
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
       }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #FAF7F2;
-      color: #1C1917;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .font-display {
-      font-family: 'Playfair Display', serif;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F2ECE1;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    .option-card {
-      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .option-card:active {
-      transform: scale(0.98);
-    }
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-up {
-      animation: fadeSlideUp 0.25s ease-out forwards;
-    }
-  </style>
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        html { scroll-behavior: smooth; }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-stone-900">
+<body id="top" class="bg-navy-900 text-gray-100 min-h-screen flex flex-col font-sans">
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Top Referral Banner (Shown automatically if URL has ?ref=Name) -->
-  <div id="referralWelcomeBanner" class="hidden bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600 text-white px-4 py-2.5 text-center text-xs sm:text-sm font-medium shadow-sm">
-    <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-      <span>🎉 Welcome to <strong>Kitchen Soul</strong>! Referred by <strong id="referrerBadgeName" class="underline decoration-white/60">a Friend</strong>. Enjoy custom-budget authentic meals!</span>
-    </div>
-  </div>
-
-  <!-- Main Header -->
-  <header class="sticky top-0 z-40 bg-soul-charcoal text-white shadow-md border-b border-stone-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('storefront')">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-soul-terracotta/30 border border-amber-400/40 flex items-center justify-center text-xl sm:text-2xl shadow-inner">
-          🍲
+    <!-- Top Utility Announcement Bar -->
+    <div class="bg-navy-950 border-b border-navy-800 text-xs text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center space-x-1.5 text-teal-400 font-medium">
+                <span>⚡</span>
+                <span>Fast & Reliable MoMo Cash-in/Out & Express Delivery Available</span>
+            </div>
+            <div class="font-semibold text-white">
+                Call/WhatsApp: <a href="https://wa.me/97333481914" target="_blank" class="text-teal-400 hover:underline">+973 33481914</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-1 text-gray-400">
+                <svg class="w-3.5 h-3.5 text-teal-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                <span>Store Locations: Gbetsiley / Accra Branch</span>
+            </div>
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-amber-50 leading-none">Kitchen Soul</h1>
-            <!-- Live Cloud Sync Status Badge -->
-            <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
-              <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-              <span id="cloudSyncText">Connecting...</span>
-            </span>
-          </div>
-          <p class="text-[11px] sm:text-xs text-stone-300 flex items-center gap-1 mt-0.5">
-            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Gbetsiley Pure Oil • <a href="tel:0249758678" class="underline hover:text-amber-300">0249758678</a></span>
-          </p>
-        </div>
-      </div>
-
-      <!-- Navigation & Action Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <!-- Refer a Friend Button -->
-        <button onclick="openReferralModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-stone-950 font-semibold text-xs sm:text-sm shadow-sm transition">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span class="hidden md:inline">Refer a Friend</span>
-          <span class="md:hidden">Share</span>
-        </button>
-
-        <!-- Client Order Tracker Button -->
-        <button onclick="openTrackerModal()" id="trackerHeaderBtn" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition" title="Track My Orders">
-          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-          </svg>
-          <span class="hidden sm:inline">My Orders</span>
-          <span id="myOrdersBadge" class="hidden px-1.5 py-0.2 bg-amber-400 text-stone-950 rounded-full text-[10px] font-bold">0</span>
-        </button>
-
-        <!-- Vendor Dashboard Toggle -->
-        <button onclick="handleVendorToggle()" id="vendorNavBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-soul-terracotta/90 hover:bg-soul-terracotta text-white font-medium text-xs sm:text-sm border border-orange-400/30 transition">
-          <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span id="vendorNavText">Kitchen Login</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 1: CLIENT ORDERING STOREFRONT                                    -->
-  <!-- ===================================================================== -->
-  <main id="storefrontView" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
-
-    <!-- Hero Banner -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-soul-charcoal via-[#2B1D16] to-soul-terracotta text-white p-6 sm:p-8 shadow-lg">
-      <div class="relative z-10 max-w-2xl space-y-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold">
-          <span>🇬🇭 Homemade Goodness • Gbetsiley Pure Oil</span>
-        </div>
-        <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight text-white">
-          Tell Us Your Craving &amp; Your Budget — <span class="text-amber-400">We Cook to Match!</span>
-        </h2>
-        <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
-          Orders start from <strong>100 GH₵</strong>. Pick your Fufu, Omo Tuo, Banku, or rich Ghanaian stews, choose your favorite proteins, and we will portion generously to match your budget!
-        </p>
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="#orderBuilderSection" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow transition">
-            <span>Start Building Meal</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-          <a href="https://wa.me/233249758678?text=Hello%20Kitchen%20Soul!%20I%20would%20like%20to%20make%20an%20inquiry%20about%20food%20orders." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
-            <span>Chat on WhatsApp</span>
-          </a>
-        </div>
-      </div>
-      <!-- Decorative culinary motif -->
-      <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-amber-500/15 border border-amber-300/20 items-center justify-center text-7xl select-none">
-        🍛
-      </div>
-    </section>
-
-    <!-- Main 2-Column Interactive Layout -->
-    <div id="orderBuilderSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left Column (7 cols): Menu & Meal Customizer -->
-      <div class="lg:col-span-7 space-y-6">
-
-        <!-- Step 1: Choose Category -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Step 1 of 3</span>
-              <h3 class="text-lg sm:text-xl font-bold text-stone-900">Choose Your Meal Category</h3>
-            </div>
-            <span class="text-xs text-stone-600 bg-soul-sand px-2.5 py-1 rounded-full font-medium">Freshly Prepared</span>
-          </div>
-
-          <!-- Category Tabs -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="selectCategory('fufu_omotuo')" id="tab-fufu_omotuo" class="category-tab p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-1.5">
-              <span class="text-2xl">🍲</span>
-              <div>
-                <div class="font-bold text-xs sm:text-sm leading-snug">Fufu / Omo Tuo</div>
-                <div class="text-[11px] opacity-80 hidden sm:block">5 Rich Soups</div>
-              </div>
-            </button>
-
-            <button type="button" onclick="selectCategory('stews')" id="tab-stews" class="category-tab p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-1.5">
-              <span class="text-2xl">🥘</span>
-              <div>
-                <div class="font-bold text-xs sm:text-sm leading-snug">Assorted Stews</div>
-                <div class="text-[11px] opacity-80 hidden sm:block">7 Classic Stews</div>
-              </div>
-            </button>
-
-            <button type="button" onclick="selectCategory('banku')" id="tab-banku" class="category-tab p-3 sm:p-4 rounded-2xl border-2 text-left transition flex flex-col justify-between gap-1.5">
-              <span class="text-2xl">🐟</span>
-              <div>
-                <div class="font-bold text-xs sm:text-sm leading-snug">Banku Specials</div>
-                <div class="text-[11px] opacity-80 hidden sm:block">Tilapia or Okro</div>
-              </div>
-            </button>
-          </div>
-
-          <!-- Dynamic Category Configuration Container -->
-          <div id="categoryOptionsContainer" class="pt-2 space-y-5 animate-fade-up">
-            <!-- Rendered dynamically via JS -->
-          </div>
-        </div>
-
-        <!-- Step 2: Protein Selection & Custom Notes -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80 space-y-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Step 2 of 3</span>
-            <h3 class="text-lg sm:text-xl font-bold text-stone-900">Select Proteins &amp; Preferences</h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Tap one or more proteins—we will portion them generously to fit your budget!</p>
-          </div>
-
-          <div id="proteinGrid" class="flex flex-wrap gap-2">
-            <!-- Protein chips rendered by JS -->
-          </div>
-
-          <!-- Spice Level Quick Selector -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Pepper / Spice Preference</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setSpiceLevel('Mild Pepper')" id="spice-Mild Pepper" class="spice-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition">Mild Pepper</button>
-              <button type="button" onclick="setSpiceLevel('Medium Hot')" id="spice-Medium Hot" class="spice-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition">🌶️ Medium Hot</button>
-              <button type="button" onclick="setSpiceLevel('Extra Hot Pepper')" id="spice-Extra Hot Pepper" class="spice-btn py-2 px-2.5 rounded-xl border text-xs font-semibold transition">🔥🔥 Extra Hot</button>
-            </div>
-          </div>
-
-          <div class="pt-1">
-            <label for="customNotes" class="block text-xs font-semibold text-stone-700 mb-1.5">Special Instructions / Extra Protein Request (Optional)</label>
-            <textarea id="customNotes" rows="2" placeholder="E.g., Soft fufu, plenty wele & crab, less oil..." class="w-full rounded-2xl border border-stone-300 bg-stone-50/70 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-soul-terracotta focus:bg-white focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20 transition"></textarea>
-          </div>
-        </div>
-
-        <!-- Satisfied Customer Referral Promo Card -->
-        <div class="rounded-3xl bg-gradient-to-r from-amber-100 via-orange-50 to-amber-100 border border-amber-300/80 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 uppercase tracking-wide">
-              <span>💛 Love Kitchen Soul?</span>
-            </div>
-            <h4 class="font-bold text-stone-900 text-base">Share Our Menu &amp; Refer a Friend!</h4>
-            <p class="text-xs text-stone-700 leading-relaxed">
-              Satisfied with our service? Generate your personal referral link and share with friends &amp; coworkers around Gbetsiley.
-            </p>
-          </div>
-          <button type="button" onclick="openReferralModal()" class="shrink-0 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition text-center">
-            Get Referral Link →
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Right Column (5 cols): Budget Entry, Delivery Details & Dual Checkout -->
-      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-stone-200/90 space-y-5">
-
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Step 3 of 3</span>
-            <h3 class="text-lg sm:text-xl font-bold text-stone-900">Your Budget &amp; Order Details</h3>
-          </div>
-
-          <!-- Budget Input Section -->
-          <div class="rounded-2xl bg-soul-cream border border-amber-300/80 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="budgetAmount" class="text-sm font-bold text-stone-900">Your Meal Budget (GH₵) <span class="text-red-600">*</span></label>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-200 text-amber-950">Min. 100 GH₵</span>
-            </div>
-
-            <!-- Quick Preset Chips (Starting from 100 GH₵) -->
-            <div class="grid grid-cols-5 gap-1.5">
-              <button type="button" onclick="setBudget(100)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵100</button>
-              <button type="button" onclick="setBudget(150)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵150</button>
-              <button type="button" onclick="setBudget(200)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵200</button>
-              <button type="button" onclick="setBudget(300)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵300</button>
-              <button type="button" onclick="setBudget(500)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵500+</button>
-            </div>
-
-            <!-- Custom Amount Input -->
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-extrabold text-stone-700 text-base">₵</span>
-              <input type="number" id="budgetAmount" min="100" step="10" value="100" oninput="updateLiveSummary()" placeholder="100" class="w-full pl-9 pr-16 py-2.5 rounded-xl border-2 border-amber-500 bg-white text-lg font-extrabold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
-              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400">GH₵</span>
-            </div>
-
-            <p id="budgetHelperNote" class="text-[11px] text-stone-600 leading-snug flex items-start gap-1.5">
-              <span class="text-amber-600 font-bold">💡</span>
-              <span>Orders start from <strong>100 GH₵</strong> — tell us your budget and Kitchen Soul portions your meal and proteins generously to match!</span>
-            </p>
-          </div>
-
-          <!-- Customer Info & Fulfillment -->
-          <div class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="clientName" class="block text-xs font-semibold text-stone-700 mb-1">Your Name <span class="text-red-600">*</span></label>
-                <input type="text" id="clientName" placeholder="e.g. Akosua Mensah" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
-              </div>
-              <div>
-                <label for="clientPhone" class="block text-xs font-semibold text-stone-700 mb-1">Phone / WhatsApp <span class="text-red-600">*</span></label>
-                <input type="tel" id="clientPhone" placeholder="e.g. 024XXXXXXX" class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
-              </div>
-            </div>
-
-            <!-- Fulfillment Toggle -->
-            <div>
-              <label class="block text-xs font-semibold text-stone-700 mb-1.5">How would you like to get your food?</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setFulfillment('Delivery')" id="fulfill-Delivery" class="fulfill-btn py-2 px-3 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                  <span>🛵</span> Delivery
-                </button>
-                <button type="button" onclick="setFulfillment('Pickup')" id="fulfill-Pickup" class="fulfill-btn py-2 px-3 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                  <span>🛍️</span> Pickup (Gbetsiley)
-                </button>
-              </div>
-            </div>
-
-            <!-- Delivery Address / Landmark -->
-            <div id="deliveryAddressGroup">
-              <label for="deliveryLocation" class="block text-xs font-semibold text-stone-700 mb-1">Delivery Location / Landmark <span class="text-red-600">*</span></label>
-              <input type="text" id="deliveryLocation" placeholder="e.g. Near Gbetsiley Pure Oil, Community 25 Junction..." class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
-            </div>
-
-            <!-- Optional Referral Tag Input -->
-            <div id="referralInputWrapper">
-              <label for="referralInput" class="block text-xs font-semibold text-stone-700 mb-1">Referred By (Optional)</label>
-              <input type="text" id="referralInput" placeholder="Friend's name if someone referred you" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-soul-terracotta focus:bg-white focus:outline-none" />
-            </div>
-          </div>
-
-          <!-- Live Order Receipt Preview -->
-          <div class="rounded-2xl bg-soul-charcoal text-stone-100 p-4 space-y-2 text-xs">
-            <div class="flex items-center justify-between border-b border-stone-700 pb-2">
-              <span class="font-bold text-amber-400 uppercase tracking-wider text-[11px]">Live Meal Summary</span>
-              <span id="summaryBudgetBadge" class="font-extrabold text-sm text-emerald-400">Budget: ₵100</span>
-            </div>
-            <div id="liveOrderSummaryText" class="space-y-1 text-stone-300 leading-relaxed">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Dual Order Action Buttons -->
-          <div class="space-y-2.5 pt-1">
-            <!-- Primary: Order via WhatsApp -->
-            <button type="button" id="waSubmitBtn" onclick="submitOrder('whatsapp')" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-stone-950 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-              <span>Send Order via WhatsApp</span>
-            </button>
-
-            <!-- Secondary: Send Direct to Kitchen Dashboard -->
-            <button type="button" id="dashSubmitBtn" onclick="submitOrder('dashboard')" class="w-full py-3 px-4 rounded-2xl bg-soul-terracotta hover:bg-[#9E3D1E] active:scale-[0.99] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Submit Directly to Kitchen Dashboard</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- VIEW 2: VENDOR DASHBOARD (OWNER MANAGEMENT PORTAL)                    -->
-  <!-- ===================================================================== -->
-  <section id="vendorDashboardView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
-
-    <!-- Dashboard Top Bar -->
-    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-xs font-bold mb-1">
-          <span>👩‍🍳 Kitchen Soul Owner Portal • Live Firebase Sync</span>
-        </div>
-        <h2 class="font-display text-2xl font-bold text-stone-900">Incoming Orders &amp; Kitchen Queue</h2>
-        <p class="text-xs sm:text-sm text-stone-500">Manage live client budget orders, update cooking progress, or log phone/walk-in requests.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="openWalkInModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm shadow-sm transition">
-          <span>+ Log Phone / Walk-in Order</span>
-        </button>
-        <button onclick="switchView('storefront')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition">
-          <span>← Back to Storefront</span>
-        </button>
-      </div>
     </div>
 
-    <!-- KPI Summary Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Total Orders</span>
-        <div id="kpiTotalOrders" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">0</div>
-        <span class="text-[11px] text-emerald-700 font-medium">All recorded requests</span>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Active / Pending</span>
-        <div id="kpiPendingOrders" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
-        <span class="text-[11px] text-stone-500 font-medium">Needs cooking or delivery</span>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Total Budget Revenue</span>
-        <div id="kpiTotalRevenue" class="text-2xl sm:text-3xl font-extrabold text-soul-green mt-1">₵0</div>
-        <span class="text-[11px] text-stone-500 font-medium">Combined client budgets</span>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Referral Orders</span>
-        <div id="kpiReferralOrders" class="text-2xl sm:text-3xl font-extrabold text-soul-terracotta mt-1">0</div>
-        <span class="text-[11px] text-stone-500 font-medium">Brought by happy clients</span>
-      </div>
-    </div>
-
-    <!-- Filter Bar & Search -->
-    <div class="bg-white rounded-2xl p-3.5 border border-stone-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-        <button onclick="setDashboardFilter('ALL')" data-filter="ALL" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-soul-charcoal text-white transition">All</button>
-        <button onclick="setDashboardFilter('Pending')" data-filter="Pending" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Pending</button>
-        <button onclick="setDashboardFilter('Cooking')" data-filter="Cooking" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cooking</button>
-        <button onclick="setDashboardFilter('Ready / Out')" data-filter="Ready / Out" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Ready / Out</button>
-        <button onclick="setDashboardFilter('Completed')" data-filter="Completed" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Completed</button>
-      </div>
-      <input type="text" id="dashboardSearch" oninput="renderDashboardOrders()" placeholder="Search client name, meal, or ID..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-soul-terracotta focus:outline-none sm:w-64" />
-    </div>
-
-    <!-- Orders List Container -->
-    <div id="dashboardOrdersList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- Rendered dynamically -->
-    </div>
-
-  </section>
-
-  <!-- Footer -->
-  <footer class="mt-12 bg-soul-charcoal text-stone-400 py-8 px-4 border-t border-stone-800">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="text-center sm:text-left">
-        <p class="text-white font-bold text-sm">Kitchen Soul Catering • Gbetsiley Pure Oil</p>
-        <p class="mt-0.5">Authentic Fufu, Omo Tuo, Banku &amp; Ghanaian Stews cooked to your budget (from 100 GH₵).</p>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="tel:0249758678" class="hover:text-amber-400 font-semibold">📞 0249758678</a>
-        <button onclick="openReferralModal()" class="hover:text-amber-400 font-semibold">🎁 Refer &amp; Share</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: REFERRAL & SHARE LINK GENERATOR                              -->
-  <!-- ===================================================================== -->
-  <div id="referralModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Spread the Taste</span>
-          <h3 class="font-display text-xl font-bold text-stone-900">Share Kitchen Soul with Friends</h3>
-        </div>
-        <button onclick="closeModal('referralModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-        Satisfied with your meal from <strong>Kitchen Soul (Gbetsiley Pure Oil)</strong>? Enter your name below to create your personal referral link so we know you sent your friend!
-      </p>
-
-      <div>
-        <label for="referrerNameInput" class="block text-xs font-semibold text-stone-700 mb-1">Your Name (for Referral Tag)</label>
-        <input type="text" id="referrerNameInput" oninput="updateReferralLinkPreview()" placeholder="e.g. Kwame Boateng" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none" />
-      </div>
-
-      <div class="rounded-2xl bg-stone-100 p-3 space-y-1.5 border border-stone-200">
-        <span class="text-[11px] font-bold text-stone-500 uppercase">Your Shareable Link</span>
-        <input type="text" id="generatedReferralUrl" readonly class="w-full bg-white rounded-lg border border-stone-300 px-2.5 py-2 text-xs text-stone-700 font-mono select-all" />
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-        <button type="button" onclick="shareReferralOnWhatsApp()" class="py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-stone-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition">
-          <span>Share on WhatsApp</span>
-        </button>
-        <button type="button" onclick="copyReferralLink()" class="py-3 px-4 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition">
-          <span>Copy Referral Link</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: CLIENT ORDER TRACKER / CONFIRMATION MODAL                    -->
-  <!-- ===================================================================== -->
-  <div id="trackerModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-4 max-h-[88vh] flex flex-col animate-fade-up">
-      <div class="flex items-start justify-between shrink-0">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Live Status</span>
-          <h3 class="font-display text-xl font-bold text-stone-900">Your Kitchen Soul Orders</h3>
-        </div>
-        <button onclick="closeModal('trackerModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div id="clientOrdersContainer" class="flex-1 overflow-y-auto space-y-3 pr-1">
-        <!-- Populated dynamically -->
-      </div>
-
-      <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2 shrink-0">
-        <button onclick="closeModal('trackerModal'); openReferralModal();" class="text-xs font-bold text-amber-700 hover:underline">
-          🎁 Love our service? Refer a friend!
-        </button>
-        <button onclick="closeModal('trackerModal')" class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: VENDOR PIN AUTH MODAL                                        -->
-  <!-- ===================================================================== -->
-  <div id="vendorPinModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Owner Access</span>
-          <h3 class="font-display text-xl font-bold text-stone-900">Kitchen Dashboard Login</h3>
-        </div>
-        <button onclick="closeModal('vendorPinModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <p class="text-xs text-stone-600">
-        Enter the Kitchen Soul owner PIN to manage orders. <br/>
-        <span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">Owner PIN: 1234</span>
-      </p>
-
-      <div>
-        <input type="password" id="vendorPinInput" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyVendorPin()" class="w-full text-center tracking-[0.5em] text-2xl font-bold rounded-xl border-2 border-stone-300 py-3 focus:border-soul-terracotta focus:outline-none" />
-      </div>
-
-      <button type="button" onclick="verifyVendorPin()" class="w-full py-3 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white font-bold text-sm transition">
-        Unlock Dashboard
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: VENDOR MANUAL WALK-IN / PHONE ORDER MODAL                    -->
-  <!-- ===================================================================== -->
-  <div id="walkInModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 max-h-[90vh] overflow-y-auto animate-fade-up">
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Manual Entry</span>
-          <h3 class="font-display text-xl font-bold text-stone-900">Log Phone / Walk-In Order</h3>
-        </div>
-        <button onclick="closeModal('walkInModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Client Name *</label>
-            <input type="text" id="walkInName" placeholder="Customer name" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Phone Number *</label>
-            <input type="tel" id="walkInPhone" placeholder="024XXXXXXX" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Meal Combo Description *</label>
-          <input type="text" id="walkInMeal" placeholder="e.g. Fufu + Abunubunu + Goat Meat & Snails" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Agreed Budget (GH₵) *</label>
-            <input type="number" id="walkInBudget" min="100" step="10" value="100" placeholder="100" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-bold" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Fulfillment</label>
-            <select id="walkInFulfillment" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-white">
-              <option value="Pickup (Gbetsiley Pure Oil)">Pickup</option>
-              <option value="Delivery">Delivery</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Location / Notes</label>
-          <input type="text" id="walkInNotes" placeholder="Landmark or spice preference" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
-        </div>
-      </div>
-
-      <button type="button" onclick="saveWalkInOrder()" class="w-full py-3 rounded-xl bg-soul-terracotta hover:bg-[#9E3D1E] text-white font-bold text-sm transition">
-        Add Order to Live Queue
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION & FIREBASE REALTIME SYNC LOGIC                 -->
-  <!-- ===================================================================== -->
-  <script>
-    // -----------------------------------------------------------------------
-    // 1. FIREBASE CONFIGURATION & INITIALIZATION
-    // -----------------------------------------------------------------------
-    const firebaseConfig = {
-      apiKey: "AIzaSyC1uEzE7RgIB9xdTZQZNA3Ur-CgkF82A_M",
-      authDomain: "kitchen-soul.firebaseapp.com",
-      databaseURL: "https://kitchen-soul-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "kitchen-soul",
-      storageBucket: "kitchen-soul.firebasestorage.app",
-      messagingSenderId: "960076794336",
-      appId: "1:960076794336:web:57827828530eca1b4f4385"
-    };
-
-    let firebaseDb = null;
-    let ordersRef = null;
-    let isFirebaseConnected = false;
-
-    // -----------------------------------------------------------------------
-    // 2. BUSINESS & MENU CONFIGURATION
-    // -----------------------------------------------------------------------
-    const KITCHEN_PHONE_LOCAL = '0249758678';
-    const KITCHEN_PHONE_INTL = '233249758678';
-    const KITCHEN_LOCATION = 'Gbetsiley Pure Oil';
-    const MIN_ORDER_BUDGET = 100;
-    const STORAGE_KEY_ORDERS = 'kitchen_soul_orders_cache_v3';
-    const STORAGE_KEY_MY_IDS = 'kitchen_soul_my_order_ids_v3';
-    const VENDOR_PIN = '1234';
-
-    const MENU_DATA = {
-      fufu_omotuo: {
-        title: 'Fufu or Omo Tuo',
-        bases: ['Fufu', 'Omo Tuo (Rice Balls)'],
-        soups: [
-          { name: 'Light Soup', desc: 'Aromatic spiced tomato & herb broth' },
-          { name: 'Groundnut Soup', desc: 'Rich, creamy roasted peanut soup' },
-          { name: 'Abunubunu', desc: 'Traditional cocoyam leaves (kontomire) green soup' },
-          { name: 'Nkatekonto', desc: 'Velvety groundnut & cocoyam leaves blend' },
-          { name: 'Palm Nut Soup', desc: 'Authentic rich Abenkwan palm fruit soup' }
-        ],
-        proteins: [
-          'Goat Meat', 'Chicken', 'Beef', 'Dry Fish', 'Tilapia', 'Snails', 'Wele', 'Assorted Meat'
-        ]
-      },
-      stews: {
-        title: 'Assorted Ghanaian Stews',
-        stews: [
-          { name: 'Gravy Stew', desc: 'Savory seasoned meat/fish gravy' },
-          { name: 'Garden Eggs Stew', desc: 'Smoky mashed garden eggs with smoked fish' },
-          { name: 'Egg Stew', desc: 'Fluffy spiced tomato & egg sauce' },
-          { name: 'Vegetable Stew', desc: 'Fresh garden veggies sautéed in rich sauce' },
-          { name: 'Tomato Stew', desc: 'Classic slow-simmered Ghanaian red stew' },
-          { name: 'Palava Sauce', desc: 'Kontomire & agushie (melon seed) stew' },
-          { name: 'Okro Stew', desc: 'Richly seasoned chunky okro stew' }
-        ],
-        sides: ['Plain Boiled Rice', 'Boiled Yam', 'Ripe Plantain (Ampesi)', 'Banku', 'Kenkey', 'Stew Only (No Side)'],
-        proteins: [
-          'Chicken', 'Beef', 'Dry Fish', 'Tilapia', 'Wele', 'Assorted Meat', 'Boiled/Fried Egg'
-        ]
-      },
-      banku: {
-        title: 'Banku Specials',
-        combos: [
-          { name: 'Banku with Hot Pepper & Tilapia', desc: 'Freshly grilled tilapia, shito, fresh ground pepper & onions' },
-          { name: 'Banku with Okro Stew / Okro Soup', desc: 'Slippery, rich okro soup/stew loaded with assorted proteins' }
-        ],
-        proteins: [
-          'Tilapia', 'Crab', 'Wele', 'Beef', 'Goat Meat', 'Dry Fish', 'Assorted Meat'
-        ]
-      }
-    };
-
-    // -----------------------------------------------------------------------
-    // 3. APPLICATION STATE
-    // -----------------------------------------------------------------------
-    let state = {
-      category: 'fufu_omotuo',
-      selectedBase: 'Fufu',
-      selectedSoups: ['Abunubunu'],
-      selectedStew: 'Palava Sauce',
-      selectedSide: 'Plain Boiled Rice',
-      selectedBankuCombo: 'Banku with Hot Pepper & Tilapia',
-      selectedProteins: ['Goat Meat'],
-      spiceLevel: 'Medium Hot',
-      budget: 100,
-      fulfillment: 'Delivery',
-      referralCode: '',
-      isVendorUnlocked: false,
-      dashboardFilter: 'ALL',
-      liveOrders: []
-    };
-
-    // -----------------------------------------------------------------------
-    // 4. INITIALIZATION & FIREBASE REALTIME LISTENERS
-    // -----------------------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      // Load cached orders immediately for zero-lag startup
-      state.liveOrders = getLocalCachedOrders();
-
-      initFirebaseSync();
-      detectUrlReferral();
-      selectCategory('fufu_omotuo');
-      setSpiceLevel('Medium Hot');
-      setFulfillment('Delivery');
-      updateMyOrdersBadge();
-      updateReferralLinkPreview();
-    });
-
-    function initFirebaseSync() {
-      try {
-        if (typeof firebase === 'undefined') {
-          throw new Error('Firebase SDK not loaded');
-        }
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        firebaseDb = firebase.database();
-        ordersRef = firebaseDb.ref('kitchenSoulOrders');
-
-        // Monitor connection status
-        firebaseDb.ref('.info/connected').on('value', (snap) => {
-          isFirebaseConnected = snap.val() === true;
-          updateCloudBadge(isFirebaseConnected);
-        });
-
-        // Listen for real-time order updates across all clients
-        ordersRef.on('value', (snapshot) => {
-          const val = snapshot.val();
-          if (val) {
-            const parsed = Object.keys(val).map(key => ({
-              ...val[key],
-              id: val[key].id || key,
-              proteins: Array.isArray(val[key].proteins) ? val[key].proteins : ['As Specified']
-            }));
-            // Sort newest first
-            parsed.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-            state.liveOrders = parsed;
-          } else {
-            state.liveOrders = [];
-          }
-
-          // Keep localStorage cache synchronized as offline backup
-          localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
-
-          // Refresh any open views/modals dynamically
-          updateMyOrdersBadge();
-          if (!document.getElementById('vendorDashboardView').classList.contains('hidden')) {
-            renderDashboardOrders();
-          }
-          if (!document.getElementById('trackerModal').classList.contains('hidden')) {
-            renderClientTrackerList();
-          }
-        }, (error) => {
-          console.error('Firebase read error:', error);
-          updateCloudBadge(false);
-        });
-      } catch (err) {
-        console.warn('Running with local storage fallback:', err);
-        updateCloudBadge(false);
-      }
-    }
-
-    function updateCloudBadge(connected) {
-      const badge = document.getElementById('cloudSyncBadge');
-      const dot = document.getElementById('cloudSyncDot');
-      const text = document.getElementById('cloudSyncText');
-      if (!badge || !dot || !text) return;
-
-      if (connected) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-        text.textContent = 'Live Cloud Sync';
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30';
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-        text.textContent = 'Offline Backup Mode';
-      }
-    }
-
-    function detectUrlReferral() {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get('ref');
-      if (ref && ref.trim().length > 0) {
-        const cleanRef = ref.trim();
-        state.referralCode = cleanRef;
-        document.getElementById('referrerBadgeName').textContent = cleanRef;
-        document.getElementById('referralWelcomeBanner').classList.remove('hidden');
-        document.getElementById('referralInput').value = cleanRef;
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // 5. STOREFRONT MENU BUILDER LOGIC
-    // -----------------------------------------------------------------------
-    function selectCategory(catKey) {
-      state.category = catKey;
-
-      document.querySelectorAll('.category-tab').forEach(btn => {
-        btn.classList.remove('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-xs');
-        btn.classList.add('border-stone-200', 'bg-stone-50/50', 'text-stone-600', 'hover:border-stone-300');
-      });
-      const activeTab = document.getElementById(`tab-${catKey}`);
-      if (activeTab) {
-        activeTab.classList.remove('border-stone-200', 'bg-stone-50/50', 'text-stone-600', 'hover:border-stone-300');
-        activeTab.classList.add('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-xs');
-      }
-
-      if (catKey === 'fufu_omotuo') {
-        state.selectedProteins = ['Goat Meat'];
-      } else if (catKey === 'stews') {
-        state.selectedProteins = ['Chicken'];
-      } else if (catKey === 'banku') {
-        state.selectedProteins = ['Tilapia'];
-      }
-
-      renderCategoryOptions();
-      renderProteinChips();
-      updateLiveSummary();
-    }
-
-    function renderCategoryOptions() {
-      const container = document.getElementById('categoryOptionsContainer');
-      const cat = state.category;
-
-      if (cat === 'fufu_omotuo') {
-        const data = MENU_DATA.fufu_omotuo;
-        container.innerHTML = `
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">1. Choose Swallow Base</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              ${data.bases.map(base => `
-                <button type="button" onclick="setBase('${base}')"
-                  class="option-card p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center justify-between ${state.selectedBase === base ? 'border-soul-charcoal bg-soul-charcoal text-white shadow-xs' : 'border-stone-200 bg-white text-stone-800 hover:border-amber-400'}">
-                  <span>${base}</span>
-                  <span>${state.selectedBase === base ? '✓' : ''}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <label class="block text-xs font-bold uppercase tracking-wide text-stone-500">2. Choose Your Soup(s) (Select one or more)</label>
-              <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">${state.selectedSoups.length} selected</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${data.soups.map(soup => {
-                const active = state.selectedSoups.includes(soup.name);
-                return `
-                  <button type="button" onclick="toggleSoup('${soup.name.replace(/'/g, "\\'")}')"
-                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold text-sm text-stone-900">${soup.name}</span>
-                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
-                    </div>
-                    <p class="text-[11px] text-stone-500 mt-1">${soup.desc}</p>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      } else if (cat === 'stews') {
-        const data = MENU_DATA.stews;
-        container.innerHTML = `
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">1. Choose Your Stew</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${data.stews.map(stew => {
-                const active = state.selectedStew === stew.name;
-                return `
-                  <button type="button" onclick="setStew('${stew.name}')"
-                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold text-sm text-stone-900">${stew.name}</span>
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
-                    </div>
-                    <p class="text-[11px] text-stone-500 mt-1">${stew.desc}</p>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">2. Pair With (Optional Side)</label>
-            <div class="grid grid-cols-2 gap-2">
-              ${data.sides.map(side => {
-                const active = state.selectedSide === side;
-                return `
-                  <button type="button" onclick="setSide('${side}')"
-                    class="option-card p-2.5 rounded-xl border-2 text-xs font-bold text-left flex items-center justify-between ${active ? 'border-soul-charcoal bg-soul-charcoal text-white' : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'}">
-                    <span>${side}</span>
-                    <span>${active ? '✓' : ''}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      } else if (cat === 'banku') {
-        const data = MENU_DATA.banku;
-        container.innerHTML = `
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">Choose Banku Combination</label>
-            <div class="grid grid-cols-1 gap-2.5">
-              ${data.combos.map(combo => {
-                const active = state.selectedBankuCombo === combo.name;
-                return `
-                  <button type="button" onclick="setBankuCombo('${combo.name}')"
-                    class="option-card p-4 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
-                    <div class="flex items-center justify-between">
-                      <span class="font-bold text-sm sm:text-base text-stone-900">${combo.name}</span>
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
-                    </div>
-                    <p class="text-xs text-stone-600 mt-1">${combo.desc}</p>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    function renderProteinChips() {
-      const grid = document.getElementById('proteinGrid');
-      const proteins = MENU_DATA[state.category].proteins;
-      grid.innerHTML = proteins.map(protein => {
-        const isSelected = state.selectedProteins.includes(protein);
-        return `
-          <button type="button" onclick="toggleProtein('${protein.replace(/'/g, "\\'")}')"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${isSelected ? 'bg-soul-terracotta text-white border-soul-terracotta shadow-xs' : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'}">
-            <span>${isSelected ? '✓' : '+'}</span>
-            <span>${protein}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setBase(base) {
-      state.selectedBase = base;
-      renderCategoryOptions();
-      updateLiveSummary();
-    }
-
-    function toggleSoup(soup) {
-      const idx = state.selectedSoups.indexOf(soup);
-      if (idx > -1) {
-        if (state.selectedSoups.length > 1) {
-          state.selectedSoups.splice(idx, 1);
-        } else {
-          showToast('Please keep at least one soup selected.', 'info');
-          return;
-        }
-      } else {
-        state.selectedSoups.push(soup);
-      }
-      renderCategoryOptions();
-      updateLiveSummary();
-    }
-
-    function setStew(stew) {
-      state.selectedStew = stew;
-      renderCategoryOptions();
-      updateLiveSummary();
-    }
-
-    function setSide(side) {
-      state.selectedSide = side;
-      renderCategoryOptions();
-      updateLiveSummary();
-    }
-
-    function setBankuCombo(combo) {
-      state.selectedBankuCombo = combo;
-      renderCategoryOptions();
-      updateLiveSummary();
-    }
-
-    function setSpiceLevel(level) {
-      state.spiceLevel = level;
-      ['Mild Pepper', 'Medium Hot', 'Extra Hot Pepper'].forEach(lvl => {
-        const btn = document.getElementById(`spice-${lvl}`);
-        if (!btn) return;
-        if (lvl === level) {
-          btn.classList.add('border-soul-charcoal', 'bg-soul-charcoal', 'text-white');
-          btn.classList.remove('border-stone-200', 'bg-stone-50', 'text-stone-700');
-        } else {
-          btn.classList.remove('border-soul-charcoal', 'bg-soul-charcoal', 'text-white');
-          btn.classList.add('border-stone-200', 'bg-stone-50', 'text-stone-700');
-        }
-      });
-      updateLiveSummary();
-    }
-
-    function toggleProtein(protein) {
-      const idx = state.selectedProteins.indexOf(protein);
-      if (idx > -1) {
-        if (state.selectedProteins.length > 1) {
-          state.selectedProteins.splice(idx, 1);
-        } else {
-          showToast('Please keep at least one protein choice selected.', 'info');
-        }
-      } else {
-        state.selectedProteins.push(protein);
-      }
-      renderProteinChips();
-      updateLiveSummary();
-    }
-
-    function setBudget(amount) {
-      document.getElementById('budgetAmount').value = amount;
-      updateLiveSummary();
-    }
-
-    function setFulfillment(mode) {
-      state.fulfillment = mode;
-      ['Delivery', 'Pickup'].forEach(m => {
-        const btn = document.getElementById(`fulfill-${m}`);
-        if (m === mode) {
-          btn.classList.add('border-soul-terracotta', 'bg-amber-50', 'text-soul-charcoal');
-          btn.classList.remove('border-stone-200', 'bg-white', 'text-stone-600');
-        } else {
-          btn.classList.remove('border-soul-terracotta', 'bg-amber-50', 'text-soul-charcoal');
-          btn.classList.add('border-stone-200', 'bg-white', 'text-stone-600');
-        }
-      });
-
-      const addrGroup = document.getElementById('deliveryAddressGroup');
-      if (mode === 'Pickup') {
-        addrGroup.classList.add('hidden');
-      } else {
-        addrGroup.classList.remove('hidden');
-      }
-      updateLiveSummary();
-    }
-
-    function getCurrentMealDescription() {
-      if (state.category === 'fufu_omotuo') {
-        const soupsJoined = state.selectedSoups.length > 0 ? state.selectedSoups.join(' + ') : 'Light Soup';
-        return `${state.selectedBase} with ${soupsJoined}`;
-      } else if (state.category === 'stews') {
-        return state.selectedSide === 'Stew Only (No Side)'
-          ? `${state.selectedStew} (Stew Only)`
-          : `${state.selectedStew} + ${state.selectedSide}`;
-      } else {
-        return state.selectedBankuCombo;
-      }
-    }
-
-    function updateLiveSummary() {
-      const budgetInput = document.getElementById('budgetAmount');
-      const helperNote = document.getElementById('budgetHelperNote');
-      const rawBudget = parseFloat(budgetInput.value) || 0;
-      state.budget = rawBudget;
-
-      document.getElementById('summaryBudgetBadge').textContent = `Budget: ₵${rawBudget}`;
-      const mealDesc = getCurrentMealDescription();
-      const proteinsText = state.selectedProteins.join(', ');
-      const fulfillText = state.fulfillment === 'Pickup' ? 'Pickup at Gbetsiley Pure Oil' : 'Delivery';
-
-      if (rawBudget < MIN_ORDER_BUDGET) {
-        budgetInput.classList.remove('border-amber-500');
-        budgetInput.classList.add('border-red-500');
-        helperNote.innerHTML = `<span class="text-red-600 font-bold">⚠️</span> <span class="text-red-700 font-semibold">Minimum order budget is <strong>100 GH₵</strong>. Please increase your budget to at least ₵100.</span>`;
-      } else {
-        budgetInput.classList.remove('border-red-500');
-        budgetInput.classList.add('border-amber-500');
-        helperNote.innerHTML = `<span class="text-amber-600 font-bold">💡</span> <span>Orders start from <strong>100 GH₵</strong> — tell us your budget and Kitchen Soul portions your meal and proteins generously to match!</span>`;
-      }
-
-      document.getElementById('liveOrderSummaryText').innerHTML = `
-        <p><strong class="text-white">Meal:</strong> ${mealDesc}</p>
-        <p><strong class="text-white">Proteins:</strong> ${proteinsText}</p>
-        <p><strong class="text-white">Spice:</strong> ${state.spiceLevel} • <strong class="text-white">Method:</strong> ${fulfillText}</p>
-      `;
-    }
-
-    // -----------------------------------------------------------------------
-    // 6. DUAL ORDER SUBMISSION (FIREBASE REALTIME DB + WHATSAPP)
-    // -----------------------------------------------------------------------
-    async function submitOrder(channel) {
-      const budget = parseFloat(document.getElementById('budgetAmount').value);
-      const clientName = document.getElementById('clientName').value.trim();
-      const clientPhone = document.getElementById('clientPhone').value.trim();
-      const deliveryLoc = document.getElementById('deliveryLocation').value.trim();
-      const customNotes = document.getElementById('customNotes').value.trim();
-      const referral = document.getElementById('referralInput').value.trim();
-
-      if (!budget || isNaN(budget) || budget < MIN_ORDER_BUDGET) {
-        showToast('Minimum order budget is 100 GH₵. Please enter ₵100 or more.', 'error');
-        document.getElementById('budgetAmount').focus();
-        return;
-      }
-      if (!clientName) {
-        showToast('Please enter your name so Kitchen Soul can address your order.', 'error');
-        document.getElementById('clientName').focus();
-        return;
-      }
-      if (!clientPhone) {
-        showToast('Please enter your phone/WhatsApp number.', 'error');
-        document.getElementById('clientPhone').focus();
-        return;
-      }
-      if (state.fulfillment === 'Delivery' && !deliveryLoc) {
-        showToast('Please enter your delivery location or nearest landmark.', 'error');
-        document.getElementById('deliveryLocation').focus();
-        return;
-      }
-      if (state.category === 'fufu_omotuo' && (!state.selectedSoups || state.selectedSoups.length === 0)) {
-        showToast('Please select at least one soup for your Fufu / Omo Tuo order.', 'error');
-        return;
-      }
-
-      const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
-      const mealSummary = getCurrentMealDescription();
-      const locationText = state.fulfillment === 'Pickup' ? 'Pickup at Gbetsiley Pure Oil' : deliveryLoc;
-      const combinedNotes = [state.spiceLevel, customNotes].filter(Boolean).join(' • ');
-
-      const newOrder = {
-        id: orderId,
-        createdAt: new Date().toISOString(),
-        clientName,
-        clientPhone,
-        categoryLabel: MENU_DATA[state.category].title,
-        mealSummary,
-        soups: state.category === 'fufu_omotuo' ? [...state.selectedSoups] : [],
-        proteins: [...state.selectedProteins],
-        spiceLevel: state.spiceLevel,
-        notes: combinedNotes,
-        budget,
-        fulfillment: state.fulfillment,
-        location: locationText,
-        referral,
-        source: channel === 'whatsapp' ? 'WhatsApp + Dashboard' : 'Direct Dashboard',
-        status: 'Pending'
-      };
-
-      // Write to Firebase Realtime Database ('kitchenSoulOrders') with localStorage fallback
-      await persistOrderToCloudAndLocal(newOrder);
-
-      // Save order ID to this browser's "My Orders" tracker
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
-      myIds.unshift(orderId);
-      localStorage.setItem(STORAGE_KEY_MY_IDS, JSON.stringify(myIds));
-      updateMyOrdersBadge();
-
-      if (channel === 'whatsapp') {
-        const waMessage = [
-          `🍲 *NEW ORDER - KITCHEN SOUL*`,
-          `*Order ID:* ${orderId}`,
-          `*Customer:* ${clientName} (${clientPhone})`,
-          `*Meal:* ${mealSummary}`,
-          `*Proteins:* ${newOrder.proteins.join(', ')}`,
-          `*Spice:* ${state.spiceLevel}`,
-          `*Client Budget:* GHS ₵${budget}`,
-          `*Fulfillment:* ${state.fulfillment} (${locationText})`,
-          customNotes ? `*Notes:* ${customNotes}` : null,
-          referral ? `*Referred By:* ${referral} 🎉` : null,
-          ``,
-          `Please confirm my order & portion details. Thank you!`
-        ].filter(Boolean).join('\n');
-
-        const waUrl = `https://wa.me/${KITCHEN_PHONE_INTL}?text=${encodeURIComponent(waMessage)}`;
-        showToast(`Order ${orderId} synced! Opening WhatsApp...`, 'success');
-        window.open(waUrl, '_blank', 'noopener');
-      } else {
-        showToast(`Order ${orderId} sent directly to Kitchen Soul's live dashboard!`, 'success');
-        openTrackerModal();
-      }
-    }
-
-    async function persistOrderToCloudAndLocal(orderObj) {
-      // Update local state & cache immediately
-      const localOrders = getLocalCachedOrders();
-      localOrders.unshift(orderObj);
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(localOrders));
-      state.liveOrders = localOrders;
-
-      // Sync to Firebase Realtime Database under kitchenSoulOrders/<orderId>
-      if (ordersRef) {
-        try {
-          await ordersRef.child(orderObj.id).set(orderObj);
-        } catch (err) {
-          console.error('Firebase write failed, kept in local cache:', err);
-          showToast('Saved locally (will sync when connection resumes).', 'info');
-        }
-      }
-    }
-
-    function getLocalCachedOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function getAllOrders() {
-      return state.liveOrders.length > 0 ? state.liveOrders : getLocalCachedOrders();
-    }
-
-    function updateMyOrdersBadge() {
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
-      const badge = document.getElementById('myOrdersBadge');
-      if (myIds.length > 0) {
-        badge.textContent = myIds.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // 7. CLIENT ORDER TRACKER MODAL
-    // -----------------------------------------------------------------------
-    function openTrackerModal() {
-      renderClientTrackerList();
-      document.getElementById('trackerModal').classList.remove('hidden');
-    }
-
-    function renderClientTrackerList() {
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
-      const allOrders = getAllOrders();
-      const myOrders = allOrders.filter(o => myIds.includes(o.id));
-      const container = document.getElementById('clientOrdersContainer');
-
-      if (myOrders.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 px-4 space-y-2">
-            <div class="text-4xl">🍽️</div>
-            <p class="font-bold text-stone-800 text-sm">No orders placed from this device yet</p>
-            <p class="text-xs text-stone-500">Build your custom budget meal (from 100 GH₵) and submit it to track its cooking progress live!</p>
-          </div>
-        `;
-      } else {
-        container.innerHTML = myOrders.map(order => {
-          const statusColor = getStatusBadgeClasses(order.status);
-          const followUpText = encodeURIComponent(`Hello Kitchen Soul! Checking up on my order ${order.id} (${order.mealSummary} - Budget ₵${order.budget}).`);
-          return `
-            <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-stone-900">${order.id} • <span class="text-soul-green">₵${order.budget}</span></span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${order.status}</span>
-              </div>
-              <p class="text-sm font-bold text-stone-900">${order.mealSummary}</p>
-              <p class="text-xs text-stone-600">Proteins: ${order.proteins.join(', ')}</p>
-              <p class="text-[11px] text-stone-500">${order.fulfillment}: ${order.location}</p>
-              <div class="pt-1 flex items-center justify-between">
-                <span class="text-[11px] text-stone-400">${formatTimeAgo(order.createdAt)}</span>
-                <a href="https://wa.me/${KITCHEN_PHONE_INTL}?text=${followUpText}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 hover:underline">
-                  Follow up on WhatsApp →
-                </a>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    // -----------------------------------------------------------------------
-    // 8. REFERRAL LINK GENERATOR & SHARING
-    // -----------------------------------------------------------------------
-    function openReferralModal() {
-      const savedName = document.getElementById('clientName').value.trim();
-      const refInput = document.getElementById('referrerNameInput');
-      if (savedName && !refInput.value) {
-        refInput.value = savedName;
-      }
-      updateReferralLinkPreview();
-      document.getElementById('referralModal').classList.remove('hidden');
-    }
-
-    function updateReferralLinkPreview() {
-      const baseUrl = window.location.href.split('?')[0];
-      const name = document.getElementById('referrerNameInput').value.trim();
-      const finalUrl = name ? `${baseUrl}?ref=${encodeURIComponent(name)}` : baseUrl;
-      document.getElementById('generatedReferralUrl').value = finalUrl;
-    }
-
-    function copyReferralLink() {
-      const input = document.getElementById('generatedReferralUrl');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('Referral link copied! Paste & share with your friends.', 'success');
-      } catch (err) {
-        showToast('Press Ctrl+C / Cmd+C to copy the link.', 'info');
-      }
-    }
-
-    function shareReferralOnWhatsApp() {
-      const link = document.getElementById('generatedReferralUrl').value;
-      const name = document.getElementById('referrerNameInput').value.trim();
-      const intro = name ? `Hey! ${name} here 🍲.` : `Hey! 🍲`;
-      const msg = `${intro} If you're around Gbetsiley Pure Oil and craving authentic Fufu, Omo Tuo, Banku & Tilapia, or homemade Ghanaian stews cooked to match YOUR budget (starting from 100 GH₵), order from *Kitchen Soul*!\n\nTap my link to pick your meal & budget:\n${link}\n\nOr WhatsApp/Call: 0249758678`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
-
-    // -----------------------------------------------------------------------
-    // 9. VENDOR DASHBOARD & AUTHENTICATION
-    // -----------------------------------------------------------------------
-    function handleVendorToggle() {
-      const dashView = document.getElementById('vendorDashboardView');
-      if (!dashView.classList.contains('hidden')) {
-        switchView('storefront');
-        return;
-      }
-
-      if (state.isVendorUnlocked) {
-        switchView('dashboard');
-      } else {
-        document.getElementById('vendorPinInput').value = '';
-        document.getElementById('vendorPinModal').classList.remove('hidden');
-        setTimeout(() => document.getElementById('vendorPinInput').focus(), 100);
-      }
-    }
-
-    function verifyVendorPin() {
-      const entered = document.getElementById('vendorPinInput').value.trim();
-      if (entered === VENDOR_PIN) {
-        state.isVendorUnlocked = true;
-        closeModal('vendorPinModal');
-        switchView('dashboard');
-        showToast('Welcome back to Kitchen Soul Dashboard!', 'success');
-      } else {
-        showToast('Incorrect PIN. Use 1234', 'error');
-      }
-    }
-
-    function switchView(target) {
-      const storeView = document.getElementById('storefrontView');
-      const dashView = document.getElementById('vendorDashboardView');
-      const navText = document.getElementById('vendorNavText');
-
-      if (target === 'dashboard') {
-        storeView.classList.add('hidden');
-        dashView.classList.remove('hidden');
-        navText.textContent = 'Storefront';
-        renderDashboardOrders();
-      } else {
-        dashView.classList.add('hidden');
-        storeView.classList.remove('hidden');
-        navText.textContent = state.isVendorUnlocked ? 'Dashboard' : 'Kitchen Login';
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function setDashboardFilter(filter) {
-      state.dashboardFilter = filter;
-      document.querySelectorAll('.dash-filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.classList.add('bg-soul-charcoal', 'text-white');
-          btn.classList.remove('bg-stone-100', 'text-stone-700');
-        } else {
-          btn.classList.remove('bg-soul-charcoal', 'text-white');
-          btn.classList.add('bg-stone-100', 'text-stone-700');
-        }
-      });
-      renderDashboardOrders();
-    }
-
-    function renderDashboardOrders() {
-      const orders = getAllOrders();
-      const search = (document.getElementById('dashboardSearch').value || '').toLowerCase();
-
-      // Update KPIs
-      const totalOrders = orders.length;
-      const pendingCount = orders.filter(o => o.status === 'Pending' || o.status === 'Cooking').length;
-      const totalRevenue = orders.reduce((acc, o) => acc + (Number(o.budget) || 0), 0);
-      const referralCount = orders.filter(o => o.referral && o.referral.trim() !== '').length;
-
-      document.getElementById('kpiTotalOrders').textContent = totalOrders;
-      document.getElementById('kpiPendingOrders').textContent = pendingCount;
-      document.getElementById('kpiTotalRevenue').textContent = `₵${totalRevenue.toLocaleString()}`;
-      document.getElementById('kpiReferralOrders').textContent = referralCount;
-
-      // Filter Orders
-      const filtered = orders.filter(o => {
-        const matchesStatus = state.dashboardFilter === 'ALL' || o.status === state.dashboardFilter;
-        const matchesQuery =
-          (o.clientName || '').toLowerCase().includes(search) ||
-          (o.mealSummary || '').toLowerCase().includes(search) ||
-          (o.id || '').toLowerCase().includes(search) ||
-          (o.clientPhone || '').includes(search);
-        return matchesStatus && matchesQuery;
-      });
-
-      const listContainer = document.getElementById('dashboardOrdersList');
-      if (filtered.length === 0) {
-        listContainer.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-stone-200 space-y-2">
-            <div class="text-4xl">📋</div>
-            <p class="font-bold text-stone-800">No orders in this view yet</p>
-            <p class="text-xs text-stone-500">New orders submitted by customers or logged manually will appear here automatically in real time.</p>
-          </div>
-        `;
-        return;
-      }
-
-      listContainer.innerHTML = filtered.map(order => {
-        const badgeClass = getStatusBadgeClasses(order.status);
-        const intlClientPhone = formatGhanaPhoneForWa(order.clientPhone || '');
-        const statusMsg = encodeURIComponent(
-          `Hello ${order.clientName}! Your Kitchen Soul order (${order.id}: ${order.mealSummary} - Budget ₵${order.budget}) is currently *${order.status}*. Thank you for ordering from Kitchen Soul!`
-        );
-
-        return `
-          <div class="bg-white rounded-3xl p-5 border border-stone-200/90 shadow-xs flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <!-- Card Header -->
-              <div class="flex items-start justify-between gap-2">
+    <!-- Main Navigation Header -->
+    <header class="bg-navy-900/95 backdrop-blur-md border-b border-navy-800 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center space-x-3 shrink-0">
+                <img src="https://i.ibb.co/zVkpGmLM/LOGO2.jpg" alt="Focused Wise Ventures Logo" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-teal-400/40">
                 <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-extrabold text-xs px-2 py-0.5 rounded-md bg-soul-charcoal text-white">${order.id}</span>
-                    <span class="text-xs text-stone-400 font-medium">${formatTimeAgo(order.createdAt)}</span>
-                    ${order.referral ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🎁 Ref: ${order.referral}</span>` : ''}
-                  </div>
-                  <h4 class="font-bold text-base text-stone-900 mt-1.5">${order.clientName} • <a href="tel:${order.clientPhone}" class="text-soul-terracotta underline">${order.clientPhone}</a></h4>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase leading-tight">
+                        FOCUSED WISE <span class="text-teal-400">VENTURES</span>
+                    </h1>
+                    <p class="text-[10px] tracking-[0.2em] text-teal-400/90 font-semibold uppercase">INNOVATE. STRATEGIZE. THRIVE.</p>
                 </div>
-                <div class="text-right shrink-0">
-                  <span class="block text-[10px] uppercase font-bold text-stone-400">Budget</span>
-                  <span class="text-lg font-extrabold text-soul-green">₵${order.budget}</span>
+            </a>
+
+            <nav class="hidden xl:flex items-center space-x-5 text-sm font-medium text-gray-300">
+                <a href="#top" onclick="filterCatalog('all')" class="flex items-center space-x-1.5 text-teal-400 hover:text-teal-300 transition"><span>🏠</span><span>Home</span></a>
+                <a href="#momo-section" class="flex items-center space-x-1.5 hover:text-teal-400 transition"><span>📱</span><span>MoMo & Pay</span></a>
+                <a href="#store-catalog" onclick="filterCatalog('frozen')" class="flex items-center space-x-1.5 hover:text-teal-400 transition"><span>❄️</span><span>Frozen Foods</span></a>
+                <a href="#store-catalog" onclick="filterCatalog('apparel')" class="flex items-center space-x-1.5 hover:text-teal-400 transition"><span>👕</span><span>Apparel</span></a>
+                <a href="#store-catalog" onclick="filterCatalog('general')" class="flex items-center space-x-1.5 hover:text-teal-400 transition"><span>💼</span><span>General Services</span></a>
+            </nav>
+
+            <div class="flex items-center space-x-3 flex-grow sm:flex-grow-0 justify-end">
+                <div class="relative hidden sm:block w-48 md:w-60">
+                    <input type="text" id="catalog-search" onkeyup="renderCatalog()" placeholder="Search foods, apparel..." class="w-full bg-navy-800 border border-navy-700 rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-teal-500 transition">
+                    <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
-              </div>
-
-              <!-- Meal Details Box -->
-              <div class="rounded-2xl bg-soul-cream p-3.5 border border-stone-200/70 space-y-1 text-xs">
-                <p class="font-bold text-sm text-stone-900">${order.mealSummary}</p>
-                <p class="text-stone-700"><strong>Proteins:</strong> ${(order.proteins || []).join(', ')}</p>
-                <p class="text-stone-700"><strong>${order.fulfillment}:</strong> ${order.location}</p>
-                ${order.notes ? `<p class="text-soul-terracotta font-medium pt-0.5">📝 "${order.notes}"</p>` : ''}
-              </div>
-            </div>
-
-            <!-- Card Footer Controls -->
-            <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${order.status}</span>
-                <select onchange="updateOrderStatus('${order.id}', this.value)" aria-label="Change order status"
-                  class="rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 focus:border-soul-terracotta focus:outline-none">
-                  <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                  <option value="Cooking" ${order.status === 'Cooking' ? 'selected' : ''}>Cooking</option>
-                  <option value="Ready / Out" ${order.status === 'Ready / Out' ? 'selected' : ''}>Ready / Out</option>
-                  <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
-                </select>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                <a href="https://wa.me/${intlClientPhone}?text=${statusMsg}" target="_blank" rel="noopener"
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-emerald-950 font-bold text-xs transition">
-                  <span>WhatsApp Client</span>
-                </a>
-                <button onclick="deleteOrder('${order.id}')" title="Remove Order" class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <button onclick="scrollToCart()" aria-label="Jump to Shopping Cart" class="lg:hidden relative bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white p-2.5 rounded-xl shadow-lg flex items-center space-x-2 transition">
+                    <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span id="cart-badge-mobile" class="absolute -top-2 -right-2 bg-teal-500 text-navy-950 text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
                 </button>
-              </div>
             </div>
-          </div>
-        `;
-      }).join('');
-    }
+        </div>
+    </header>
 
-    async function updateOrderStatus(orderId, newStatus) {
-      // Update locally immediately
-      const idx = state.liveOrders.findIndex(o => o.id === orderId);
-      if (idx > -1) {
-        state.liveOrders[idx].status = newStatus;
-        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
-        renderDashboardOrders();
-      }
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-800 to-teal-900/80 border border-teal-500/20 p-8 sm:p-12 lg:p-14 mb-10 shadow-2xl">
+            <svg class="hidden md:block absolute right-8 bottom-0 w-72 h-72 text-teal-400/10 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-block text-[11px] uppercase tracking-widest text-teal-400 font-bold bg-teal-950/90 px-3.5 py-1.5 rounded-full border border-teal-500/30 mb-5">YOUR ALL-IN-ONE MULTI-SERVICE ENTERPRISE</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">Innovative Services.<br><span class="text-teal-400">Strategize & Thrive.</span></h2>
+                <p class="text-sm sm:text-base text-gray-300 mt-4 leading-relaxed">Welcome to <strong class="text-white">Focused Wise Ventures</strong>. From instant Mobile Money financial transactions to premium vacuum-sealed frozen meats, custom fashion apparel, and digital printing solutions.</p>
+                <div class="flex flex-wrap items-center gap-4 mt-8">
+                    <a href="#store-catalog" onclick="filterCatalog('frozen')" class="inline-flex items-center space-x-2 bg-teal-500 hover:bg-teal-400 text-navy-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition"><span>🛒</span><span>Shop Frozen Meat</span></a>
+                    <a href="#momo-section" class="inline-flex items-center space-x-2 bg-navy-900/80 hover:bg-navy-800 text-white font-semibold px-6 py-3.5 rounded-xl border border-navy-600 transition"><span>🧮</span><span>MoMo Rates & Pay</span></a>
+                </div>
+            </div>
+        </div>
 
-      // Sync status change to Firebase Realtime Database
-      if (ordersRef) {
-        try {
-          await ordersRef.child(orderId).update({ status: newStatus });
-          showToast(`Order ${orderId} synced to "${newStatus}"`, 'success');
-        } catch (err) {
-          console.error('Firebase status update failed:', err);
-          showToast(`Updated locally to "${newStatus}"`, 'info');
+        <!-- Mobile Search Bar -->
+        <div class="sm:hidden mb-6">
+            <input type="text" id="catalog-search-mobile" onkeyup="syncSearch(this.value)" placeholder="Search frozen foods, apparel, services..." class="w-full bg-navy-800 border border-navy-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-teal-500">
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="store-catalog" class="scroll-mt-24 flex items-center justify-between flex-wrap gap-4 mb-6">
+            <div class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="filterCatalog('all')" id="tab-all" class="cat-tab px-5 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap bg-teal-500 text-navy-950 shadow-md transition">All Products</button>
+                <button onclick="filterCatalog('frozen')" id="tab-frozen" class="cat-tab px-5 py-2.5 rounded-xl font-medium text-sm whitespace-nowrap bg-navy-800 text-gray-300 hover:bg-navy-700 border border-navy-700 transition">❄️ Frozen Foods</button>
+                <button onclick="filterCatalog('apparel')" id="tab-apparel" class="cat-tab px-5 py-2.5 rounded-xl font-medium text-sm whitespace-nowrap bg-navy-800 text-gray-300 hover:bg-navy-700 border border-navy-700 transition">👕 Apparel & Wear</button>
+                <button onclick="filterCatalog('general')" id="tab-general" class="cat-tab px-5 py-2.5 rounded-xl font-medium text-sm whitespace-nowrap bg-navy-800 text-gray-300 hover:bg-navy-700 border border-navy-700 transition">💼 General & Tech</button>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="text-[11px] bg-teal-950 text-teal-400 px-2.5 py-1 rounded-full border border-teal-500/20">● Live Stock Sync</span>
+                <p id="catalog-count" class="text-xs text-gray-400 font-medium"></p>
+            </div>
+        </div>
+
+        <!-- Catalog & Permanent Cart Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
+            <div class="lg:col-span-8">
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Cart Section -->
+            <div id="shopping-cart-section" class="scroll-mt-24 lg:col-span-4 lg:sticky lg:top-28">
+                <div class="bg-navy-800 border border-navy-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+                    <div class="p-5 bg-navy-900 border-b border-navy-700 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            <h3 class="text-lg font-bold text-white">Your Shopping Cart</h3>
+                        </div>
+                        <span id="cart-badge" class="bg-teal-500 text-navy-950 text-xs font-extrabold px-2.5 py-1 rounded-full">0 items</span>
+                    </div>
+
+                    <div id="cart-items-container" class="max-h-60 overflow-y-auto p-5 space-y-4 divide-y divide-navy-700/50"></div>
+
+                    <div class="p-5 bg-navy-900 border-t border-navy-700 space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">Select Delivery Location / Hub</label>
+                            <select id="delivery-location" onchange="updateCartTotals()" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-teal-500">
+                                <option value="0">Store Pickup / Gbetsiley Direct (GH₵ 0.00)</option>
+                                <option value="15">Ashaiman Environs (GH₵ 15.00)</option>
+                                <option value="25">Tema Central & Community Areas (GH₵ 25.00)</option>
+                                <option value="35">Spintex / East Legon (GH₵ 35.00)</option>
+                                <option value="50">Greater Accra Environs (GH₵ 50.00)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">When to Receive Order?</label>
+                            <select id="delivery-availability" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3.5 py-2 text-white text-sm focus:outline-none focus:border-teal-500">
+                                <option value="As soon as possible (Express)">⚡ As soon as possible (Express)</option>
+                                <option value="Morning Delivery (8:00 AM - 12:00 PM)">🌅 Morning (8:00 AM - 12:00 PM)</option>
+                                <option value="Afternoon Delivery (1:00 PM - 5:00 PM)">☀️ Afternoon (1:00 PM - 5:00 PM)</option>
+                                <option value="Evening Delivery (5:00 PM - 8:00 PM)">🌙 Evening (5:00 PM - 8:00 PM)</option>
+                                <option value="Scheduled for Tomorrow">📅 Scheduled for Tomorrow</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-1 text-sm pt-1 border-t border-navy-800">
+                            <div class="flex justify-between text-gray-300"><span>Subtotal</span><span id="cart-subtotal" class="font-semibold text-white">GH₵ 0.00</span></div>
+                            <div class="flex justify-between text-gray-300"><span>Delivery Fee</span><span id="cart-delivery-fee" class="font-semibold text-white">GH₵ 0.00</span></div>
+                            <div class="flex justify-between text-base font-extrabold text-white pt-1 border-t border-navy-700"><span>Grand Total</span><span id="cart-grand-total" class="text-teal-400">GH₵ 0.00</span></div>
+                        </div>
+
+                        <div class="space-y-2 pt-1">
+                            <input type="text" id="customer-name" placeholder="Your Full Name" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                            <input type="tel" id="customer-phone" placeholder="Phone / WhatsApp Number (e.g. 024...)" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                            <div class="flex gap-2">
+                                <input type="text" id="customer-address" placeholder="Delivery Address / Landmark" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-teal-500">
+                                <button type="button" onclick="getGPSLocation()" title="Use GPS" class="bg-teal-600 hover:bg-teal-500 text-white px-3 rounded-xl font-bold flex items-center justify-center shrink-0">📍</button>
+                            </div>
+                            <p id="gps-status" class="text-[11px] text-teal-400 pl-1"></p>
+                        </div>
+
+                        <button onclick="openReceiptModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 transition">
+                            <span>📄 Review Itemized Receipt</span>
+                        </button>
+
+                        <!-- Call & Follow-Up Support Buttons inside Shopping Cart -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="tel:+97333481914" class="bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white font-bold py-2.5 px-2 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition">
+                                <span>📞 Call Support</span>
+                            </a>
+                            <a href="https://wa.me/97333481914?text=Hello%20Focused%2C%20I%20would%20like%20to%20send%20a%20follow-up%20message%20regarding%20my%20order." target="_blank" class="bg-navy-800 hover:bg-navy-700 border border-teal-500/30 text-teal-400 font-bold py-2.5 px-2 rounded-xl text-xs flex items-center justify-center space-x-1.5 transition">
+                                <span>💬 Send Follow-Up</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MoMo Calculator -->
+        <div id="momo-section" class="scroll-mt-24 bg-navy-800 border border-navy-700 rounded-3xl p-6 sm:p-10 mb-16 shadow-xl">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-6">
+                    <span class="text-xs uppercase tracking-widest text-teal-400 font-semibold bg-teal-950/60 px-3 py-1 rounded-full border border-teal-500/20">Financial Services</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-3">Mobile Money & Cash-Out Fee Calculator</h3>
+                </div>
+                <div class="space-y-4 bg-navy-900 p-5 sm:p-6 rounded-2xl border border-navy-700">
+                    <input type="number" id="momo-amount" placeholder="Enter amount e.g. 500" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white text-lg font-bold focus:outline-none focus:border-teal-500" oninput="calculateMoMo()">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <select id="momo-type" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white text-sm" onchange="calculateMoMo()">
+                            <option value="transfer">Money Transfer</option>
+                            <option value="cashout">Cash Out (Withdrawal)</option>
+                            <option value="merchant">Merchant Payment</option>
+                        </select>
+                        <select id="momo-network" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white text-sm" onchange="calculateMoMo()">
+                            <option value="mtn">MTN MoMo</option>
+                            <option value="telecel">Telecel Cash</option>
+                            <option value="at">AT Cash (AirtelTigo)</option>
+                        </select>
+                    </div>
+                    <div class="mt-4 p-4 rounded-xl bg-navy-800 border border-teal-500/30 flex justify-between items-center">
+                        <div><p class="text-xs text-gray-400 uppercase">Estimated Fee</p><p id="momo-fee-result" class="text-xl font-extrabold text-teal-400">GH₵ 0.00</p></div>
+                        <div class="text-right"><p class="text-xs text-gray-400 uppercase">Total Payable</p><p id="momo-total-result" class="text-xl font-extrabold text-white">GH₵ 0.00</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-black/85 backdrop-blur-sm" onclick="closeReceiptModal()"></div>
+        <div class="flex items-center justify-center min-h-screen p-4 relative z-10">
+            <div class="bg-navy-950 border border-amber-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-gray-100">
+                <div class="text-center pb-5 border-b border-navy-800 relative">
+                    <button onclick="closeReceiptModal()" class="absolute right-0 top-0 text-gray-400 hover:text-white p-2 rounded-lg bg-navy-900">✕</button>
+                    <span class="inline-block bg-amber-500/20 text-amber-400 text-xs font-extrabold px-3.5 py-1 rounded-full border border-amber-500/30 mb-2 uppercase tracking-wider">📄 Review Itemized Receipt</span>
+                    <h3 class="text-xl font-extrabold uppercase text-white">FOCUSED WISE VENTURES</h3>
+                    <p class="text-xs text-teal-400 mt-1">Order Draft <span id="receipt-draft-id" class="font-mono font-bold"></span></p>
+                </div>
+                <div class="py-4 space-y-2 text-xs border-b border-navy-800">
+                    <div class="flex justify-between"><span class="text-gray-400">Customer:</span><span id="receipt-customer-name" class="font-bold text-white"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Phone:</span><span id="receipt-customer-phone" class="font-bold text-white"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Delivery Zone:</span><span id="receipt-zone" class="font-medium text-teal-400 text-right"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Address / GPS:</span><span id="receipt-address" class="font-medium text-white max-w-[220px] truncate"></span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Availability:</span><span id="receipt-availability" class="font-medium text-amber-400 text-right"></span></div>
+                </div>
+                <div class="py-4 border-b border-navy-800"><div id="receipt-items-list" class="space-y-2.5 max-h-44 overflow-y-auto pr-1"></div></div>
+                <div class="py-4 space-y-2 text-sm border-b border-navy-800">
+                    <div class="flex justify-between text-gray-300"><span>Subtotal</span><span id="receipt-subtotal" class="font-semibold text-white"></span></div>
+                    <div class="flex justify-between text-gray-300"><span>Delivery Fee</span><span id="receipt-delivery-fee" class="font-semibold text-white"></span></div>
+                    <div class="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-navy-800"><span>TOTAL</span><span id="receipt-grand-total" class="text-amber-400 font-mono"></span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-4">
+                    <button onclick="closeReceiptModal()" class="bg-rose-950/40 border border-rose-500/30 text-rose-300 font-bold py-3 rounded-xl text-xs">Cancel / Edit</button>
+                    <button onclick="confirmOrderWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-xs shadow-lg">✓ Confirm & Send Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Quick WhatsApp Inquiry Button -->
+    <a href="https://wa.me/97333481914?text=Hello%20Focused%2C%20I%20would%20like%20to%20make%20an%20inquiry" target="_blank" title="Chat with us on WhatsApp" class="fixed bottom-6 right-5 z-30 bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-2xl border border-emerald-400/30 flex items-center justify-center transition transform hover:scale-105">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+    </a>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleAdminModal()"></div>
+        <div class="flex items-center justify-center min-h-screen p-4 relative z-10">
+            <div class="bg-navy-800 border border-navy-700 rounded-2xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl relative">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-navy-700 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Live Cloud Store, Fleet & HR Payroll Manager</h3>
+                        <p class="text-xs text-teal-400">Inventory, Door-to-Door Riders, Staff Onboarding & Monthly Payroll Sync</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="pos.html" target="_blank" class="text-xs bg-teal-500 text-navy-950 font-extrabold px-3 py-1.5 rounded-lg shadow">🧾 Open POS Terminal ↗</a>
+                        <button id="install-app-btn" onclick="installPWAApp()" class="hidden text-xs bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold px-3 py-1.5 rounded-lg shadow transition">📱 Install App</button>
+                        <a href="https://i.ibb.co/zVkpGmLM/LOGO2.jpg" download="FWV_Logo.jpg" target="_blank" class="text-xs bg-navy-900 text-teal-400 border border-teal-500/30 font-bold px-3 py-1.5 rounded-lg">📥 Logo</a>
+                        <button id="admin-lock-btn" onclick="lockAdmin()" class="hidden text-xs bg-rose-500/20 text-rose-300 px-3 py-1.5 rounded-lg">Lock</button>
+                        <button onclick="toggleAdminModal()" class="text-gray-400 hover:text-white p-2 rounded-lg bg-navy-900">✕</button>
+                    </div>
+                </div>
+
+                <div id="admin-auth-container" class="space-y-4">
+                    <input type="password" id="admin-passcode" onkeyup="if(event.key==='Enter') verifyAdmin()" placeholder="Enter passcode" class="w-full bg-navy-900 border border-navy-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-500">
+                    <button onclick="verifyAdmin()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 rounded-xl shadow-lg">Unlock Admin Dashboard</button>
+                </div>
+
+                <div id="admin-panel-content" class="hidden space-y-5">
+                    <!-- Admin Navigation Tabs -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-700 pb-3">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="switchAdminTab('inventory')" id="adm-tab-inventory" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-500 text-navy-950 shadow">📦 Store Inventory</button>
+                            <button onclick="switchAdminTab('dispatch')" id="adm-tab-dispatch" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-navy-900 text-gray-300 border border-navy-700 hover:border-teal-500/50">🏍️ Daily Rider Dispatch</button>
+                            <button onclick="switchAdminTab('staff')" id="adm-tab-staff" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-navy-900 text-gray-300 border border-navy-700 hover:border-teal-500/50">👥 Staff Onboarding & Awards</button>
+                            <button onclick="switchAdminTab('payroll')" id="adm-tab-payroll" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-navy-900 text-gray-300 border border-navy-700 hover:border-teal-500/50">💵 Monthly Payroll & Bonuses</button>
+                        </div>
+                        <span id="admin-save-status" class="text-xs text-teal-400 font-semibold"></span>
+                    </div>
+
+                    <!-- TAB 1: STORE INVENTORY -->
+                    <div id="adm-view-inventory" class="space-y-6">
+                        <div class="bg-navy-900 p-4 rounded-xl border border-navy-700">
+                            <h4 class="text-sm font-bold text-teal-400 uppercase mb-3">Add New Product & Stock</h4>
+                            <div class="space-y-3">
+                                <input type="text" id="new-prod-name" placeholder="Product Name" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-sm text-white">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <select id="new-prod-cat" class="bg-navy-800 border border-navy-600 rounded-lg px-2 py-2 text-xs text-white">
+                                        <option value="frozen">Frozen</option><option value="apparel">Apparel</option><option value="general">General</option>
+                                    </select>
+                                    <input type="number" id="new-prod-price" placeholder="Price (GH₵)" class="bg-navy-800 border border-navy-600 rounded-lg px-2 py-2 text-xs text-white">
+                                    <input type="number" id="new-prod-stock" placeholder="Qty / Stock" class="bg-navy-800 border border-navy-600 rounded-lg px-2 py-2 text-xs text-white">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="new-prod-unit" placeholder="Unit (kg / pack / pc)" class="bg-navy-800 border border-navy-600 rounded-lg px-2 py-2 text-xs text-white">
+                                    <input type="text" id="new-prod-img" placeholder="ImgBB URL (optional)" class="bg-navy-800 border border-navy-600 rounded-lg px-2 py-2 text-xs text-white">
+                                </div>
+                                <button id="add-prod-btn" onclick="addNewProduct()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-lg text-xs">Add Product</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-300 uppercase mb-2">Manage Inventory, Names & Prices</h4>
+                            <div id="admin-product-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: DAILY RIDER DISPATCH & RECONCILIATION -->
+                    <div id="adm-view-dispatch" class="hidden space-y-6">
+                        <div class="bg-navy-900 p-4 rounded-xl border border-navy-700 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-sm font-bold text-teal-400 uppercase">Dispatch Goods to Rider (Deducts Store Stock)</h4>
+                                <span id="dispatch-preview-val" class="text-xs font-extrabold text-amber-400">Value: GH₵ 0.00</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Select Sales Rider</label>
+                                    <select id="disp-rider-select" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white"></select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Select Product</label>
+                                    <select id="disp-prod-select" onchange="updateDispatchPreview()" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white"></select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Quantity Taken Out</label>
+                                    <input type="number" id="disp-qty" min="1" oninput="updateDispatchPreview()" placeholder="e.g. 10" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+                            <button onclick="dispatchGoodsToRider()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-lg text-xs shadow">🏍️ Assign Stock & Start Daily Route</button>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-bold text-gray-300 uppercase">Active & Recent Rider Dispatches</h4>
+                                <span class="text-[11px] text-gray-400">Close out shifts to record annual sales & shortages</span>
+                            </div>
+                            <div id="admin-dispatch-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: UNIFIED STAFF ONBOARDING & YEAR-END RIDER AWARDS -->
+                    <div id="adm-view-staff" class="hidden space-y-6">
+                        <div class="bg-navy-900 p-4 rounded-xl border border-navy-700 space-y-3">
+                            <h4 class="text-sm font-bold text-teal-400 uppercase">Onboard New Employee (Shop Staff / Sales Rider)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Full Name *</label>
+                                    <input type="text" id="emp-name" placeholder="e.g. Kwame Mensah" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Role / Position *</label>
+                                    <select id="emp-role" onchange="toggleBikeField()" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                        <option value="Sales Rider">🏍️ Sales Rider (Door-to-Door)</option>
+                                        <option value="Shop Attendant / Cashier">🏪 Shop Attendant / Cashier</option>
+                                        <option value="Store Supervisor">📋 Store Supervisor</option>
+                                        <option value="General Staff">💼 General Staff</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Phone / MoMo Number *</label>
+                                    <input type="tel" id="emp-phone" placeholder="e.g. 024XXXXXXX" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Monthly Base Salary (GH₵) *</label>
+                                    <input type="number" id="emp-salary" placeholder="e.g. 1200" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Monthly Allowance (GH₵)</label>
+                                    <input type="number" id="emp-allowance" placeholder="Transport/Data e.g. 150" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                                <div id="emp-bike-wrapper">
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Company Bike ID / Plate</label>
+                                    <input type="text" id="emp-bike" placeholder="e.g. M-26-4410" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Start Date</label>
+                                    <input type="date" id="emp-start-date" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Ghana Card / ID Number</label>
+                                    <input type="text" id="emp-ghana-card" placeholder="GHA-XXXXXXXXX-X" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-gray-400 uppercase block mb-1">Guarantor Name & Contact</label>
+                                    <input type="text" id="emp-guarantor" placeholder="Name - 054XXXXXXX" class="w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-xs text-white">
+                                </div>
+                            </div>
+
+                            <button onclick="onboardNewEmployee()" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-lg text-xs shadow">+ Onboard Employee to Company Roster</button>
+                        </div>
+
+                        <!-- Active Employee Directory -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-sm font-bold text-gray-300 uppercase">Active Company Staff Directory</h4>
+                                <span id="staff-count-badge" class="text-xs text-teal-400 font-semibold">0 Employees</span>
+                            </div>
+                            <div id="employee-directory-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                        </div>
+
+                        <!-- Annual Rider Sales Evaluation & Year-End Award Leaderboard -->
+                        <div class="bg-navy-950 border border-amber-500/30 p-4 rounded-xl space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="text-sm font-bold text-amber-400 uppercase">🏆 Annual Rider Sales Evaluation & Year-End Award</h4>
+                                    <p class="text-[11px] text-gray-400">Ranked by net yearly sales remitted. Adjust award % to calculate year-end bonuses.</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <select id="eval-year-select" onchange="renderStaffAndLeaderboard()" class="bg-navy-800 border border-navy-600 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold"></select>
+                                    <div class="flex items-center bg-navy-800 border border-navy-600 rounded-lg px-2 py-1">
+                                        <span class="text-[10px] text-gray-400 mr-1">Award %:</span>
+                                        <input type="number" id="award-bonus-pct" value="2.5" step="0.5" min="0" max="50" oninput="renderStaffAndLeaderboard()" class="w-12 bg-transparent text-xs text-amber-400 font-extrabold focus:outline-none text-right">
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="annual-leaderboard-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: MONTHLY PAYROLL & BONUSES -->
+                    <div id="adm-view-payroll" class="hidden space-y-5">
+                        <div class="bg-navy-900 p-4 rounded-xl border border-navy-700 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-teal-400 uppercase">Monthly Payroll Run & Bonus Sheet</h4>
+                                <p class="text-[11px] text-gray-400">Formula: Base Salary + Monthly Allowance + Bonus − Advances/Shortages</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label class="text-xs text-gray-300 font-semibold">Pay Month:</label>
+                                <input type="month" id="payroll-month-picker" onchange="renderPayrollSheet()" class="bg-navy-800 border border-navy-600 rounded-lg px-3 py-1.5 text-xs text-white font-bold">
+                            </div>
+                        </div>
+
+                        <!-- Payroll Summary KPI Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                            <div class="bg-navy-900 p-3 rounded-xl border border-navy-700">
+                                <span class="text-gray-400 block">Total Base + Allowances</span>
+                                <strong id="pay-kpi-gross" class="text-white text-base font-extrabold">GH₵ 0.00</strong>
+                            </div>
+                            <div class="bg-navy-900 p-3 rounded-xl border border-navy-700">
+                                <span class="text-gray-400 block">Total Bonuses Awarded</span>
+                                <strong id="pay-kpi-bonus" class="text-amber-400 text-base font-extrabold">GH₵ 0.00</strong>
+                            </div>
+                            <div class="bg-navy-900 p-3 rounded-xl border border-navy-700">
+                                <span class="text-gray-400 block">Advances / Shortages</span>
+                                <strong id="pay-kpi-deduct" class="text-rose-400 text-base font-extrabold">GH₵ 0.00</strong>
+                            </div>
+                            <div class="bg-navy-950 p-3 rounded-xl border border-teal-500/40">
+                                <span class="text-teal-400 block font-semibold">Total Net Payroll Payable</span>
+                                <strong id="pay-kpi-net" class="text-emerald-400 text-base font-extrabold">GH₵ 0.00</strong>
+                            </div>
+                        </div>
+
+                        <div id="payroll-staff-list" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-navy-950 border-t border-navy-800 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div><p class="font-bold text-white">Focused Wise Ventures</p><p class="text-xs text-gray-400 mt-1">General Trading, Frozen Proteins, Apparel & Mobile Money Services.</p></div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleAdminModal()" class="text-xs bg-navy-800 px-3.5 py-2 rounded-lg border border-navy-700 text-teal-400">Admin Dashboard</button>
+                <p class="text-xs text-gray-400">© 2026 All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('install-app-btn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        function installPWAApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        document.getElementById('install-app-btn').classList.add('hidden');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                alert('To install, use your browser menu and select "Install App" or "Add to Home screen".');
+            }
         }
-      } else {
-        showToast(`Order ${orderId} updated to "${newStatus}"`, 'success');
-      }
-    }
 
-    async function deleteOrder(orderId) {
-      state.liveOrders = state.liveOrders.filter(o => o.id !== orderId);
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
-      renderDashboardOrders();
+        const JSONBIN_BIN_ID = '6af6a0fbffd5d16053bdde2c';
+        const JSONBIN_API_KEY = '$2a$10$EQueRDn8UeTLOAxC80QQXO0jpKomw6CVVJNKNvtXamS13ZQqaClpe';
 
-      if (ordersRef) {
-        try {
-          await ordersRef.child(orderId).remove();
-        } catch (err) {
-          console.error('Firebase remove failed:', err);
+        const fallbackProducts = [
+            { id: 'p1', name: 'Fresh Cut Goat Meat', category: 'frozen', price: 65, stockQty: 50, unit: 'per kg', image: '' },
+            { id: 'p2', name: 'Fresh Frozen Tilapia', category: 'frozen', price: 45, stockQty: 40, unit: 'per kg', image: '' },
+            { id: 'p3', name: 'Premium Chicken Wings', category: 'frozen', price: 40, stockQty: 4, unit: 'per kg', image: '' },
+            { id: 'p4', name: 'Sausage Pack (Large)', category: 'frozen', price: 55, stockQty: 25, unit: 'pack', image: '' },
+            { id: 'p5', name: 'Grasscutter (Cleaned)', category: 'frozen', price: 120, stockQty: 0, unit: 'piece', image: '' },
+            { id: 'p6', name: 'Bespoke White Agbada', category: 'apparel', price: 280, stockQty: 10, unit: 'set', image: '' },
+            { id: 'p7', name: 'Nike Snapback Cap', category: 'apparel', price: 60, stockQty: 15, unit: 'piece', image: '' },
+            { id: 'p8', name: 'Genuine Leather Wallet', category: 'apparel', price: 90, stockQty: 3, unit: 'piece', image: '' },
+            { id: 'p9', name: 'MoMo Cash Agent Service', category: 'general', price: 5, stockQty: 999, unit: 'service', image: '' },
+            { id: 'p10', name: 'Document Printing & Lamination', category: 'general', price: 3, stockQty: 500, unit: 'page', image: '' }
+        ];
+
+        function normalizeProducts(list) {
+            return list.map(p => ({
+                ...p,
+                price: Number(p.price) || 0,
+                stockQty: p.stockQty !== undefined ? Number(p.stockQty) : (p.stock === 'out-of-stock' ? 0 : p.stock === 'low-stock' ? 3 : 20)
+            }));
         }
-      }
-      showToast(`Order ${orderId} removed from queue.`, 'info');
-    }
 
-    // -----------------------------------------------------------------------
-    // 10. VENDOR MANUAL WALK-IN / PHONE ORDER MODAL
-    // -----------------------------------------------------------------------
-    function openWalkInModal() {
-      document.getElementById('walkInName').value = '';
-      document.getElementById('walkInPhone').value = '';
-      document.getElementById('walkInMeal').value = '';
-      document.getElementById('walkInBudget').value = '100';
-      document.getElementById('walkInNotes').value = '';
-      document.getElementById('walkInModal').classList.remove('hidden');
-    }
+        let products = normalizeProducts(fallbackProducts);
+        let employees = [];      // Unified staff list (includes Sales Riders + Shop Attendants)
+        let riderLogs = [];      // Daily dispatch & return reconciliation logs
+        let payrollRecords = {}; // Keyed by "YYYY-MM_empId"
+        let cart = [];
+        let currentFilter = 'all';
 
-    async function saveWalkInOrder() {
-      const name = document.getElementById('walkInName').value.trim();
-      const phone = document.getElementById('walkInPhone').value.trim();
-      const meal = document.getElementById('walkInMeal').value.trim();
-      const budget = parseFloat(document.getElementById('walkInBudget').value);
-      const fulfillment = document.getElementById('walkInFulfillment').value;
-      const notes = document.getElementById('walkInNotes').value.trim();
+        document.addEventListener('DOMContentLoaded', () => {
+            const cached = localStorage.getItem('fwv_products');
+            if (cached) {
+                try {
+                    let p = JSON.parse(cached);
+                    if (Array.isArray(p) && p.length > 0) products = normalizeProducts(p);
+                } catch(e) {}
+            }
+            const cachedEmployees = localStorage.getItem('fwv_employees');
+            if (cachedEmployees) {
+                try {
+                    let emp = JSON.parse(cachedEmployees);
+                    if (Array.isArray(emp)) employees = emp;
+                } catch(e) {}
+            }
+            // Migrate any legacy fwv_riders if fwv_employees is empty
+            if (employees.length === 0) {
+                const legacyRiders = localStorage.getItem('fwv_riders');
+                if (legacyRiders) {
+                    try {
+                        let lr = JSON.parse(legacyRiders);
+                        if (Array.isArray(lr) && lr.length > 0) {
+                            employees = lr.map(r => ({
+                                id: r.id,
+                                name: r.name,
+                                role: 'Sales Rider',
+                                phone: r.phone || '',
+                                bikeId: r.bikeId || '',
+                                monthlySalary: Number(r.monthlySalary) || 0,
+                                monthlyAllowance: 0,
+                                ghanaCard: '',
+                                guarantor: '',
+                                startDate: r.joinedDate || new Date().toISOString().split('T')[0],
+                                status: 'active'
+                            }));
+                        }
+                    } catch(e) {}
+                }
+            }
 
-      if (!name || !phone || !meal || !budget) {
-        showToast('Please fill in Client Name, Phone, Meal, and Budget.', 'error');
-        return;
-      }
+            const cachedLogs = localStorage.getItem('fwv_rider_logs');
+            if (cachedLogs) {
+                try {
+                    let l = JSON.parse(cachedLogs);
+                    if (Array.isArray(l)) riderLogs = l;
+                } catch(e) {}
+            }
+            const cachedPayroll = localStorage.getItem('fwv_payroll');
+            if (cachedPayroll) {
+                try {
+                    let pr = JSON.parse(cachedPayroll);
+                    if (pr && typeof pr === 'object') payrollRecords = pr;
+                } catch(e) {}
+            }
+            const savedCart = localStorage.getItem('fwv_cart');
+            if (savedCart) {
+                try {
+                    let c = JSON.parse(savedCart);
+                    if (Array.isArray(c)) cart = c;
+                } catch(e) {}
+            }
 
-      if (budget < MIN_ORDER_BUDGET) {
-        showToast('Minimum order budget is 100 GH₵.', 'error');
-        document.getElementById('walkInBudget').focus();
-        return;
-      }
+            // Set default month picker & start date
+            const now = new Date();
+            const monthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            const monthPicker = document.getElementById('payroll-month-picker');
+            if (monthPicker) monthPicker.value = monthStr;
+            const startDateInput = document.getElementById('emp-start-date');
+            if (startDateInput) startDateInput.value = now.toISOString().split('T')[0];
 
-      const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
-      const newOrder = {
-        id: orderId,
-        createdAt: new Date().toISOString(),
-        clientName: name,
-        clientPhone: phone,
-        categoryLabel: 'Walk-In / Phone Order',
-        mealSummary: meal,
-        proteins: ['As Specified'],
-        notes,
-        budget,
-        fulfillment: fulfillment.startsWith('Pickup') ? 'Pickup' : 'Delivery',
-        location: notes || fulfillment,
-        referral: '',
-        source: 'Owner Manual Entry',
-        status: 'Pending'
-      };
+            populateEvalYearDropdown();
+            updateCartUI();
+            calculateMoMo();
+            renderCatalog();
+            fetchCloudProducts();
+        });
 
-      await persistOrderToCloudAndLocal(newOrder);
-      closeModal('walkInModal');
-      renderDashboardOrders();
-      showToast(`Logged live order ${orderId} for ${name}!`, 'success');
-    }
+        function scrollToCart() {
+            const cartEl = document.getElementById('shopping-cart-section');
+            if (cartEl) cartEl.scrollIntoView({ behavior: 'smooth' });
+        }
 
-    // -----------------------------------------------------------------------
-    // 11. HELPERS & UI UTILITIES
-    // -----------------------------------------------------------------------
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.add('hidden');
-    }
+        function syncSearch(val) {
+            const desktopSearch = document.getElementById('catalog-search');
+            if (desktopSearch) desktopSearch.value = val;
+            renderCatalog();
+        }
 
-    function getStatusBadgeClasses(status) {
-      switch (status) {
-        case 'Pending':
-          return 'bg-amber-100 text-amber-900 border border-amber-300';
-        case 'Cooking':
-          return 'bg-orange-100 text-orange-900 border border-orange-300';
-        case 'Ready / Out':
-          return 'bg-blue-100 text-blue-900 border border-blue-300';
-        case 'Completed':
-          return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
-        default:
-          return 'bg-stone-100 text-stone-800';
-      }
-    }
+        async function fetchCloudProducts() {
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, { headers: { 'X-Master-Key': JSONBIN_API_KEY } });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.record) {
+                        if (Array.isArray(data.record) && data.record.length > 0) {
+                            products = normalizeProducts(data.record);
+                        } else if (typeof data.record === 'object') {
+                            if (Array.isArray(data.record.products) && data.record.products.length > 0) {
+                                products = normalizeProducts(data.record.products);
+                            }
+                            if (Array.isArray(data.record.employees)) {
+                                employees = data.record.employees;
+                            } else if (Array.isArray(data.record.riders) && employees.length === 0) {
+                                employees = data.record.riders.map(r => ({
+                                    id: r.id,
+                                    name: r.name,
+                                    role: 'Sales Rider',
+                                    phone: r.phone || '',
+                                    bikeId: r.bikeId || '',
+                                    monthlySalary: Number(r.monthlySalary) || 0,
+                                    monthlyAllowance: 0,
+                                    ghanaCard: '',
+                                    guarantor: '',
+                                    startDate: r.joinedDate || '',
+                                    status: 'active'
+                                }));
+                            }
+                            if (Array.isArray(data.record.riderLogs)) {
+                                riderLogs = data.record.riderLogs;
+                            }
+                            if (data.record.payrollRecords && typeof data.record.payrollRecords === 'object') {
+                                payrollRecords = data.record.payrollRecords;
+                            }
+                        }
+                        localStorage.setItem('fwv_products', JSON.stringify(products));
+                        localStorage.setItem('fwv_employees', JSON.stringify(employees));
+                        localStorage.setItem('fwv_rider_logs', JSON.stringify(riderLogs));
+                        localStorage.setItem('fwv_payroll', JSON.stringify(payrollRecords));
+                        renderCatalog();
+                    }
+                }
+            } catch (e) {}
+        }
 
-    function formatGhanaPhoneForWa(phone) {
-      const digits = phone.replace(/\D/g, '');
-      if (digits.startsWith('0') && digits.length === 10) {
-        return '233' + digits.slice(1);
-      }
-      if (digits.startsWith('233')) {
-        return digits;
-      }
-      return digits;
-    }
+        async function syncProductsToCloud() {
+            localStorage.setItem('fwv_products', JSON.stringify(products));
+            localStorage.setItem('fwv_employees', JSON.stringify(employees));
+            localStorage.setItem('fwv_rider_logs', JSON.stringify(riderLogs));
+            localStorage.setItem('fwv_payroll', JSON.stringify(payrollRecords));
 
-    function formatTimeAgo(isoString) {
-      if (!isoString) return 'Just now';
-      const diffMins = Math.max(1, Math.floor((Date.now() - new Date(isoString).getTime()) / 60000));
-      if (diffMins < 60) return `${diffMins}m ago`;
-      const hrs = Math.floor(diffMins / 60);
-      if (hrs < 24) return `${hrs}h ago`;
-      return `${Math.floor(hrs / 24)}d ago`;
-    }
+            const status = document.getElementById('admin-save-status');
+            if (status) status.innerText = 'Syncing cloud data...';
+            try {
+                const ridersSubset = employees.filter(e => e.role === 'Sales Rider');
+                const hasExtraData = employees.length > 0 || riderLogs.length > 0 || Object.keys(payrollRecords).length > 0;
+                const payload = !hasExtraData
+                    ? products
+                    : { products, employees, riders: ridersSubset, riderLogs, payrollRecords };
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-soul-green text-white border-emerald-700',
-        error: 'bg-red-700 text-white border-red-800',
-        info: 'bg-soul-charcoal text-white border-stone-700'
-      };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 animate-fade-up ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
+                await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_API_KEY },
+                    body: JSON.stringify(payload)
+                });
+                if (status) status.innerText = '✓ Cloud synced live!';
+                setTimeout(() => { if (status) status.innerText = ''; }, 3000);
+            } catch (e) { if (status) status.innerText = 'Saved locally'; }
+        }
 
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 250);
-      }, 3400);
-    }
-  </script>
+        function getStockStatus(qty) {
+            if (qty <= 0) return 'out-of-stock';
+            if (qty <= 5) return 'low-stock';
+            return 'in-stock';
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            const query = document.getElementById('catalog-search')?.value.trim().toLowerCase() || '';
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+            if (query) filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+
+            document.getElementById('catalog-count').innerText = `Showing ${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400 bg-navy-800/50 rounded-2xl border border-navy-800">No matching products found.</div>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const status = getStockStatus(p.stockQty);
+                let badge = status === 'in-stock' ? `<span class="text-xs bg-emerald-500/20 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/30">Stock: ${p.stockQty} ${p.unit}</span>` :
+                            status === 'low-stock' ? `<span class="text-xs bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full border border-amber-500/30">Low: ${p.stockQty} ${p.unit}</span>` :
+                            `<span class="text-xs bg-rose-500/20 text-rose-400 px-2.5 py-1 rounded-full border border-rose-500/30">Out of Stock</span>`;
+
+                const isOut = status === 'out-of-stock';
+                const card = document.createElement('div');
+                card.className = `bg-navy-800 border border-navy-700 rounded-2xl p-4 flex flex-col justify-between shadow-xl transition hover:border-teal-500/40`;
+                card.innerHTML = `
+                    <div>
+                        <div class="w-full h-36 bg-navy-900 rounded-xl mb-3 flex items-center justify-center border border-navy-700 text-teal-400 overflow-hidden">
+                            ${p.image ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">` : `<svg class="w-12 h-12 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`}
+                        </div>
+                        <div class="flex items-center justify-between mb-2"><span class="text-[10px] uppercase text-gray-400 font-semibold">${p.category}</span>${badge}</div>
+                        <h3 class="font-bold text-white text-sm mb-1">${p.name}</h3>
+                        <p class="text-teal-400 font-extrabold text-sm mb-3">GH₵ ${Number(p.price).toFixed(2)} <span class="text-xs text-gray-400">/ ${p.unit}</span></p>
+                    </div>
+                    <button id="add-btn-${p.id}" onclick="addToCart('${p.id}')" ${isOut ? 'disabled' : ''} class="w-full font-bold py-2 rounded-xl text-xs transition ${isOut ? 'bg-gray-700 text-gray-400 cursor-not-allowed' : 'bg-teal-500 hover:bg-teal-400 text-navy-950'}">${isOut ? 'Out of Stock' : 'Add to Cart'}</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCatalog(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.cat-tab').forEach(t => t.className = 'cat-tab px-5 py-2.5 rounded-xl font-medium text-sm whitespace-nowrap bg-navy-800 text-gray-300 border border-navy-700');
+            document.getElementById(`tab-${cat}`).className = 'cat-tab px-5 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap bg-teal-500 text-navy-950 shadow-md';
+            renderCatalog();
+        }
+
+        function addToCart(id) {
+            const p = products.find(item => item.id === id);
+            if (!p || p.stockQty <= 0) return;
+            let existing = cart.find(item => item.id === id);
+            if (existing) {
+                if (existing.quantity + 1 > p.stockQty) { alert(`Only ${p.stockQty} ${p.unit} available in stock!`); return; }
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...p, quantity: 1 });
+            }
+            updateCartUI();
+
+            const btn = document.getElementById(`add-btn-${id}`);
+            if (btn) {
+                btn.innerText = '✓ Added!';
+                btn.classList.replace('bg-teal-500', 'bg-emerald-500');
+                setTimeout(() => {
+                    btn.innerText = 'Add to Cart';
+                    btn.classList.replace('bg-emerald-500', 'bg-teal-500');
+                }, 800);
+            }
+        }
+
+        function updateQuantity(id, change) {
+            let item = cart.find(i => i.id === id);
+            let p = products.find(prod => prod.id === id);
+            if (item && p) {
+                let newQ = item.quantity + change;
+                if (newQ > p.stockQty) { alert(`Cannot exceed available stock (${p.stockQty}).`); return; }
+                if (newQ <= 0) cart = cart.filter(i => i.id !== id);
+                else item.quantity = newQ;
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            localStorage.setItem('fwv_cart', JSON.stringify(cart));
+            const count = cart.reduce((s, i) => s + i.quantity, 0);
+            document.getElementById('cart-badge').innerText = `${count} item${count === 1 ? '' : 's'}`;
+            document.getElementById('cart-badge-mobile').innerText = count;
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-gray-400 text-xs">Cart is empty.</div>`;
+                updateCartTotals();
+                return;
+            }
+            cart.forEach(item => {
+                container.innerHTML += `
+                    <div class="pt-3 first:pt-0 flex items-center justify-between gap-2 text-xs">
+                        <div>
+                            <p class="font-bold text-white">${item.name}</p>
+                            <p class="text-teal-400">GH₵ ${Number(item.price).toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-1 shrink-0">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-5 h-5 bg-navy-700 hover:bg-navy-600 rounded text-white font-bold">-</button>
+                            <span class="w-4 text-center font-bold">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-5 h-5 bg-navy-700 hover:bg-navy-600 rounded text-white font-bold">+</button>
+                            <button onclick="removeFromCart('${item.id}')" title="Remove Item" class="text-rose-400 hover:text-rose-300 font-bold ml-1 px-1">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            updateCartTotals();
+        }
+
+        function updateCartTotals() {
+            const subtotal = cart.reduce((s, i) => s + (Number(i.price) * i.quantity), 0);
+            const fee = parseFloat(document.getElementById('delivery-location').value);
+            document.getElementById('cart-subtotal').innerText = `GH₵ ${subtotal.toFixed(2)}`;
+            document.getElementById('cart-delivery-fee').innerText = `GH₵ ${fee.toFixed(2)}`;
+            document.getElementById('cart-grand-total').innerText = `GH₵ ${(subtotal + fee).toFixed(2)}`;
+        }
+
+        function getGPSLocation() {
+            const status = document.getElementById('gps-status');
+            const addr = document.getElementById('customer-address');
+            if (!navigator.geolocation) { status.innerText = 'Not supported'; return; }
+            status.innerText = 'Locating...';
+            navigator.geolocation.getCurrentPosition(async pos => {
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+                    const data = await res.json();
+                    addr.value = data.display_name || `Lat: ${pos.coords.latitude.toFixed(4)}, Lon: ${pos.coords.longitude.toFixed(4)}`;
+                    status.innerText = '✓ Found GPS!';
+                } catch(e) {
+                    addr.value = `Lat: ${pos.coords.latitude.toFixed(4)}, Lon: ${pos.coords.longitude.toFixed(4)}`;
+                    status.innerText = '✓ Captured!';
+                }
+            }, () => status.innerText = 'GPS denied.');
+        }
+
+        function openReceiptModal() {
+            if (cart.length === 0) { alert('Cart is empty.'); return; }
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            if (!name || !phone || !address) { alert('Please enter your full name, phone number, and delivery address.'); return; }
+
+            const deliverySelect = document.getElementById('delivery-location');
+            const zoneText = deliverySelect.options[deliverySelect.selectedIndex].text;
+            const availabilityText = document.getElementById('delivery-availability').value;
+
+            document.getElementById('receipt-draft-id').innerText = '#FWV-' + Math.floor(10000 + Math.random()*90000);
+            document.getElementById('receipt-customer-name').innerText = name;
+            document.getElementById('receipt-customer-phone').innerText = phone;
+            document.getElementById('receipt-zone').innerText = zoneText;
+            document.getElementById('receipt-address').innerText = address;
+            document.getElementById('receipt-availability').innerText = availabilityText;
+
+            const subtotal = cart.reduce((s, i) => s + (Number(i.price) * i.quantity), 0);
+            const fee = parseFloat(deliverySelect.value);
+            document.getElementById('receipt-subtotal').innerText = `GH₵ ${subtotal.toFixed(2)}`;
+            document.getElementById('receipt-delivery-fee').innerText = `GH₵ ${fee.toFixed(2)}`;
+            document.getElementById('receipt-grand-total').innerText = `GH₵ ${(subtotal + fee).toFixed(2)}`;
+
+            const list = document.getElementById('receipt-items-list');
+            list.innerHTML = '';
+            cart.forEach((i, idx) => {
+                list.innerHTML += `<div class="flex justify-between text-xs text-gray-300"><span>#0${idx + 1} ${i.name} (${i.quantity}x)</span><span class="font-bold text-white">GH₵ ${(Number(i.price) * i.quantity).toFixed(2)}</span></div>`;
+            });
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeReceiptModal() { document.getElementById('receipt-modal').classList.add('hidden'); }
+
+        async function confirmOrderWhatsApp() {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const deliverySelect = document.getElementById('delivery-location');
+            const fee = parseFloat(deliverySelect.value);
+            const zoneText = deliverySelect.options[deliverySelect.selectedIndex].text;
+            const availabilityText = document.getElementById('delivery-availability').value;
+            const draftId = document.getElementById('receipt-draft-id').innerText;
+            const subtotal = cart.reduce((s, i) => s + (Number(i.price) * i.quantity), 0);
+            const grandTotal = subtotal + fee;
+
+            cart.forEach(item => {
+                let prod = products.find(p => p.id === item.id);
+                if (prod) prod.stockQty = Math.max(0, prod.stockQty - item.quantity);
+            });
+            await syncProductsToCloud();
+            renderCatalog();
+
+            let msg = `Hello Focused, I would like to make an order\n\n*NEW ORDER - FOCUSED WISE VENTURES* (${draftId})\n👤 *Customer:* ${name}\n📞 *Phone:* ${phone}\n📍 *Address/GPS:* ${address}\n🚚 *Zone:* ${zoneText}\n⏰ *Availability:* ${availabilityText}\n\n📦 *Order Breakdown:*\n`;
+            cart.forEach((i, idx) => msg += `#0${idx + 1} ${i.name} (${i.quantity}x) - GH₵ ${(Number(i.price) * i.quantity).toFixed(2)}\n`);
+            msg += `\n🔹 *Subtotal:* GH₵ ${subtotal.toFixed(2)}\n🔹 *Delivery:* GH₵ ${fee.toFixed(2)}\n💰 *TOTAL PAYABLE:* GH₵ ${grandTotal.toFixed(2)}`;
+
+            window.open(`https://wa.me/97333481914?text=${encodeURIComponent(msg)}`, '_blank');
+            cart = [];
+            updateCartUI();
+            closeReceiptModal();
+        }
+
+        function calculateMoMo() {
+            const amt = parseFloat(document.getElementById('momo-amount').value) || 0;
+            const type = document.getElementById('momo-type').value;
+            let fee = amt > 0 ? (type === 'transfer' ? (amt <= 100 ? amt * 0.0075 : Math.max(1.00, amt * 0.01)) : (type === 'cashout' ? amt * 0.01 : amt * 0.005)) : 0;
+            document.getElementById('momo-fee-result').innerText = `GH₵ ${fee.toFixed(2)}`;
+            document.getElementById('momo-total-result').innerText = `GH₵ ${(amt + fee).toFixed(2)}`;
+        }
+
+        // ================= ADMIN MODAL & TABS =================
+        function toggleAdminModal() { document.getElementById('admin-modal').classList.toggle('hidden'); }
+        function verifyAdmin() {
+            if (document.getElementById('admin-passcode').value === '@Wisekofi01') {
+                document.getElementById('admin-auth-container').classList.add('hidden');
+                document.getElementById('admin-panel-content').classList.remove('hidden');
+                document.getElementById('admin-lock-btn').classList.remove('hidden');
+                document.getElementById('admin-passcode').value = '';
+                renderAdminList();
+                renderDispatchUI();
+                renderStaffAndLeaderboard();
+                renderPayrollSheet();
+            } else { alert('Incorrect passcode.'); }
+        }
+        function lockAdmin() {
+            document.getElementById('admin-auth-container').classList.remove('hidden');
+            document.getElementById('admin-panel-content').classList.add('hidden');
+            document.getElementById('admin-lock-btn').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabName) {
+            ['inventory', 'dispatch', 'staff', 'payroll'].forEach(t => {
+                const btn = document.getElementById(`adm-tab-${t}`);
+                const view = document.getElementById(`adm-view-${t}`);
+                if (t === tabName) {
+                    btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-500 text-navy-950 shadow';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-navy-900 text-gray-300 border border-navy-700 hover:border-teal-500/50';
+                    view.classList.add('hidden');
+                }
+            });
+            if (tabName === 'dispatch') renderDispatchUI();
+            if (tabName === 'staff') renderStaffAndLeaderboard();
+            if (tabName === 'payroll') renderPayrollSheet();
+        }
+
+        // ================= INVENTORY MANAGEMENT =================
+        async function addNewProduct() {
+            const name = document.getElementById('new-prod-name').value.trim();
+            const category = document.getElementById('new-prod-cat').value;
+            const price = parseFloat(document.getElementById('new-prod-price').value);
+            const stockQty = parseFloat(document.getElementById('new-prod-stock').value) || 0;
+            const unit = document.getElementById('new-prod-unit').value.trim() || 'piece';
+            const image = document.getElementById('new-prod-img').value.trim();
+            if (!name || isNaN(price)) { alert('Enter valid name and price.'); return; }
+            products.push({ id: 'p_' + Date.now(), name, category, price, stockQty, unit, image });
+            await syncProductsToCloud();
+            renderCatalog();
+            renderAdminList();
+            document.getElementById('new-prod-name').value = '';
+            document.getElementById('new-prod-price').value = '';
+            document.getElementById('new-prod-stock').value = '';
+            document.getElementById('new-prod-unit').value = '';
+            document.getElementById('new-prod-img').value = '';
+            alert('Product added successfully!');
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = '';
+            products.forEach(p => {
+                list.innerHTML += `
+                    <div class="bg-navy-900 p-3.5 rounded-xl border border-navy-700 space-y-2 text-xs">
+                        <div class="flex justify-between font-bold text-white items-center">
+                            <span class="text-teal-400 font-mono text-[10px]">ID: ${p.id}</span>
+                            <button onclick="deleteProduct('${p.id}')" class="text-rose-400 hover:underline">Delete Item</button>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9px] text-gray-400 uppercase">Product Name</label>
+                            <input type="text" id="adm-name-${p.id}" value="${p.name}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-white font-medium">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div><label class="text-[9px] text-gray-400 uppercase">Price (GH₵)</label><input type="number" step="0.01" id="adm-p-${p.id}" value="${p.price}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-teal-400 font-bold"></div>
+                            <div><label class="text-[9px] text-gray-400 uppercase">Stock Qty</label><input type="number" id="adm-q-${p.id}" value="${p.stockQty}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-amber-400 font-bold"></div>
+                            <div><label class="text-[9px] text-gray-400 uppercase">Image URL</label><input type="text" id="adm-i-${p.id}" value="${p.image || ''}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-white"></div>
+                        </div>
+                        <button onclick="saveAdminProduct('${p.id}')" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-2 rounded-lg mt-1 transition">Save Changes</button>
+                    </div>
+                `;
+            });
+        }
+
+        async function saveAdminProduct(id) {
+            let p = products.find(item => item.id === id);
+            if (p) {
+                const newName = document.getElementById(`adm-name-${id}`).value.trim();
+                if (newName) p.name = newName;
+                p.price = parseFloat(document.getElementById(`adm-p-${id}`).value) || p.price;
+                p.stockQty = parseFloat(document.getElementById(`adm-q-${id}`).value) || 0;
+                p.image = document.getElementById(`adm-i-${id}`).value.trim();
+                await syncProductsToCloud();
+                renderCatalog();
+                renderAdminList();
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('Delete product?')) {
+                products = products.filter(p => p.id !== id);
+                await syncProductsToCloud();
+                renderCatalog();
+                renderAdminList();
+            }
+        }
+
+        // ================= UNIFIED STAFF ONBOARDING & RIDER AWARDS =================
+        function toggleBikeField() {
+            const role = document.getElementById('emp-role')?.value;
+            const wrapper = document.getElementById('emp-bike-wrapper');
+            if (!wrapper) return;
+            if (role === 'Sales Rider') {
+                wrapper.classList.remove('opacity-50');
+                document.getElementById('emp-bike').disabled = false;
+            } else {
+                wrapper.classList.add('opacity-50');
+                document.getElementById('emp-bike').value = '';
+                document.getElementById('emp-bike').disabled = true;
+            }
+        }
+
+        function populateEvalYearDropdown() {
+            const sel = document.getElementById('eval-year-select');
+            if (!sel) return;
+            const currentYear = new Date().getFullYear();
+            const years = new Set([currentYear, currentYear - 1, currentYear + 1]);
+            riderLogs.forEach(l => {
+                if (l.year) years.add(Number(l.year));
+            });
+            const sorted = Array.from(years).sort((a, b) => b - a);
+            sel.innerHTML = sorted.map(y => `<option value="${y}" ${y === currentYear ? 'selected' : ''}>Year ${y}</option>`).join('');
+        }
+
+        async function onboardNewEmployee() {
+            const name = document.getElementById('emp-name').value.trim();
+            const role = document.getElementById('emp-role').value;
+            const phone = document.getElementById('emp-phone').value.trim();
+            const monthlySalary = parseFloat(document.getElementById('emp-salary').value) || 0;
+            const monthlyAllowance = parseFloat(document.getElementById('emp-allowance').value) || 0;
+            const bikeId = role === 'Sales Rider' ? (document.getElementById('emp-bike').value.trim() || 'Company Bike') : '';
+            const startDate = document.getElementById('emp-start-date').value || new Date().toISOString().split('T')[0];
+            const ghanaCard = document.getElementById('emp-ghana-card').value.trim();
+            const guarantor = document.getElementById('emp-guarantor').value.trim();
+
+            if (!name || !phone) {
+                alert('Please enter the employee full name and phone/MoMo number.');
+                return;
+            }
+
+            employees.push({
+                id: 'emp_' + Date.now(),
+                name,
+                role,
+                phone,
+                monthlySalary,
+                monthlyAllowance,
+                bikeId,
+                startDate,
+                ghanaCard,
+                guarantor,
+                status: 'active'
+            });
+
+            await syncProductsToCloud();
+
+            // Clear inputs
+            document.getElementById('emp-name').value = '';
+            document.getElementById('emp-phone').value = '';
+            document.getElementById('emp-salary').value = '';
+            document.getElementById('emp-allowance').value = '';
+            document.getElementById('emp-bike').value = '';
+            document.getElementById('emp-ghana-card').value = '';
+            document.getElementById('emp-guarantor').value = '';
+
+            renderStaffAndLeaderboard();
+            renderDispatchUI();
+            renderPayrollSheet();
+            alert(`${name} (${role}) successfully onboarded!`);
+        }
+
+        async function removeEmployee(id) {
+            if (confirm('Remove this employee from active staff? (Historical sales & payroll records remain preserved)')) {
+                employees = employees.filter(e => e.id !== id);
+                await syncProductsToCloud();
+                renderStaffAndLeaderboard();
+                renderDispatchUI();
+                renderPayrollSheet();
+            }
+        }
+
+        function renderStaffAndLeaderboard() {
+            const dirList = document.getElementById('employee-directory-list');
+            const countBadge = document.getElementById('staff-count-badge');
+            const lbContainer = document.getElementById('annual-leaderboard-list');
+            if (!dirList || !lbContainer) return;
+
+            if (countBadge) countBadge.innerText = `${employees.length} Employee${employees.length === 1 ? '' : 's'}`;
+
+            if (employees.length === 0) {
+                dirList.innerHTML = `<div class="text-center py-5 text-gray-400 text-xs bg-navy-900/50 rounded-xl border border-navy-800">No staff onboarded yet. Use the form above to add riders and shop staff.</div>`;
+            } else {
+                dirList.innerHTML = '';
+                employees.forEach(emp => {
+                    const isRider = emp.role === 'Sales Rider';
+                    dirList.innerHTML += `
+                        <div class="bg-navy-900 p-3 rounded-xl border border-navy-700 flex flex-wrap justify-between items-center gap-2 text-xs">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-white">${emp.name}</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded font-semibold ${isRider ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-teal-500/20 text-teal-300 border border-teal-500/30'}">${emp.role}</span>
+                                    ${emp.bikeId ? `<span class="text-[10px] text-gray-300 bg-navy-800 px-2 py-0.5 rounded border border-navy-700">🏍️ ${emp.bikeId}</span>` : ''}
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-1">
+                                    📞 ${emp.phone} • Base: <strong class="text-white">GH₵${Number(emp.monthlySalary).toFixed(2)}</strong> + Allow: <strong class="text-teal-400">GH₵${Number(emp.monthlyAllowance || 0).toFixed(2)}</strong>
+                                    ${emp.ghanaCard ? ` • ID: ${emp.ghanaCard}` : ''}
+                                    ${emp.guarantor ? ` • Guarantor: ${emp.guarantor}` : ''}
+                                </p>
+                            </div>
+                            <button onclick="removeEmployee('${emp.id}')" class="text-rose-400 hover:underline text-[11px]">Remove</button>
+                        </div>
+                    `;
+                });
+            }
+
+            // Render Annual Rider Leaderboard
+            const selectedYear = Number(document.getElementById('eval-year-select')?.value) || new Date().getFullYear();
+            const bonusPct = parseFloat(document.getElementById('award-bonus-pct')?.value) || 0;
+            const ridersOnly = employees.filter(e => e.role === 'Sales Rider');
+
+            if (ridersOnly.length === 0) {
+                lbContainer.innerHTML = `<div class="text-center py-5 text-gray-400 text-xs">Onboard at least one employee with the role "Sales Rider" to see annual sales evaluation and year-end awards.</div>`;
+                return;
+            }
+
+            const stats = ridersOnly.map(rider => {
+                const logs = riderLogs.filter(l => l.riderId === rider.id && Number(l.year) === selectedYear && l.status === 'reconciled');
+                const totalExpectedSales = logs.reduce((sum, l) => sum + ((l.qtyDispatched - l.qtyReturned) * l.unitPrice), 0);
+                const totalCashRemitted = logs.reduce((sum, l) => sum + Number(l.cashSubmitted || 0), 0);
+                const totalShortage = Math.max(0, totalExpectedSales - totalCashRemitted);
+                const eligibleSales = Math.max(0, totalCashRemitted - totalShortage);
+                const suggestedAward = eligibleSales * (bonusPct / 100);
+
+                return {
+                    ...rider,
+                    tripsCount: logs.length,
+                    totalCashRemitted,
+                    totalShortage,
+                    suggestedAward
+                };
+            });
+
+            stats.sort((a, b) => b.totalCashRemitted - a.totalCashRemitted);
+
+            lbContainer.innerHTML = '';
+            stats.forEach((r, idx) => {
+                const rankBadge = idx === 0 ? '🥇 1st Place' : idx === 1 ? '🥈 2nd Place' : idx === 2 ? '🥉 3rd Place' : `#${idx + 1}`;
+                lbContainer.innerHTML += `
+                    <div class="bg-navy-900 p-3.5 rounded-xl border ${idx === 0 && r.totalCashRemitted > 0 ? 'border-amber-400/60' : 'border-navy-700'} space-y-2 text-xs">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-500/20 text-amber-300 font-extrabold px-2 py-0.5 rounded text-[11px]">${rankBadge}</span>
+                                <span class="font-bold text-white text-sm">${r.name}</span>
+                                <span class="text-[10px] text-teal-400 bg-navy-800 px-2 py-0.5 rounded border border-navy-700">🏍️ ${r.bikeId || 'Company Bike'}</span>
+                            </div>
+                            <span class="text-[11px] text-gray-400">Payroll Base: <strong class="text-white">GH₵${Number(r.monthlySalary).toFixed(0)}/mo</strong></span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-navy-800 text-[11px]">
+                            <div><span class="text-gray-400 block">Completed Runs</span><strong class="text-white">${r.tripsCount} shifts</strong></div>
+                            <div><span class="text-gray-400 block">${selectedYear} Sales Remitted</span><strong class="text-emerald-400 text-sm">GH₵ ${r.totalCashRemitted.toFixed(2)}</strong></div>
+                            <div><span class="text-gray-400 block">Cumulative Shortages</span><strong class="${r.totalShortage > 0 ? 'text-rose-400' : 'text-gray-300'}">GH₵ ${r.totalShortage.toFixed(2)}</strong></div>
+                            <div class="sm:text-right"><span class="text-amber-400/90 block font-semibold">Est. Year-End Award (${bonusPct}%)</span><strong class="text-amber-400 text-sm">GH₵ ${r.suggestedAward.toFixed(2)}</strong></div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ================= DAILY RIDER DISPATCH & RECONCILIATION =================
+        function updateDispatchPreview() {
+            const prodId = document.getElementById('disp-prod-select')?.value;
+            const qty = parseFloat(document.getElementById('disp-qty')?.value) || 0;
+            const prod = products.find(p => p.id === prodId);
+            const totalVal = prod ? (prod.price * qty) : 0;
+            const previewEl = document.getElementById('dispatch-preview-val');
+            if (previewEl) previewEl.innerText = `Value: GH₵ ${totalVal.toFixed(2)}`;
+        }
+
+        function renderDispatchUI() {
+            const riderSel = document.getElementById('disp-rider-select');
+            const prodSel = document.getElementById('disp-prod-select');
+            const list = document.getElementById('admin-dispatch-list');
+            if (!riderSel || !prodSel || !list) return;
+
+            const ridersOnly = employees.filter(e => e.role === 'Sales Rider');
+            if (ridersOnly.length === 0) {
+                riderSel.innerHTML = `<option value="">-- Onboard a Sales Rider First --</option>`;
+            } else {
+                riderSel.innerHTML = ridersOnly.map(r => `<option value="${r.id}">${r.name} (${r.bikeId || 'Company Bike'})</option>`).join('');
+            }
+
+            prodSel.innerHTML = products.map(p => `<option value="${p.id}">${p.name} — GH₵${p.price} (Stock: ${p.stockQty})</option>`).join('');
+            updateDispatchPreview();
+
+            if (riderLogs.length === 0) {
+                list.innerHTML = `<div class="text-center py-6 text-gray-400 text-xs bg-navy-900/60 rounded-xl border border-navy-800">No rider dispatches recorded yet.</div>`;
+                return;
+            }
+
+            const sortedLogs = [...riderLogs].sort((a, b) => b.createdAt - a.createdAt);
+            list.innerHTML = '';
+
+            sortedLogs.forEach(log => {
+                const isOpen = log.status === 'dispatched';
+                const totalOutValue = log.qtyDispatched * log.unitPrice;
+                const soldQty = log.qtyDispatched - (log.qtyReturned || 0);
+                const expectedCash = soldQty * log.unitPrice;
+                const shortage = isOpen ? 0 : (expectedCash - (log.cashSubmitted || 0));
+
+                list.innerHTML += `
+                    <div class="bg-navy-900 p-3.5 rounded-xl border ${isOpen ? 'border-amber-500/40' : 'border-navy-700'} space-y-2.5 text-xs">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <span class="font-bold text-white">${log.riderName}</span>
+                                <span class="text-[10px] bg-navy-800 text-teal-400 px-2 py-0.5 rounded ml-1.5 border border-navy-700">🏍️ ${log.bikeId}</span>
+                                <span class="text-[10px] text-gray-400 ml-1.5">${log.date}</span>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isOpen ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}">
+                                ${isOpen ? '⏳ Out on Route' : '✓ Shift Reconciled'}
+                            </span>
+                        </div>
+
+                        <div class="bg-navy-950/70 p-2.5 rounded-lg flex flex-wrap justify-between items-center gap-2 text-[11px]">
+                            <span>Item: <strong class="text-white">${log.productName}</strong> (${log.qtyDispatched} ${log.unit} @ GH₵${log.unitPrice.toFixed(2)})</span>
+                            <span class="text-amber-400 font-bold">Dispatched Worth: GH₵ ${totalOutValue.toFixed(2)}</span>
+                        </div>
+
+                        ${isOpen ? `
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                <div>
+                                    <label class="text-[9px] text-gray-400 uppercase block">Unsold Qty Returned</label>
+                                    <input type="number" id="ret-qty-${log.id}" min="0" max="${log.qtyDispatched}" value="0" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-white font-bold">
+                                </div>
+                                <div>
+                                    <label class="text-[9px] text-gray-400 uppercase block">Cash/MoMo Submitted (GH₵)</label>
+                                    <input type="number" step="0.01" id="ret-cash-${log.id}" placeholder="Enter amount" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-teal-400 font-bold">
+                                </div>
+                                <div class="flex items-end">
+                                    <button onclick="reconcileRiderShift('${log.id}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg transition">✓ Close & Reconcile</button>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-navy-800">
+                                <div><span class="text-gray-400 block">Sold / Returned</span><strong class="text-white">${soldQty} sold / ${log.qtyReturned} ret</strong></div>
+                                <div><span class="text-gray-400 block">Cash Remitted</span><strong class="text-emerald-400">GH₵ ${Number(log.cashSubmitted).toFixed(2)}</strong></div>
+                                <div class="text-right"><span class="text-gray-400 block">Variance / Shortage</span><strong class="${shortage > 0 ? 'text-rose-400' : 'text-teal-400'}">${shortage > 0 ? '-GH₵ ' + shortage.toFixed(2) : 'Balanced (GH₵ 0.00)'}</strong></div>
+                            </div>
+                        `}
+                    </div>
+                `;
+            });
+        }
+
+        async function dispatchGoodsToRider() {
+            const riderId = document.getElementById('disp-rider-select').value;
+            const prodId = document.getElementById('disp-prod-select').value;
+            const qty = parseFloat(document.getElementById('disp-qty').value);
+
+            if (!riderId) { alert('Please onboard a Sales Rider first under "Staff Onboarding & Awards".'); return; }
+            if (!prodId || isNaN(qty) || qty <= 0) { alert('Please enter a valid quantity to dispatch.'); return; }
+
+            const rider = employees.find(r => r.id === riderId);
+            const prod = products.find(p => p.id === prodId);
+
+            if (!rider || !prod) return;
+            if (qty > prod.stockQty) {
+                alert(`Insufficient store stock! Only ${prod.stockQty} ${prod.unit} of ${prod.name} available.`);
+                return;
+            }
+
+            prod.stockQty -= qty;
+
+            const now = new Date();
+            riderLogs.push({
+                id: 'log_' + Date.now(),
+                riderId: rider.id,
+                riderName: rider.name,
+                bikeId: rider.bikeId || 'Company Bike',
+                productId: prod.id,
+                productName: prod.name,
+                unit: prod.unit,
+                unitPrice: prod.price,
+                qtyDispatched: qty,
+                qtyReturned: 0,
+                cashSubmitted: 0,
+                status: 'dispatched',
+                date: now.toISOString().split('T')[0],
+                year: now.getFullYear(),
+                createdAt: Date.now()
+            });
+
+            await syncProductsToCloud();
+            renderCatalog();
+            renderAdminList();
+            renderDispatchUI();
+            document.getElementById('disp-qty').value = '';
+            updateDispatchPreview();
+        }
+
+        async function reconcileRiderShift(logId) {
+            const log = riderLogs.find(l => l.id === logId);
+            if (!log) return;
+
+            const retQty = parseFloat(document.getElementById(`ret-qty-${logId}`).value) || 0;
+            const cashIn = parseFloat(document.getElementById(`ret-cash-${logId}`).value);
+
+            if (retQty < 0 || retQty > log.qtyDispatched) {
+                alert(`Returned quantity must be between 0 and ${log.qtyDispatched}.`);
+                return;
+            }
+            if (isNaN(cashIn) || cashIn < 0) {
+                alert('Please enter the valid Cash/MoMo amount submitted by the rider.');
+                return;
+            }
+
+            if (retQty > 0) {
+                const prod = products.find(p => p.id === log.productId);
+                if (prod) prod.stockQty += retQty;
+            }
+
+            log.qtyReturned = retQty;
+            log.cashSubmitted = cashIn;
+            log.status = 'reconciled';
+            log.reconciledAt = Date.now();
+
+            await syncProductsToCloud();
+            renderCatalog();
+            renderAdminList();
+            renderDispatchUI();
+            renderStaffAndLeaderboard();
+            renderPayrollSheet();
+        }
+
+        // ================= MONTHLY PAYROLL & BONUSES =================
+        function getMonthlyRiderShortage(riderId, monthStr) {
+            return riderLogs
+                .filter(l => l.riderId === riderId && l.status === 'reconciled' && l.date && l.date.startsWith(monthStr))
+                .reduce((sum, l) => {
+                    const expected = (l.qtyDispatched - l.qtyReturned) * l.unitPrice;
+                    const diff = expected - Number(l.cashSubmitted || 0);
+                    return sum + (diff > 0 ? diff : 0);
+                }, 0);
+        }
+
+        function renderPayrollSheet() {
+            const container = document.getElementById('payroll-staff-list');
+            const monthStr = document.getElementById('payroll-month-picker')?.value;
+            if (!container || !monthStr) return;
+
+            if (employees.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-gray-400 text-xs bg-navy-900/50 rounded-xl border border-navy-800">No staff onboarded yet. Add employees under "Staff Onboarding & Awards" to run payroll.</div>`;
+                document.getElementById('pay-kpi-gross').innerText = 'GH₵ 0.00';
+                document.getElementById('pay-kpi-bonus').innerText = 'GH₵ 0.00';
+                document.getElementById('pay-kpi-deduct').innerText = 'GH₵ 0.00';
+                document.getElementById('pay-kpi-net').innerText = 'GH₵ 0.00';
+                return;
+            }
+
+            let totalGross = 0;
+            let totalBonus = 0;
+            let totalDeduct = 0;
+            let totalNet = 0;
+
+            container.innerHTML = '';
+
+            employees.forEach(emp => {
+                const key = `${monthStr}_${emp.id}`;
+                const autoShortage = emp.role === 'Sales Rider' ? getMonthlyRiderShortage(emp.id, monthStr) : 0;
+
+                const rec = payrollRecords[key] || {
+                    baseSalary: Number(emp.monthlySalary) || 0,
+                    allowance: Number(emp.monthlyAllowance) || 0,
+                    bonus: 0,
+                    deductions: autoShortage,
+                    status: 'Pending',
+                    note: ''
+                };
+
+                const base = Number(rec.baseSalary) || 0;
+                const allow = Number(rec.allowance) || 0;
+                const bonus = Number(rec.bonus) || 0;
+                const deduct = Number(rec.deductions) || 0;
+                const netPay = Math.max(0, base + allow + bonus - deduct);
+
+                totalGross += (base + allow);
+                totalBonus += bonus;
+                totalDeduct += deduct;
+                totalNet += netPay;
+
+                const isPaid = rec.status === 'Paid';
+
+                container.innerHTML += `
+                    <div class="bg-navy-900 p-4 rounded-xl border ${isPaid ? 'border-emerald-500/40' : 'border-navy-700'} space-y-3 text-xs">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <span class="font-bold text-white text-sm">${emp.name}</span>
+                                <span class="text-[10px] bg-navy-800 text-teal-400 px-2 py-0.5 rounded ml-1.5 border border-navy-700">${emp.role}</span>
+                                <span class="text-[10px] text-gray-400 ml-1.5">MoMo/Tel: ${emp.phone}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isPaid ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}">
+                                    ${isPaid ? '✓ Paid' : '⏳ Pending'}
+                                </span>
+                                <button onclick="sendWhatsAppPayslip('${emp.id}', '${monthStr}')" class="bg-navy-800 hover:bg-navy-700 text-teal-400 border border-teal-500/30 px-2.5 py-1 rounded text-[10px] font-bold">📲 WhatsApp Payslip</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <div>
+                                <label class="text-[9px] text-gray-400 uppercase block">Base Salary (GH₵)</label>
+                                <input type="number" step="0.01" id="pay-base-${emp.id}" value="${base}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-white font-bold">
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-gray-400 uppercase block">Allowance (GH₵)</label>
+                                <input type="number" step="0.01" id="pay-allow-${emp.id}" value="${allow}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-teal-400 font-bold">
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-gray-400 uppercase block">Bonus / Award (GH₵)</label>
+                                <input type="number" step="0.01" id="pay-bonus-${emp.id}" value="${bonus}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-amber-400 font-bold">
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-gray-400 uppercase block" title="Auto-includes ${monthStr} rider shortages: GH₵${autoShortage.toFixed(2)}">Advance/Shortage (GH₵)</label>
+                                <input type="number" step="0.01" id="pay-deduct-${emp.id}" value="${deduct}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-rose-400 font-bold">
+                            </div>
+                            <div>
+                                <label class="text-[9px] text-gray-400 uppercase block">Payment Status</label>
+                                <select id="pay-status-${emp.id}" class="w-full bg-navy-800 border border-navy-600 rounded p-1.5 text-white font-bold">
+                                    <option value="Pending" ${!isPaid ? 'selected' : ''}>Pending</option>
+                                    <option value="Paid" ${isPaid ? 'selected' : ''}>Paid</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-navy-800">
+                            <input type="text" id="pay-note-${emp.id}" value="${rec.note || ''}" placeholder="Note (e.g. Paid via MTN MoMo / Year-end sales bonus)" class="flex-grow bg-navy-800 border border-navy-700 rounded px-2.5 py-1.5 text-[11px] text-gray-200">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs text-gray-400">Net Pay: <strong class="text-emerald-400 text-sm font-extrabold">GH₵ ${netPay.toFixed(2)}</strong></span>
+                                <button onclick="savePayrollEntry('${emp.id}', '${monthStr}')" class="bg-teal-600 hover:bg-teal-500 text-white font-bold px-3.5 py-1.5 rounded-lg transition">Save Payroll</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('pay-kpi-gross').innerText = `GH₵ ${totalGross.toFixed(2)}`;
+            document.getElementById('pay-kpi-bonus').innerText = `GH₵ ${totalBonus.toFixed(2)}`;
+            document.getElementById('pay-kpi-deduct').innerText = `GH₵ ${totalDeduct.toFixed(2)}`;
+            document.getElementById('pay-kpi-net').innerText = `GH₵ ${totalNet.toFixed(2)}`;
+        }
+
+        async function savePayrollEntry(empId, monthStr) {
+            const baseSalary = parseFloat(document.getElementById(`pay-base-${empId}`).value) || 0;
+            const allowance = parseFloat(document.getElementById(`pay-allow-${empId}`).value) || 0;
+            const bonus = parseFloat(document.getElementById(`pay-bonus-${empId}`).value) || 0;
+            const deductions = parseFloat(document.getElementById(`pay-deduct-${empId}`).value) || 0;
+            const status = document.getElementById(`pay-status-${empId}`).value;
+            const note = document.getElementById(`pay-note-${empId}`).value.trim();
+
+            payrollRecords[`${monthStr}_${empId}`] = {
+                baseSalary,
+                allowance,
+                bonus,
+                deductions,
+                status,
+                note,
+                updatedAt: Date.now()
+            };
+
+            await syncProductsToCloud();
+            renderPayrollSheet();
+        }
+
+        function sendWhatsAppPayslip(empId, monthStr) {
+            const emp = employees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const base = parseFloat(document.getElementById(`pay-base-${empId}`)?.value) || Number(emp.monthlySalary) || 0;
+            const allow = parseFloat(document.getElementById(`pay-allow-${empId}`)?.value) || Number(emp.monthlyAllowance) || 0;
+            const bonus = parseFloat(document.getElementById(`pay-bonus-${empId}`)?.value) || 0;
+            const deduct = parseFloat(document.getElementById(`pay-deduct-${empId}`)?.value) || 0;
+            const status = document.getElementById(`pay-status-${empId}`)?.value || 'Pending';
+            const note = document.getElementById(`pay-note-${empId}`)?.value.trim() || '';
+            const netPay = Math.max(0, base + allow + bonus - deduct);
+
+            let cleanPhone = emp.phone.replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '233' + cleanPhone.slice(1);
+
+            let slip = `*FOCUSED WISE VENTURES - PAYSLIP (${monthStr})*\n` +
+                       `👤 *Employee:* ${emp.name}\n` +
+                       `💼 *Role:* ${emp.role}${emp.bikeId ? ` (${emp.bikeId})` : ''}\n\n` +
+                       `➕ *Base Salary:* GH₵ ${base.toFixed(2)}\n` +
+                       `➕ *Monthly Allowance:* GH₵ ${allow.toFixed(2)}\n` +
+                       `🏆 *Bonus / Award:* GH₵ ${bonus.toFixed(2)}\n` +
+                       `➖ *Advances / Shortages:* GH₵ ${deduct.toFixed(2)}\n\n` +
+                       `💰 *NET PAYABLE:* GH₵ ${netPay.toFixed(2)}\n` +
+                       `📌 *Status:* ${status}` +
+                       (note ? `\n📝 *Note:* ${note}` : '');
+
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(slip)}`, '_blank');
+        }
+    </script>
 </body>
 </html>
