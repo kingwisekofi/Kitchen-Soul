@@ -116,12 +116,12 @@
       <!-- Navigation & Action Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Order Food Tab -->
-        <button onclick="switchView('storefront')" id="orderFoodNavBtn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition">
+        <button type="button" onclick="switchView('storefront')" id="orderFoodNavBtn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition">
           <span>Order Food</span>
         </button>
 
         <!-- Refer a Friend Button -->
-        <button onclick="openReferralModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-stone-950 font-semibold text-xs sm:text-sm shadow-sm transition">
+        <button type="button" onclick="openReferralModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-stone-950 font-semibold text-xs sm:text-sm shadow-sm transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
@@ -129,17 +129,17 @@
           <span class="md:hidden">Share</span>
         </button>
 
-        <!-- Client Order Tracker Button -->
-        <button onclick="openTrackerModal()" id="trackerHeaderBtn" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition" title="Track My Orders">
+        <!-- Client Order Tracker Button (Strictly Private to This Device) -->
+        <button type="button" onclick="openTrackerModal()" id="trackerHeaderBtn" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition" title="Track My Orders">
           <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
           <span class="hidden sm:inline">My Orders</span>
-          <span id="myOrdersBadge" class="hidden px-1.5 py-0.2 bg-amber-400 text-stone-950 rounded-full text-[10px] font-bold">0</span>
+          <span id="myOrdersBadge" class="hidden px-1.5 py-0.5 bg-amber-400 text-stone-950 rounded-full text-[10px] font-bold">0</span>
         </button>
 
         <!-- Vendor Dashboard Toggle -->
-        <button onclick="handleVendorToggle()" id="vendorNavBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-soul-terracotta/90 hover:bg-soul-terracotta text-white font-medium text-xs sm:text-sm border border-orange-400/30 transition">
+        <button type="button" onclick="handleVendorToggle()" id="vendorNavBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-soul-terracotta/90 hover:bg-soul-terracotta text-white font-medium text-xs sm:text-sm border border-orange-400/30 transition">
           <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
@@ -279,7 +279,7 @@
 
       </div>
 
-      <!-- Right Column (5 cols): Budget Entry, Delivery Details & Dual Checkout -->
+      <!-- Right Column (5 cols): Budget Entry, Delivery Details, GPS & Unified Checkout -->
       <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-stone-200/90 space-y-5">
 
@@ -317,7 +317,7 @@
             </p>
           </div>
 
-          <!-- Customer Info & Fulfillment -->
+          <!-- Customer Info, GPS & Practical Catering Fields -->
           <div class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -343,10 +343,60 @@
               </div>
             </div>
 
-            <!-- Delivery Address / Landmark -->
-            <div id="deliveryAddressGroup">
-              <label for="deliveryLocation" class="block text-xs font-semibold text-stone-700 mb-1">Delivery Location / Landmark <span class="text-red-600">*</span></label>
-              <input type="text" id="deliveryLocation" placeholder="e.g. Near Gbetsiley Pure Oil, Tema/Ashaiman Junction..." class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
+            <!-- Delivery Address / Landmark + One-Tap Live GPS -->
+            <div id="deliveryAddressGroup" class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="deliveryLocation" class="block text-xs font-semibold text-stone-700">Delivery Location / GhanaPostGPS <span class="text-red-600">*</span></label>
+                <button type="button" id="gpsLocateBtn" onclick="captureGpsLocation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-bold transition">
+                  <span>📍</span>
+                  <span id="gpsBtnLabel">Share Live GPS</span>
+                </button>
+              </div>
+              <input type="text" id="deliveryLocation" placeholder="e.g. Near Gbetsiley Pure Oil, GT-123-4567..." class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
+              <!-- Confirmed GPS Coordinates Pill -->
+              <div id="gpsStatusPill" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950">
+                <div class="flex items-center gap-1.5 truncate">
+                  <span>✅</span>
+                  <span class="font-semibold truncate" id="gpsCoordsText">GPS Pin Attached</span>
+                  <a id="gpsPreviewLink" href="#" target="_blank" rel="noopener" class="underline font-bold text-emerald-700 shrink-0">View Map</a>
+                </div>
+                <button type="button" onclick="clearGpsLocation()" class="text-[11px] font-bold text-red-600 hover:underline shrink-0">Remove</button>
+              </div>
+            </div>
+
+            <!-- Practical Catering Fields: Packs & Preferred Time -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="packCount" class="block text-xs font-semibold text-stone-700 mb-1">Number of Packs / Bowls</label>
+                <select id="packCount" onchange="updateLiveSummary()" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-stone-800 focus:border-soul-terracotta focus:outline-none">
+                  <option value="1 Pack (Single)">1 Pack (Single)</option>
+                  <option value="2 Packs">2 Packs (Split Budget)</option>
+                  <option value="3 Packs">3 Packs (Split Budget)</option>
+                  <option value="4+ Packs (Group/Family)">4+ Packs (Group/Family)</option>
+                </select>
+              </div>
+              <div>
+                <label for="preferredTime" class="block text-xs font-semibold text-stone-700 mb-1">Preferred Ready / Delivery Time</label>
+                <select id="preferredTime" onchange="updateLiveSummary()" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-stone-800 focus:border-soul-terracotta focus:outline-none">
+                  <option value="ASAP (45–60 mins)">ASAP (45–60 mins)</option>
+                  <option value="Lunch (12:00 PM – 2:00 PM)">Lunch (12:00 PM – 2:00 PM)</option>
+                  <option value="Afternoon (2:00 PM – 5:00 PM)">Afternoon (2:00 PM – 5:00 PM)</option>
+                  <option value="Evening (5:00 PM – 7:30 PM)">Evening (5:00 PM – 7:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Payment Method Selector -->
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1.5">Preferred Payment Method</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setPaymentMethod('Mobile Money (MoMo)')" id="pay-Mobile Money (MoMo)" class="pay-btn py-2 px-2.5 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span>📱</span> Mobile Money (MoMo)
+                </button>
+                <button type="button" onclick="setPaymentMethod('Cash on Delivery / Pickup')" id="pay-Cash on Delivery / Pickup" class="pay-btn py-2 px-2.5 rounded-xl border-2 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span>💵</span> Cash on Delivery
+                </button>
+              </div>
             </div>
 
             <!-- Optional Referral Tag Input -->
@@ -367,23 +417,17 @@
             </div>
           </div>
 
-          <!-- Dual Order Action Buttons -->
-          <div class="space-y-2.5 pt-1">
-            <!-- Primary: Order via WhatsApp -->
-            <button type="button" id="waSubmitBtn" onclick="submitOrder('whatsapp')" class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-stone-950 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <!-- Unified One-Click Order Submission (Kitchen Dashboard + WhatsApp) -->
+          <div class="space-y-2 pt-1">
+            <button type="button" id="unifiedSubmitBtn" onclick="submitUnifiedOrder()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#25D366] to-emerald-500 hover:from-[#20bd5a] hover:to-emerald-600 active:scale-[0.99] text-stone-950 font-extrabold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition">
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
               </svg>
-              <span>Send Order via WhatsApp</span>
+              <span>Place Order (Kitchen &amp; WhatsApp)</span>
             </button>
-
-            <!-- Secondary: Send Direct to Kitchen Dashboard -->
-            <button type="button" id="dashSubmitBtn" onclick="submitOrder('dashboard')" class="w-full py-3 px-4 rounded-2xl bg-soul-terracotta hover:bg-[#9E3D1E] active:scale-[0.99] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-              <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>Submit Directly to Kitchen Dashboard</span>
-            </button>
+            <p class="text-[11px] text-center text-stone-500">
+              One tap logs your order directly to Kitchen Soul's live queue &amp; opens WhatsApp confirmation.
+            </p>
           </div>
 
         </div>
@@ -406,10 +450,10 @@
         <p class="text-xs sm:text-sm text-stone-500">Manage live client budget orders, update cooking progress, or log phone/walk-in requests.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <button onclick="openWalkInModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm shadow-sm transition">
+        <button type="button" onclick="openWalkInModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm shadow-sm transition">
           <span>+ Log Phone / Walk-in Order</span>
         </button>
-        <button onclick="switchView('storefront')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition">
+        <button type="button" onclick="switchView('storefront')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold text-xs sm:text-sm transition">
           <span>← Back to Storefront</span>
         </button>
       </div>
@@ -418,13 +462,13 @@
     <!-- KPI Summary Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Total Orders</span>
+        <span class="text-xs font-semibold text-stone-500">Total Active/Valid Orders</span>
         <div id="kpiTotalOrders" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">0</div>
-        <span class="text-[11px] text-emerald-700 font-medium">All recorded requests</span>
+        <span class="text-[11px] text-emerald-700 font-medium">Excludes cancelled orders</span>
       </div>
 
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Active Orders</span>
+        <span class="text-xs font-semibold text-stone-500">In-Progress Orders</span>
         <div id="kpiPendingOrders" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
         <span class="text-[11px] text-stone-500 font-medium">Pending / Cooking / Ready</span>
       </div>
@@ -445,11 +489,12 @@
     <!-- Filter Bar & Search -->
     <div class="bg-white rounded-2xl p-3.5 border border-stone-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-        <button onclick="setDashboardFilter('ALL')" data-filter="ALL" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-soul-charcoal text-white transition">All</button>
-        <button onclick="setDashboardFilter('Pending')" data-filter="Pending" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Pending</button>
-        <button onclick="setDashboardFilter('Cooking')" data-filter="Cooking" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cooking</button>
-        <button onclick="setDashboardFilter('Ready for Delivery/Pickup')" data-filter="Ready for Delivery/Pickup" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Ready</button>
-        <button onclick="setDashboardFilter('Completed')" data-filter="Completed" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Completed</button>
+        <button type="button" onclick="setDashboardFilter('ALL')" data-filter="ALL" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-soul-charcoal text-white transition">All</button>
+        <button type="button" onclick="setDashboardFilter('Pending')" data-filter="Pending" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Pending</button>
+        <button type="button" onclick="setDashboardFilter('Cooking')" data-filter="Cooking" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cooking</button>
+        <button type="button" onclick="setDashboardFilter('Ready for Delivery/Pickup')" data-filter="Ready for Delivery/Pickup" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Ready</button>
+        <button type="button" onclick="setDashboardFilter('Completed')" data-filter="Completed" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Completed</button>
+        <button type="button" onclick="setDashboardFilter('Cancelled')" data-filter="Cancelled" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cancelled</button>
       </div>
       <input type="text" id="dashboardSearch" oninput="renderDashboardOrders()" placeholder="Search client name, meal, or ID..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-soul-terracotta focus:outline-none sm:w-64" />
     </div>
@@ -470,7 +515,7 @@
       </div>
       <div class="flex items-center gap-4">
         <a href="tel:0249758678" class="hover:text-amber-400 font-semibold">📞 0249758678</a>
-        <button onclick="openReferralModal()" class="hover:text-amber-400 font-semibold">🎁 Refer &amp; Share</button>
+        <button type="button" onclick="openReferralModal()" class="hover:text-amber-400 font-semibold">🎁 Refer &amp; Share</button>
       </div>
     </div>
   </footer>
@@ -478,14 +523,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 1: REFERRAL & SHARE LINK GENERATOR                              -->
   <!-- ===================================================================== -->
-  <div id="referralModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="referralModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
       <div class="flex items-start justify-between">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Spread the Taste</span>
           <h3 class="font-display text-xl font-bold text-stone-900">Share Kitchen Soul with Friends</h3>
         </div>
-        <button onclick="closeModal('referralModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
+        <button type="button" onclick="closeModal('referralModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -516,30 +561,63 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: CLIENT ORDER TRACKER / CONFIRMATION MODAL                    -->
+  <!-- MODAL 2: CLIENT PRIVATE ORDER TRACKER & MULTI-CANCEL MODAL            -->
   <!-- ===================================================================== -->
-  <div id="trackerModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="trackerModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-4 max-h-[88vh] flex flex-col animate-fade-up">
       <div class="flex items-start justify-between shrink-0">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Live Status</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Private Device Orders</span>
           <h3 class="font-display text-xl font-bold text-stone-900">Your Kitchen Soul Orders</h3>
+          <p class="text-[11px] text-stone-500 mt-0.5">Only orders placed on this device are visible to you.</p>
         </div>
-        <button onclick="closeModal('trackerModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
+        <button type="button" onclick="closeModal('trackerModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
+      <!-- Multi-Cancel Action Bar (Visible when client has Pending orders) -->
+      <div id="multiCancelBar" class="hidden rounded-2xl bg-red-50 border border-red-200 px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <label class="inline-flex items-center gap-2 text-xs font-bold text-stone-800 cursor-pointer select-none">
+          <input type="checkbox" id="selectAllPendingCheckbox" onchange="toggleSelectAllPending(this.checked)" class="w-4 h-4 rounded border-stone-300 text-red-600 focus:ring-red-500" />
+          <span>Select All Pending (<span id="pendingSelectableCount">0</span>)</span>
+        </label>
+        <button type="button" id="cancelSelectedBtn" onclick="promptCancelSelectedOrders()" disabled class="px-3 py-1.5 rounded-xl bg-red-600 disabled:bg-stone-300 disabled:text-stone-500 hover:bg-red-700 text-white text-xs font-bold transition">
+          Cancel Selected
+        </button>
+      </div>
+
       <div id="clientOrdersContainer" class="flex-1 overflow-y-auto space-y-3 pr-1">
-        <!-- Populated dynamically -->
+        <!-- Populated dynamically with strictly this device's orders -->
       </div>
 
       <div class="pt-2 border-t border-stone-200 flex items-center justify-between gap-2 shrink-0">
-        <button onclick="closeModal('trackerModal'); openReferralModal();" class="text-xs font-bold text-amber-700 hover:underline">
+        <button type="button" onclick="closeModal('trackerModal'); openReferralModal();" class="text-xs font-bold text-amber-700 hover:underline">
           🎁 Love our service? Refer a friend!
         </button>
-        <button onclick="closeModal('trackerModal')" class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold">
+        <button type="button" onclick="closeModal('trackerModal')" class="px-4 py-2 rounded-xl bg-stone-900 text-white text-xs font-bold">
           Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2B: CLIENT CANCEL CONFIRMATION MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="clientCancelConfirmModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
+      <div class="space-y-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600">Cancel Order(s)</span>
+        <h3 class="font-display text-lg font-bold text-stone-900" id="clientCancelTitle">Cancel Selected Orders?</h3>
+        <p class="text-xs text-stone-600" id="clientCancelDesc">This will notify Kitchen Soul immediately that you cancelled these pending order(s).</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('clientCancelConfirmModal')" class="py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition">
+          Keep Orders
+        </button>
+        <button type="button" onclick="confirmClientCancelOrders()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">
+          Yes, Cancel
         </button>
       </div>
     </div>
@@ -548,14 +626,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: VENDOR PIN AUTH MODAL (NO PIN EXPOSED IN UI)                 -->
   <!-- ===================================================================== -->
-  <div id="vendorPinModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="vendorPinModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
       <div class="flex items-start justify-between">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-soul-terracotta">Owner Access</span>
           <h3 class="font-display text-xl font-bold text-stone-900">Kitchen Dashboard Login</h3>
         </div>
-        <button onclick="closeModal('vendorPinModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
+        <button type="button" onclick="closeModal('vendorPinModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -577,14 +655,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL 4: VENDOR MANUAL WALK-IN / PHONE ORDER MODAL                    -->
   <!-- ===================================================================== -->
-  <div id="walkInModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="walkInModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 max-h-[90vh] overflow-y-auto animate-fade-up">
       <div class="flex items-start justify-between">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Manual Entry</span>
           <h3 class="font-display text-xl font-bold text-stone-900">Log Phone / Walk-In Order</h3>
         </div>
-        <button onclick="closeModal('walkInModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
+        <button type="button" onclick="closeModal('walkInModal')" class="p-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -633,9 +711,9 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 5: DELETE CONFIRMATION MODAL (REPLACES window.confirm)          -->
+  <!-- MODAL 5: OWNER DELETE CONFIRMATION MODAL                              -->
   <!-- ===================================================================== -->
-  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
       <div class="space-y-1">
         <span class="text-xs font-bold uppercase tracking-wider text-red-600">Remove Order</span>
@@ -682,18 +760,26 @@
 
     let firebaseDb = null;
     let ordersDbRef = null;
-    let initialSeedChecked = false;
 
     // -----------------------------------------------------------------------
-    // 2. BUSINESS & MENU CONFIGURATION
+    // 2. BUSINESS, PRIVACY & MENU CONFIGURATION
     // -----------------------------------------------------------------------
-    const KITCHEN_PHONE_LOCAL = '0249758678';
     const KITCHEN_PHONE_INTL = '233249758678';
-    const KITCHEN_LOCATION = 'Gbetsiley Pure Oil';
     const MIN_ORDER_BUDGET = 100;
-    const STORAGE_KEY_ORDERS = 'kitchen_soul_orders_cache_v4';
-    const STORAGE_KEY_MY_IDS = 'kitchen_soul_my_order_ids_v4';
+    const STORAGE_KEY_ORDERS = 'kitchen_soul_orders_cache_v6';
+    const STORAGE_KEY_MY_IDS = 'kitchen_soul_my_order_ids_v6';
+    const STORAGE_KEY_DEVICE_ID = 'kitchen_soul_device_id_v6';
     const OWNER_AUTH_CODE = '1234';
+
+    function getOrCreateDeviceId() {
+      let devId = localStorage.getItem(STORAGE_KEY_DEVICE_ID);
+      if (!devId) {
+        devId = 'DEV-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem(STORAGE_KEY_DEVICE_ID, devId);
+      }
+      return devId;
+    }
+    const CLIENT_DEVICE_ID = getOrCreateDeviceId();
 
     const MENU_DATA = {
       fufu_omotuo: {
@@ -752,10 +838,15 @@
       spiceLevel: 'Medium Hot',
       budget: 100,
       fulfillment: 'Delivery',
+      paymentMethod: 'Mobile Money (MoMo)',
+      gpsCoords: null,
       referralCode: '',
       isVendorUnlocked: false,
       dashboardFilter: 'ALL',
       liveOrders: [],
+      selectedCancelIds: [],
+      pendingClientCancelIds: [],
+      isSubmitting: false,
       pendingDeleteId: null
     };
 
@@ -770,6 +861,7 @@
       selectCategory('fufu_omotuo');
       setSpiceLevel('Medium Hot');
       setFulfillment('Delivery');
+      setPaymentMethod('Mobile Money (MoMo)');
       updateMyOrdersBadge();
       updateReferralLinkPreview();
     });
@@ -782,8 +874,7 @@
 
         const connectedRef = ref(firebaseDb, '.info/connected');
         onValue(connectedRef, (snap) => {
-          const isConnected = snap.val() === true;
-          updateCloudBadge(isConnected);
+          updateCloudBadge(snap.val() === true);
         });
 
         onValue(ordersDbRef, (snapshot) => {
@@ -799,14 +890,9 @@
             localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
           } else {
             state.liveOrders = [];
-            if (!initialSeedChecked && getLocalCachedOrders().length === 0) {
-              initialSeedChecked = true;
-              seedInitialDemoOrders();
-              return;
-            }
+            localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify([]));
           }
 
-          initialSeedChecked = true;
           updateMyOrdersBadge();
           if (!document.getElementById('vendorDashboardView').classList.contains('hidden')) {
             renderDashboardOrders();
@@ -821,63 +907,6 @@
       } catch (err) {
         console.warn('Running with local storage fallback:', err);
         updateCloudBadge(false);
-        if (getLocalCachedOrders().length === 0) {
-          seedInitialDemoOrders();
-        }
-      }
-    }
-
-    async function seedInitialDemoOrders() {
-      const demoOrders = [
-        {
-          id: 'KS-1042',
-          createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
-          clientName: 'Ama Serwaa',
-          clientPhone: '0244112233',
-          categoryLabel: 'Fufu or Omo Tuo',
-          mealSummary: 'Fufu with Abunubunu + Light Soup',
-          soups: ['Abunubunu', 'Light Soup'],
-          proteins: ['Goat Meat', 'Snails', 'Wele'],
-          spiceLevel: 'Extra Hot Pepper',
-          notes: 'Extra Hot Pepper • Soft fufu please',
-          budget: 150,
-          fulfillment: 'Delivery',
-          location: 'Gbetsiley Pure Oil, near Methodist Church',
-          referredBy: 'Efua',
-          source: 'Web + WhatsApp',
-          status: 'Cooking'
-        },
-        {
-          id: 'KS-1041',
-          createdAt: new Date(Date.now() - 1000 * 60 * 95).toISOString(),
-          clientName: 'Kofi Mensah',
-          clientPhone: '0558994411',
-          categoryLabel: 'Banku Specials',
-          mealSummary: 'Banku with Hot Pepper & Tilapia',
-          soups: [],
-          proteins: ['Extra Tilapia', 'Shito & Green Pepper'],
-          spiceLevel: 'Medium Hot',
-          notes: 'Medium Hot • Fresh grilled tilapia',
-          budget: 120,
-          fulfillment: 'Pickup',
-          location: 'Pickup at Gbetsiley Pure Oil',
-          referredBy: '',
-          source: 'Direct Dashboard',
-          status: 'Ready for Delivery/Pickup'
-        }
-      ];
-
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(demoOrders));
-      state.liveOrders = demoOrders;
-
-      if (ordersDbRef && firebaseDb) {
-        for (const item of demoOrders) {
-          try {
-            await set(ref(firebaseDb, `kitchenSoulOrders/${item.id}`), item);
-          } catch (e) {
-            console.warn('Could not seed order to Firebase:', e);
-          }
-        }
       }
     }
 
@@ -917,13 +946,13 @@
       state.category = catKey;
 
       document.querySelectorAll('.category-tab').forEach(btn => {
-        btn.classList.remove('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-xs');
+        btn.classList.remove('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-sm');
         btn.classList.add('border-stone-200', 'bg-stone-50/50', 'text-stone-600', 'hover:border-stone-300');
       });
       const activeTab = document.getElementById(`tab-${catKey}`);
       if (activeTab) {
         activeTab.classList.remove('border-stone-200', 'bg-stone-50/50', 'text-stone-600', 'hover:border-stone-300');
-        activeTab.classList.add('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-xs');
+        activeTab.classList.add('border-soul-terracotta', 'bg-amber-50/90', 'text-soul-charcoal', 'shadow-sm');
       }
 
       if (catKey === 'fufu_omotuo') {
@@ -951,7 +980,7 @@
             <div class="grid grid-cols-2 gap-2.5">
               ${data.bases.map(base => `
                 <button type="button" onclick="setBase('${base}')"
-                  class="option-card p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center justify-between ${state.selectedBase === base ? 'border-soul-charcoal bg-soul-charcoal text-white shadow-xs' : 'border-stone-200 bg-white text-stone-800 hover:border-amber-400'}">
+                  class="option-card p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center justify-between ${state.selectedBase === base ? 'border-soul-charcoal bg-soul-charcoal text-white shadow-sm' : 'border-stone-200 bg-white text-stone-800 hover:border-amber-400'}">
                   <span>${base}</span>
                   <span>${state.selectedBase === base ? '✓' : ''}</span>
                 </button>
@@ -969,7 +998,7 @@
                 const active = state.selectedSoups.includes(soup.name);
                 return `
                   <button type="button" onclick="toggleSoup('${soup.name.replace(/'/g, "\\'")}')"
-                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
+                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-sm' : 'border-stone-200 bg-white hover:border-stone-300'}">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-sm text-stone-900">${soup.name}</span>
                       <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
@@ -994,7 +1023,7 @@
                 const active = state.selectedStews.includes(stew.name);
                 return `
                   <button type="button" onclick="toggleStew('${stew.name.replace(/'/g, "\\'")}')"
-                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
+                    class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-sm' : 'border-stone-200 bg-white hover:border-stone-300'}">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-sm text-stone-900">${stew.name}</span>
                       <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
@@ -1032,7 +1061,7 @@
                 const active = state.selectedBankuCombo === combo.name;
                 return `
                   <button type="button" onclick="setBankuCombo('${combo.name}')"
-                    class="option-card p-4 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
+                    class="option-card p-4 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-sm' : 'border-stone-200 bg-white hover:border-stone-300'}">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-sm sm:text-base text-stone-900">${combo.name}</span>
                       <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
@@ -1054,7 +1083,7 @@
         const isSelected = state.selectedProteins.includes(protein);
         return `
           <button type="button" onclick="toggleProtein('${protein.replace(/'/g, "\\'")}')"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${isSelected ? 'bg-soul-terracotta text-white border-soul-terracotta shadow-xs' : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'}">
+            class="px-3.5 py-2 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${isSelected ? 'bg-soul-terracotta text-white border-soul-terracotta shadow-sm' : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'}">
             <span>${isSelected ? '✓' : '+'}</span>
             <span>${protein}</span>
           </button>
@@ -1170,6 +1199,73 @@
       updateLiveSummary();
     };
 
+    window.setPaymentMethod = function(method) {
+      state.paymentMethod = method;
+      ['Mobile Money (MoMo)', 'Cash on Delivery / Pickup'].forEach(m => {
+        const btn = document.getElementById(`pay-${m}`);
+        if (!btn) return;
+        if (m === method) {
+          btn.classList.add('border-soul-charcoal', 'bg-soul-charcoal', 'text-white');
+          btn.classList.remove('border-stone-200', 'bg-white', 'text-stone-700');
+        } else {
+          btn.classList.remove('border-soul-charcoal', 'bg-soul-charcoal', 'text-white');
+          btn.classList.add('border-stone-200', 'bg-white', 'text-stone-700');
+        }
+      });
+      updateLiveSummary();
+    };
+
+    window.captureGpsLocation = function() {
+      if (!navigator.geolocation) {
+        showToast('GPS location is not supported on this browser. Please type your landmark.', 'error');
+        return;
+      }
+      const btnLabel = document.getElementById('gpsBtnLabel');
+      btnLabel.textContent = 'Locating...';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+          state.gpsCoords = { lat, lng, mapsUrl };
+
+          document.getElementById('gpsCoordsText').textContent = `GPS Attached (${lat}, ${lng})`;
+          document.getElementById('gpsPreviewLink').href = mapsUrl;
+          document.getElementById('gpsStatusPill').classList.remove('hidden');
+          btnLabel.textContent = 'Update GPS';
+
+          const locInput = document.getElementById('deliveryLocation');
+          if (!locInput.value.trim()) {
+            locInput.value = `GPS Pin (${lat}, ${lng})`;
+          }
+          updateLiveSummary();
+          showToast('Live GPS location attached to your order!', 'success');
+        },
+        (err) => {
+          btnLabel.textContent = 'Share Live GPS';
+          if (err.code === 1) {
+            showToast('Location permission denied. Please enable GPS or type your landmark.', 'error');
+          } else {
+            showToast('Could not pinpoint GPS right now. Please type your landmark.', 'info');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    };
+
+    window.clearGpsLocation = function() {
+      state.gpsCoords = null;
+      document.getElementById('gpsStatusPill').classList.add('hidden');
+      document.getElementById('gpsBtnLabel').textContent = 'Share Live GPS';
+      const locInput = document.getElementById('deliveryLocation');
+      if (locInput.value.startsWith('GPS Pin (')) {
+        locInput.value = '';
+      }
+      updateLiveSummary();
+      showToast('GPS pin removed.', 'info');
+    };
+
     function getCurrentMealDescription() {
       if (state.category === 'fufu_omotuo') {
         const soupsJoined = state.selectedSoups.length > 0 ? state.selectedSoups.join(' + ') : 'Light Soup';
@@ -1189,6 +1285,8 @@
       const helperNote = document.getElementById('budgetHelperNote');
       const rawBudget = parseFloat(budgetInput.value) || 0;
       const refValue = (document.getElementById('referralInput')?.value || '').trim();
+      const packCount = document.getElementById('packCount')?.value || '1 Pack (Single)';
+      const preferredTime = document.getElementById('preferredTime')?.value || 'ASAP (45–60 mins)';
       state.budget = rawBudget;
 
       document.getElementById('summaryBudgetBadge').textContent = `Budget: ₵${rawBudget}`;
@@ -1207,23 +1305,52 @@
       }
 
       document.getElementById('liveOrderSummaryText').innerHTML = `
-        <p><strong class="text-white">Meal:</strong> ${mealDesc}</p>
-        <p><strong class="text-white">Proteins:</strong> ${proteinsText}</p>
-        <p><strong class="text-white">Spice:</strong> ${state.spiceLevel} • <strong class="text-white">Method:</strong> ${fulfillText}</p>
-        ${refValue ? `<p class="text-amber-300 font-semibold">🎁 Referred by: ${refValue}</p>` : ''}
+        <p><strong class="text-white">Meal:</strong> ${escapeHtml(mealDesc)} <span class="text-amber-300">(${escapeHtml(packCount)})</span></p>
+        <p><strong class="text-white">Proteins:</strong> ${escapeHtml(proteinsText)}</p>
+        <p><strong class="text-white">Spice:</strong> ${escapeHtml(state.spiceLevel)} • <strong class="text-white">Time:</strong> ${escapeHtml(preferredTime)}</p>
+        <p><strong class="text-white">Method:</strong> ${escapeHtml(fulfillText)} • <strong class="text-white">Pay:</strong> ${escapeHtml(state.paymentMethod)}</p>
+        ${state.gpsCoords ? `<p class="text-emerald-300 font-semibold">📍 Live GPS Pin Attached</p>` : ''}
+        ${refValue ? `<p class="text-amber-300 font-semibold">🎁 Referred by: ${escapeHtml(refValue)}</p>` : ''}
       `;
     };
 
+    function resetOrderFormAfterSubmit() {
+      document.getElementById('customNotes').value = '';
+      document.getElementById('budgetAmount').value = '100';
+      document.getElementById('packCount').selectedIndex = 0;
+      document.getElementById('preferredTime').selectedIndex = 0;
+
+      document.getElementById('deliveryLocation').value = '';
+      state.gpsCoords = null;
+      document.getElementById('gpsStatusPill').classList.add('hidden');
+      document.getElementById('gpsBtnLabel').textContent = 'Share Live GPS';
+
+      state.selectedBase = 'Fufu';
+      state.selectedSoups = ['Abunubunu'];
+      state.selectedStews = ['Palava Sauce'];
+      state.selectedSide = 'Plain Rice';
+      state.selectedBankuCombo = 'Banku with Hot Pepper & Tilapia';
+      selectCategory('fufu_omotuo');
+      setSpiceLevel('Medium Hot');
+      setFulfillment('Delivery');
+      setPaymentMethod('Mobile Money (MoMo)');
+      updateLiveSummary();
+    }
+
     // -----------------------------------------------------------------------
-    // 6. DUAL ORDER SUBMISSION (FIREBASE REALTIME DB + WHATSAPP)
+    // 6. UNIFIED ONE-CLICK ORDER SUBMISSION (KITCHEN DASHBOARD + WHATSAPP)
     // -----------------------------------------------------------------------
-    window.submitOrder = async function(channel) {
+    window.submitUnifiedOrder = async function() {
+      if (state.isSubmitting) return;
+
       const budget = parseFloat(document.getElementById('budgetAmount').value);
       const clientName = document.getElementById('clientName').value.trim();
       const clientPhone = document.getElementById('clientPhone').value.trim();
       const deliveryLoc = document.getElementById('deliveryLocation').value.trim();
       const customNotes = document.getElementById('customNotes').value.trim();
       const referredBy = document.getElementById('referralInput').value.trim();
+      const packCount = document.getElementById('packCount').value;
+      const preferredTime = document.getElementById('preferredTime').value;
 
       if (!budget || isNaN(budget) || budget < MIN_ORDER_BUDGET) {
         showToast('Minimum order budget is 100 GH₵. Please enter ₵100 or more.', 'error');
@@ -1240,8 +1367,8 @@
         document.getElementById('clientPhone').focus();
         return;
       }
-      if (state.fulfillment === 'Delivery' && !deliveryLoc) {
-        showToast('Please enter your delivery location or nearest landmark.', 'error');
+      if (state.fulfillment === 'Delivery' && !deliveryLoc && !state.gpsCoords) {
+        showToast('Please enter your delivery landmark or tap "Share Live GPS".', 'error');
         document.getElementById('deliveryLocation').focus();
         return;
       }
@@ -1250,59 +1377,86 @@
         return;
       }
 
-      const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
-      const mealSummary = getCurrentMealDescription();
-      const locationText = state.fulfillment === 'Pickup' ? 'Pickup at Gbetsiley Pure Oil' : deliveryLoc;
-      const combinedNotes = [state.spiceLevel, customNotes].filter(Boolean).join(' • ');
+      state.isSubmitting = true;
+      const submitBtn = document.getElementById('unifiedSubmitBtn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70');
 
-      const newOrder = {
-        id: orderId,
-        createdAt: new Date().toISOString(),
-        clientName,
-        clientPhone,
-        categoryLabel: MENU_DATA[state.category].title,
-        mealSummary,
-        soups: state.category === 'fufu_omotuo' ? [...state.selectedSoups] : [],
-        proteins: [...state.selectedProteins],
-        spiceLevel: state.spiceLevel,
-        notes: combinedNotes,
-        budget,
-        fulfillment: state.fulfillment,
-        location: locationText,
-        referredBy,
-        source: channel === 'whatsapp' ? 'Web + WhatsApp' : 'Direct Dashboard',
-        status: 'Pending'
-      };
+      try {
+        const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
+        const mealSummary = getCurrentMealDescription();
+        const gpsUrl = state.gpsCoords ? state.gpsCoords.mapsUrl : '';
+        const locationText = state.fulfillment === 'Pickup'
+          ? 'Pickup at Gbetsiley Pure Oil'
+          : (deliveryLoc || (state.gpsCoords ? `GPS (${state.gpsCoords.lat}, ${state.gpsCoords.lng})` : ''));
+        const combinedNotes = [state.spiceLevel, packCount, preferredTime, customNotes].filter(Boolean).join(' • ');
 
-      await persistOrderToCloudAndLocal(newOrder);
+        const newOrder = {
+          id: orderId,
+          deviceId: CLIENT_DEVICE_ID,
+          createdAt: new Date().toISOString(),
+          clientName,
+          clientPhone,
+          categoryLabel: MENU_DATA[state.category].title,
+          mealSummary,
+          packCount,
+          preferredTime,
+          paymentMethod: state.paymentMethod,
+          soups: state.category === 'fufu_omotuo' ? [...state.selectedSoups] : [],
+          proteins: [...state.selectedProteins],
+          spiceLevel: state.spiceLevel,
+          notes: combinedNotes,
+          budget,
+          fulfillment: state.fulfillment,
+          location: locationText,
+          gpsUrl,
+          referredBy,
+          source: 'Kitchen + WhatsApp',
+          status: 'Pending'
+        };
 
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
-      myIds.unshift(orderId);
-      localStorage.setItem(STORAGE_KEY_MY_IDS, JSON.stringify(myIds));
-      updateMyOrdersBadge();
+        await persistOrderToCloudAndLocal(newOrder);
 
-      if (channel === 'whatsapp') {
+        // Save strictly to this device's private order list
+        const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
+        myIds.unshift(orderId);
+        localStorage.setItem(STORAGE_KEY_MY_IDS, JSON.stringify(myIds));
+        updateMyOrdersBadge();
+
+        // Build complete WhatsApp receipt
         const waMessage = [
           `🍲 *NEW ORDER - KITCHEN SOUL*`,
           `*Order ID:* ${orderId}`,
           `*Customer:* ${clientName} (${clientPhone})`,
           `*Meal:* ${mealSummary}`,
+          `*Packs/Servings:* ${packCount}`,
           `*Proteins:* ${newOrder.proteins.join(', ')}`,
           `*Spice:* ${state.spiceLevel}`,
           `*Client Budget:* GHS ₵${budget}`,
+          `*Preferred Time:* ${preferredTime}`,
+          `*Payment:* ${state.paymentMethod}`,
           `*Fulfillment:* ${state.fulfillment} (${locationText})`,
+          gpsUrl ? `*Live GPS Map:* ${gpsUrl}` : null,
           customNotes ? `*Notes:* ${customNotes}` : null,
           referredBy ? `*Referred By:* ${referredBy} 🎉` : null,
           ``,
-          `Please confirm my order & portion details. Thank you!`
+          `Order sent to Kitchen Dashboard. Please confirm portion details!`
         ].filter(Boolean).join('\n');
 
         const waUrl = `https://wa.me/${KITCHEN_PHONE_INTL}?text=${encodeURIComponent(waMessage)}`;
-        showToast(`Order ${orderId} synced! Opening WhatsApp...`, 'success');
-        window.open(waUrl, '_blank', 'noopener');
-      } else {
-        showToast(`Order ${orderId} sent directly to Kitchen Soul's live dashboard!`, 'success');
+
+        // Clear order builder immediately to prevent duplicate submissions
+        resetOrderFormAfterSubmit();
+
+        showToast(`Order ${orderId} sent to Kitchen Dashboard & WhatsApp!`, 'success');
         openTrackerModal();
+        window.open(waUrl, '_blank', 'noopener');
+      } finally {
+        setTimeout(() => {
+          state.isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-70');
+        }, 1200);
       }
     };
 
@@ -1330,15 +1484,24 @@
       }
     }
 
-    function getAllOrders() {
+    // Strict Client Isolation: Only returns orders placed from this client's browser/device
+    function getClientPrivateOrders() {
+      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
+      const allOrders = state.liveOrders.length > 0 ? state.liveOrders : getLocalCachedOrders();
+      return allOrders.filter(o => myIds.includes(o.id) || (o.deviceId && o.deviceId === CLIENT_DEVICE_ID));
+    }
+
+    // Used exclusively inside the PIN-protected Owner Dashboard
+    function getAllOrdersForOwner() {
+      if (!state.isVendorUnlocked) return [];
       return state.liveOrders.length > 0 ? state.liveOrders : getLocalCachedOrders();
     }
 
     function updateMyOrdersBadge() {
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
+      const myOrders = getClientPrivateOrders();
       const badge = document.getElementById('myOrdersBadge');
-      if (myIds.length > 0) {
-        badge.textContent = myIds.length;
+      if (myOrders.length > 0) {
+        badge.textContent = myOrders.length;
         badge.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
@@ -1346,51 +1509,147 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. CLIENT ORDER TRACKER MODAL
+    // 7. CLIENT PRIVATE ORDER TRACKER & MULTI-ORDER CANCELLATION
     // -----------------------------------------------------------------------
     window.openTrackerModal = function() {
+      state.selectedCancelIds = [];
       renderClientTrackerList();
       document.getElementById('trackerModal').classList.remove('hidden');
     };
 
     function renderClientTrackerList() {
-      const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
-      const allOrders = getAllOrders();
-      const myOrders = allOrders.filter(o => myIds.includes(o.id));
+      const myOrders = getClientPrivateOrders();
       const container = document.getElementById('clientOrdersContainer');
+      const multiBar = document.getElementById('multiCancelBar');
+      const pendingOrders = myOrders.filter(o => o.status === 'Pending');
+
+      if (pendingOrders.length > 0) {
+        multiBar.classList.remove('hidden');
+        document.getElementById('pendingSelectableCount').textContent = pendingOrders.length;
+        state.selectedCancelIds = state.selectedCancelIds.filter(id => pendingOrders.some(p => p.id === id));
+        const selectAllBox = document.getElementById('selectAllPendingCheckbox');
+        selectAllBox.checked = state.selectedCancelIds.length === pendingOrders.length && pendingOrders.length > 0;
+        const cancelBtn = document.getElementById('cancelSelectedBtn');
+        cancelBtn.disabled = state.selectedCancelIds.length === 0;
+        cancelBtn.textContent = state.selectedCancelIds.length > 0
+          ? `Cancel Selected (${state.selectedCancelIds.length})`
+          : 'Cancel Selected';
+      } else {
+        multiBar.classList.add('hidden');
+        state.selectedCancelIds = [];
+      }
 
       if (myOrders.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 px-4 space-y-2">
             <div class="text-4xl">🍽️</div>
             <p class="font-bold text-stone-800 text-sm">No orders placed from this device yet</p>
-            <p class="text-xs text-stone-500">Build your custom budget meal (from 100 GH₵) and submit it to track its cooking progress live!</p>
+            <p class="text-xs text-stone-500">Build your custom budget meal (from 100 GH₵) and submit it to track its cooking progress privately here!</p>
           </div>
         `;
       } else {
         container.innerHTML = myOrders.map(order => {
           const statusColor = getStatusBadgeClasses(order.status);
+          const isPending = order.status === 'Pending';
+          const isChecked = state.selectedCancelIds.includes(order.id);
           const followUpText = encodeURIComponent(`Hello Kitchen Soul! Checking up on my order ${order.id} (${order.mealSummary} - Budget ₵${order.budget}).`);
           return `
-            <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-xs text-stone-900">${order.id} • <span class="text-soul-green">₵${order.budget}</span></span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${order.status}</span>
+            <div class="rounded-2xl border ${isChecked ? 'border-red-400 bg-red-50/40' : 'border-stone-200 bg-stone-50'} p-4 space-y-2 transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  ${isPending ? `
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleOrderCancelSelect('${escapeHtml(order.id)}', this.checked)"
+                      aria-label="Select order ${escapeHtml(order.id)} to cancel"
+                      class="w-4 h-4 rounded border-stone-300 text-red-600 focus:ring-red-500 cursor-pointer" />
+                  ` : ''}
+                  <span class="font-extrabold text-xs text-stone-900">${escapeHtml(order.id)} • <span class="text-soul-green">₵${escapeHtml(order.budget)}</span></span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${escapeHtml(order.status)}</span>
               </div>
-              <p class="text-sm font-bold text-stone-900">${order.mealSummary}</p>
-              <p class="text-xs text-stone-600">Proteins: ${(order.proteins || []).join(', ')}</p>
-              <p class="text-[11px] text-stone-500">${order.fulfillment}: ${order.location}</p>
-              <div class="pt-1 flex items-center justify-between">
+              <p class="text-sm font-bold text-stone-900">${escapeHtml(order.mealSummary)} ${order.packCount ? `<span class="text-xs font-semibold text-stone-500">(${escapeHtml(order.packCount)})</span>` : ''}</p>
+              <p class="text-xs text-stone-600">Proteins: ${escapeHtml((order.proteins || []).join(', '))}</p>
+              <p class="text-[11px] text-stone-500">${escapeHtml(order.fulfillment)}: ${escapeHtml(order.location)} ${order.gpsUrl ? `• <a href="${escapeHtml(order.gpsUrl)}" target="_blank" rel="noopener" class="underline text-emerald-700 font-semibold">GPS Map</a>` : ''}</p>
+              <div class="pt-1.5 border-t border-stone-200/70 flex items-center justify-between gap-2">
                 <span class="text-[11px] text-stone-400">${formatTimeAgo(order.createdAt)}</span>
-                <a href="https://wa.me/${KITCHEN_PHONE_INTL}?text=${followUpText}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 hover:underline">
-                  Follow up on WhatsApp →
-                </a>
+                <div class="flex items-center gap-3">
+                  ${isPending ? `
+                    <button type="button" onclick="promptCancelSingleOrder('${escapeHtml(order.id)}')" class="text-xs font-bold text-red-600 hover:underline">
+                      Cancel Order
+                    </button>
+                  ` : ''}
+                  <a href="https://wa.me/${KITCHEN_PHONE_INTL}?text=${followUpText}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 hover:underline">
+                    WhatsApp →
+                  </a>
+                </div>
               </div>
             </div>
           `;
         }).join('');
       }
     }
+
+    window.toggleOrderCancelSelect = function(orderId, checked) {
+      if (checked) {
+        if (!state.selectedCancelIds.includes(orderId)) {
+          state.selectedCancelIds.push(orderId);
+        }
+      } else {
+        state.selectedCancelIds = state.selectedCancelIds.filter(id => id !== orderId);
+      }
+      renderClientTrackerList();
+    };
+
+    window.toggleSelectAllPending = function(checked) {
+      const pendingOrders = getClientPrivateOrders().filter(o => o.status === 'Pending');
+      state.selectedCancelIds = checked ? pendingOrders.map(o => o.id) : [];
+      renderClientTrackerList();
+    };
+
+    window.promptCancelSingleOrder = function(orderId) {
+      state.pendingClientCancelIds = [orderId];
+      document.getElementById('clientCancelTitle').textContent = `Cancel Order ${orderId}?`;
+      document.getElementById('clientCancelDesc').textContent = `Order ${orderId} will be marked Cancelled so Kitchen Soul does not prepare it.`;
+      document.getElementById('clientCancelConfirmModal').classList.remove('hidden');
+    };
+
+    window.promptCancelSelectedOrders = function() {
+      if (state.selectedCancelIds.length === 0) return;
+      state.pendingClientCancelIds = [...state.selectedCancelIds];
+      const count = state.pendingClientCancelIds.length;
+      document.getElementById('clientCancelTitle').textContent = `Cancel ${count} Selected Order${count > 1 ? 's' : ''}?`;
+      document.getElementById('clientCancelDesc').textContent = `Orders (${state.pendingClientCancelIds.join(', ')}) will be marked Cancelled immediately.`;
+      document.getElementById('clientCancelConfirmModal').classList.remove('hidden');
+    };
+
+    window.confirmClientCancelOrders = async function() {
+      const idsToCancel = [...state.pendingClientCancelIds];
+      if (idsToCancel.length === 0) return;
+
+      state.liveOrders = state.liveOrders.map(o =>
+        idsToCancel.includes(o.id) ? { ...o, status: 'Cancelled', cancelledAt: new Date().toISOString() } : o
+      );
+      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
+
+      if (firebaseDb) {
+        for (const id of idsToCancel) {
+          try {
+            await update(ref(firebaseDb, `kitchenSoulOrders/${id}`), {
+              status: 'Cancelled',
+              cancelledAt: new Date().toISOString()
+            });
+          } catch (err) {
+            console.error(`Failed to cancel order ${id} in Firebase:`, err);
+          }
+        }
+      }
+
+      state.selectedCancelIds = [];
+      state.pendingClientCancelIds = [];
+      closeModal('clientCancelConfirmModal');
+      renderClientTrackerList();
+      updateMyOrdersBadge();
+      showToast(`${idsToCancel.length} order${idsToCancel.length > 1 ? 's' : ''} cancelled.`, 'info');
+    };
 
     // -----------------------------------------------------------------------
     // 8. REFERRAL LINK GENERATOR & SHARING
@@ -1497,13 +1756,14 @@
     };
 
     window.renderDashboardOrders = function() {
-      const orders = getAllOrders();
+      const orders = getAllOrdersForOwner();
       const search = (document.getElementById('dashboardSearch').value || '').toLowerCase();
 
-      const totalOrders = orders.length;
+      const validOrders = orders.filter(o => o.status !== 'Cancelled');
+      const totalOrders = validOrders.length;
       const activeCount = orders.filter(o => ['Pending', 'Cooking', 'Ready for Delivery/Pickup'].includes(o.status)).length;
-      const totalRevenue = orders.reduce((acc, o) => acc + (Number(o.budget) || 0), 0);
-      const referralCount = orders.filter(o => (o.referredBy || o.referral || '').trim() !== '').length;
+      const totalRevenue = validOrders.reduce((acc, o) => acc + (Number(o.budget) || 0), 0);
+      const referralCount = validOrders.filter(o => (o.referredBy || o.referral || '').trim() !== '').length;
 
       document.getElementById('kpiTotalOrders').textContent = totalOrders;
       document.getElementById('kpiPendingOrders').textContent = activeCount;
@@ -1541,44 +1801,46 @@
         );
 
         return `
-          <div class="bg-white rounded-3xl p-5 border border-stone-200/90 shadow-xs flex flex-col justify-between gap-4">
+          <div class="bg-white rounded-3xl p-5 border ${order.status === 'Cancelled' ? 'border-red-200 opacity-75' : 'border-stone-200/90'} shadow-sm flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <!-- Card Header -->
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-extrabold text-xs px-2 py-0.5 rounded-md bg-soul-charcoal text-white">${order.id}</span>
-                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">${order.source || 'Web'}</span>
+                    <span class="font-extrabold text-xs px-2 py-0.5 rounded-md bg-soul-charcoal text-white">${escapeHtml(order.id)}</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">${escapeHtml(order.source || 'Web')}</span>
                     <span class="text-xs text-stone-400 font-medium">${formatTimeAgo(order.createdAt)}</span>
-                    ${referrerTag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🎁 Ref: ${referrerTag}</span>` : ''}
+                    ${referrerTag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🎁 Ref: ${escapeHtml(referrerTag)}</span>` : ''}
                   </div>
-                  <h4 class="font-bold text-base text-stone-900 mt-1.5">${order.clientName} • <a href="tel:${order.clientPhone}" class="text-soul-terracotta underline">${order.clientPhone}</a></h4>
+                  <h4 class="font-bold text-base text-stone-900 mt-1.5">${escapeHtml(order.clientName)} • <a href="tel:${escapeHtml(order.clientPhone)}" class="text-soul-terracotta underline">${escapeHtml(order.clientPhone)}</a></h4>
                 </div>
                 <div class="text-right shrink-0">
                   <span class="block text-[10px] uppercase font-bold text-stone-400">Budget</span>
-                  <span class="text-lg font-extrabold text-soul-green">₵${order.budget}</span>
+                  <span class="text-lg font-extrabold text-soul-green">₵${escapeHtml(order.budget)}</span>
                 </div>
               </div>
 
               <!-- Meal Details Box -->
               <div class="rounded-2xl bg-soul-cream p-3.5 border border-stone-200/70 space-y-1 text-xs">
-                <p class="font-bold text-sm text-stone-900">${order.mealSummary}</p>
-                <p class="text-stone-700"><strong>Proteins:</strong> ${(order.proteins || []).join(', ')}</p>
-                <p class="text-stone-700"><strong>${order.fulfillment}:</strong> ${order.location}</p>
-                ${order.notes ? `<p class="text-soul-terracotta font-medium pt-0.5">📝 "${order.notes}"</p>` : ''}
+                <p class="font-bold text-sm text-stone-900">${escapeHtml(order.mealSummary)} ${order.packCount ? `<span class="text-xs font-semibold text-soul-terracotta">• ${escapeHtml(order.packCount)}</span>` : ''}</p>
+                <p class="text-stone-700"><strong>Proteins:</strong> ${escapeHtml((order.proteins || []).join(', '))}</p>
+                <p class="text-stone-700"><strong>${escapeHtml(order.fulfillment)}:</strong> ${escapeHtml(order.location)} ${order.gpsUrl ? `• <a href="${escapeHtml(order.gpsUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold text-emerald-700 underline">📍 Open GPS Map</a>` : ''}</p>
+                ${order.preferredTime || order.paymentMethod ? `<p class="text-stone-600">${order.preferredTime ? `⏰ ${escapeHtml(order.preferredTime)}` : ''} ${order.paymentMethod ? `• 💳 ${escapeHtml(order.paymentMethod)}` : ''}</p>` : ''}
+                ${order.notes ? `<p class="text-soul-terracotta font-medium pt-0.5">📝 "${escapeHtml(order.notes)}"</p>` : ''}
               </div>
             </div>
 
             <!-- Card Footer Controls -->
             <div class="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${order.status}</span>
-                <select onchange="updateOrderStatus('${order.id}', this.value)" aria-label="Change order status"
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${escapeHtml(order.status)}</span>
+                <select onchange="updateOrderStatus('${escapeHtml(order.id)}', this.value)" aria-label="Change order status"
                   class="rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 focus:border-soul-terracotta focus:outline-none">
                   <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
                   <option value="Cooking" ${order.status === 'Cooking' ? 'selected' : ''}>Cooking</option>
                   <option value="Ready for Delivery/Pickup" ${order.status === 'Ready for Delivery/Pickup' ? 'selected' : ''}>Ready for Delivery/Pickup</option>
                   <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                  <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
                 </select>
               </div>
 
@@ -1587,7 +1849,7 @@
                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-emerald-950 font-bold text-xs transition">
                   <span>WhatsApp Customer</span>
                 </a>
-                <button onclick="promptDeleteOrder('${order.id}')" title="Remove Order" class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
+                <button type="button" onclick="promptDeleteOrder('${escapeHtml(order.id)}')" title="Remove Order" class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1678,6 +1940,7 @@
       const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
       const newOrder = {
         id: orderId,
+        deviceId: 'VENDOR-MANUAL',
         createdAt: new Date().toISOString(),
         clientName: name,
         clientPhone: phone,
@@ -1701,8 +1964,18 @@
     };
 
     // -----------------------------------------------------------------------
-    // 11. HELPERS & UI UTILITIES
+    // 11. HELPERS, ESCAPING & UI UTILITIES
     // -----------------------------------------------------------------------
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     window.closeModal = function(modalId) {
       document.getElementById(modalId).classList.add('hidden');
     };
@@ -1717,6 +1990,8 @@
           return 'bg-blue-100 text-blue-900 border border-blue-300';
         case 'Completed':
           return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
+        case 'Cancelled':
+          return 'bg-red-100 text-red-800 border border-red-300';
         default:
           return 'bg-stone-100 text-stone-800';
       }
@@ -1751,7 +2026,7 @@
         info: 'bg-soul-charcoal text-white border-stone-700'
       };
       toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 animate-fade-up ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
 
       setTimeout(() => {
