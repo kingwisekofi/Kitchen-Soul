@@ -9,10 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
 
-  <!-- Firebase v10 Compat SDKs (Runs directly on GitHub Pages without build tools) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -83,25 +79,25 @@
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Referral Banner (Shown automatically if URL has ?ref=Name) -->
+  <!-- Top Referral Welcome Banner (Shown automatically when URL contains ?ref=Name) -->
   <div id="referralWelcomeBanner" class="hidden bg-gradient-to-r from-amber-600 via-amber-500 to-orange-600 text-white px-4 py-2.5 text-center text-xs sm:text-sm font-medium shadow-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-      <span>🎉 Welcome to <strong>Kitchen Soul</strong>! Referred by <strong id="referrerBadgeName" class="underline decoration-white/60">a Friend</strong>. Enjoy custom-budget authentic meals!</span>
+      <span>🎉 Welcome to <strong>Kitchen Soul</strong>! Referred by <strong id="referrerBadgeName" class="underline decoration-white/60">a Friend</strong>. Enjoy custom-budget authentic Ghanaian meals!</span>
     </div>
   </div>
 
-  <!-- Main Header -->
+  <!-- Main Sticky Navigation Header -->
   <header class="sticky top-0 z-40 bg-soul-charcoal text-white shadow-md border-b border-stone-800">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('storefront')">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-soul-terracotta/30 border border-amber-400/40 flex items-center justify-center text-xl sm:text-2xl shadow-inner">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-soul-terracotta/30 border border-amber-400/40 flex items-center justify-center text-xl sm:text-2xl shadow-inner shrink-0">
           🍲
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-amber-50 leading-none">Kitchen Soul</h1>
-            <!-- Live Cloud Sync Status Badge -->
+            <!-- Live Cloud Sync Status Indicator -->
             <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
               <span id="cloudSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
               <span id="cloudSyncText">Connecting...</span>
@@ -118,7 +114,12 @@
       </div>
 
       <!-- Navigation & Action Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Order Food Tab -->
+        <button onclick="switchView('storefront')" id="orderFoodNavBtn" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm border border-white/15 transition">
+          <span>Order Food</span>
+        </button>
+
         <!-- Refer a Friend Button -->
         <button onclick="openReferralModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-stone-950 font-semibold text-xs sm:text-sm shadow-sm transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -163,7 +164,7 @@
           Tell Us Your Craving &amp; Your Budget — <span class="text-amber-400">We Cook to Match!</span>
         </h2>
         <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
-          Orders start from <strong>100 GH₵</strong>. Pick your Fufu, Omo Tuo, Banku, or rich Ghanaian stews, choose your favorite proteins, and we will portion generously to match your budget!
+          Orders start from <strong>100 GH₵</strong>. Pick your Fufu, Omo Tuo, Banku, or rich Ghanaian stews, mix your favorite soups &amp; proteins, and we will portion generously to match your pocket!
         </p>
         <div class="pt-2 flex flex-wrap items-center gap-3">
           <a href="#orderBuilderSection" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow transition">
@@ -189,7 +190,7 @@
       <!-- Left Column (7 cols): Menu & Meal Customizer -->
       <div class="lg:col-span-7 space-y-6">
 
-        <!-- Step 1: Choose Category -->
+        <!-- Step 1: Choose Category & Dish -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-stone-200/80 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -287,7 +288,7 @@
             <h3 class="text-lg sm:text-xl font-bold text-stone-900">Your Budget &amp; Order Details</h3>
           </div>
 
-          <!-- Budget Input Section -->
+          <!-- Budget Input Section (Strictly starts from 100 GH₵) -->
           <div class="rounded-2xl bg-soul-cream border border-amber-300/80 p-4 space-y-3">
             <div class="flex items-center justify-between">
               <label for="budgetAmount" class="text-sm font-bold text-stone-900">Your Meal Budget (GH₵) <span class="text-red-600">*</span></label>
@@ -300,7 +301,7 @@
               <button type="button" onclick="setBudget(150)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵150</button>
               <button type="button" onclick="setBudget(200)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵200</button>
               <button type="button" onclick="setBudget(300)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵300</button>
-              <button type="button" onclick="setBudget(500)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵500+</button>
+              <button type="button" onclick="setBudget(500)" class="budget-chip py-1.5 px-1.5 rounded-xl border border-stone-300 bg-white hover:border-soul-terracotta text-xs font-bold text-stone-800 transition">₵500</button>
             </div>
 
             <!-- Custom Amount Input -->
@@ -345,13 +346,13 @@
             <!-- Delivery Address / Landmark -->
             <div id="deliveryAddressGroup">
               <label for="deliveryLocation" class="block text-xs font-semibold text-stone-700 mb-1">Delivery Location / Landmark <span class="text-red-600">*</span></label>
-              <input type="text" id="deliveryLocation" placeholder="e.g. Near Gbetsiley Pure Oil, Community 25 Junction..." class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
+              <input type="text" id="deliveryLocation" placeholder="e.g. Near Gbetsiley Pure Oil, Tema/Ashaiman Junction..." class="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-soul-terracotta focus:outline-none focus:ring-2 focus:ring-soul-terracotta/20" />
             </div>
 
             <!-- Optional Referral Tag Input -->
             <div id="referralInputWrapper">
               <label for="referralInput" class="block text-xs font-semibold text-stone-700 mb-1">Referred By (Optional)</label>
-              <input type="text" id="referralInput" placeholder="Friend's name if someone referred you" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-soul-terracotta focus:bg-white focus:outline-none" />
+              <input type="text" id="referralInput" oninput="updateLiveSummary()" placeholder="Friend's name if someone referred you" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-800 focus:border-soul-terracotta focus:bg-white focus:outline-none" />
             </div>
           </div>
 
@@ -423,9 +424,9 @@
       </div>
 
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
-        <span class="text-xs font-semibold text-stone-500">Active / Pending</span>
+        <span class="text-xs font-semibold text-stone-500">Active Orders</span>
         <div id="kpiPendingOrders" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
-        <span class="text-[11px] text-stone-500 font-medium">Needs cooking or delivery</span>
+        <span class="text-[11px] text-stone-500 font-medium">Pending / Cooking / Ready</span>
       </div>
 
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-sm">
@@ -447,7 +448,7 @@
         <button onclick="setDashboardFilter('ALL')" data-filter="ALL" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-soul-charcoal text-white transition">All</button>
         <button onclick="setDashboardFilter('Pending')" data-filter="Pending" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Pending</button>
         <button onclick="setDashboardFilter('Cooking')" data-filter="Cooking" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cooking</button>
-        <button onclick="setDashboardFilter('Ready / Out')" data-filter="Ready / Out" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Ready / Out</button>
+        <button onclick="setDashboardFilter('Ready for Delivery/Pickup')" data-filter="Ready for Delivery/Pickup" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Ready</button>
         <button onclick="setDashboardFilter('Completed')" data-filter="Completed" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Completed</button>
       </div>
       <input type="text" id="dashboardSearch" oninput="renderDashboardOrders()" placeholder="Search client name, meal, or ID..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-soul-terracotta focus:outline-none sm:w-64" />
@@ -508,7 +509,7 @@
           <span>Share on WhatsApp</span>
         </button>
         <button type="button" onclick="copyReferralLink()" class="py-3 px-4 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition">
-          <span>Copy Referral Link</span>
+          <span>Copy Link</span>
         </button>
       </div>
     </div>
@@ -545,7 +546,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: VENDOR PIN AUTH MODAL                                        -->
+  <!-- MODAL 3: VENDOR PIN AUTH MODAL (NO PIN EXPOSED IN UI)                 -->
   <!-- ===================================================================== -->
   <div id="vendorPinModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
@@ -560,11 +561,11 @@
       </div>
 
       <p class="text-xs text-stone-600">
-        Enter the Kitchen Soul owner PIN to manage orders.
+        Enter the authorized Kitchen Soul PIN to access the order queue.
       </p>
 
       <div>
-        <input type="password" id="vendorPinInput" maxlength="6" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') verifyVendorPin()" class="w-full text-center tracking-[0.35em] text-2xl font-bold rounded-xl border-2 border-stone-300 py-3 focus:border-soul-terracotta focus:outline-none" />
+        <input type="password" id="vendorPinInput" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyVendorPin()" class="w-full text-center tracking-[0.4em] text-2xl font-bold rounded-xl border-2 border-stone-300 py-3 focus:border-soul-terracotta focus:outline-none" />
       </div>
 
       <button type="button" onclick="verifyVendorPin()" class="w-full py-3 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white font-bold text-sm transition">
@@ -602,7 +603,7 @@
 
         <div>
           <label class="block font-semibold text-stone-700 mb-1">Meal Combo Description *</label>
-          <input type="text" id="walkInMeal" placeholder="e.g. Fufu + Abunubunu + Goat Meat & Snails" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
+          <input type="text" id="walkInMeal" placeholder="e.g. Fufu + Abunubunu & Light Soup + Goat Meat" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -632,9 +633,40 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION & FIREBASE REALTIME SYNC LOGIC                 -->
+  <!-- MODAL 5: DELETE CONFIRMATION MODAL (REPLACES window.confirm)          -->
   <!-- ===================================================================== -->
-  <script>
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 space-y-4 animate-fade-up">
+      <div class="space-y-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600">Remove Order</span>
+        <h3 class="font-display text-lg font-bold text-stone-900">Delete Order <span id="deleteTargetOrderId"></span>?</h3>
+        <p class="text-xs text-stone-600">This will permanently remove the order from the Kitchen Soul dashboard queue.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="closeModal('deleteConfirmModal')" class="py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs transition">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmDeleteOrder()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">
+          Yes, Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE v10 MODULAR SDK + APPLICATION LOGIC                          -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      update,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
     // -----------------------------------------------------------------------
     // 1. FIREBASE CONFIGURATION & INITIALIZATION
     // -----------------------------------------------------------------------
@@ -649,8 +681,8 @@
     };
 
     let firebaseDb = null;
-    let ordersRef = null;
-    let isFirebaseConnected = false;
+    let ordersDbRef = null;
+    let initialSeedChecked = false;
 
     // -----------------------------------------------------------------------
     // 2. BUSINESS & MENU CONFIGURATION
@@ -659,14 +691,14 @@
     const KITCHEN_PHONE_INTL = '233249758678';
     const KITCHEN_LOCATION = 'Gbetsiley Pure Oil';
     const MIN_ORDER_BUDGET = 100;
-    const STORAGE_KEY_ORDERS = 'kitchen_soul_orders_cache_v3';
-    const STORAGE_KEY_MY_IDS = 'kitchen_soul_my_order_ids_v3';
-    const VENDOR_PIN = '1234';
+    const STORAGE_KEY_ORDERS = 'kitchen_soul_orders_cache_v4';
+    const STORAGE_KEY_MY_IDS = 'kitchen_soul_my_order_ids_v4';
+    const OWNER_AUTH_CODE = '1234';
 
     const MENU_DATA = {
       fufu_omotuo: {
         title: 'Fufu or Omo Tuo',
-        bases: ['Fufu', 'Omo Tuo (Rice Balls)'],
+        bases: ['Fufu', 'Omo Tuo'],
         soups: [
           { name: 'Light Soup', desc: 'Aromatic spiced tomato & herb broth' },
           { name: 'Groundnut Soup', desc: 'Rich, creamy roasted peanut soup' },
@@ -689,19 +721,19 @@
           { name: 'Palava Sauce', desc: 'Kontomire & agushie (melon seed) stew' },
           { name: 'Okro Stew', desc: 'Richly seasoned chunky okro stew' }
         ],
-        sides: ['Plain Boiled Rice', 'Boiled Yam', 'Ripe Plantain (Ampesi)', 'Banku', 'Kenkey', 'Stew Only (No Side)'],
+        sides: ['Plain Rice', 'Boiled Yam', 'Ripe Plantain', 'Kenkey', 'Stew Only'],
         proteins: [
-          'Chicken', 'Beef', 'Dry Fish', 'Tilapia', 'Wele', 'Assorted Meat', 'Boiled/Fried Egg'
+          'Chicken', 'Fish', 'Beef', 'Boiled Egg', 'Assorted'
         ]
       },
       banku: {
         title: 'Banku Specials',
         combos: [
           { name: 'Banku with Hot Pepper & Tilapia', desc: 'Freshly grilled tilapia, shito, fresh ground pepper & onions' },
-          { name: 'Banku with Okro Stew / Okro Soup', desc: 'Slippery, rich okro soup/stew loaded with assorted proteins' }
+          { name: 'Banku with Okro Stew/Soup', desc: 'Slippery, rich okro soup/stew loaded with assorted proteins' }
         ],
         proteins: [
-          'Tilapia', 'Crab', 'Wele', 'Beef', 'Goat Meat', 'Dry Fish', 'Assorted Meat'
+          'Extra Tilapia', 'Crab', 'Wele', 'Beef', 'Shito & Green Pepper'
         ]
       }
     };
@@ -709,12 +741,12 @@
     // -----------------------------------------------------------------------
     // 3. APPLICATION STATE
     // -----------------------------------------------------------------------
-    let state = {
+    const state = {
       category: 'fufu_omotuo',
       selectedBase: 'Fufu',
       selectedSoups: ['Abunubunu'],
-      selectedStew: 'Palava Sauce',
-      selectedSide: 'Plain Boiled Rice',
+      selectedStews: ['Palava Sauce'],
+      selectedSide: 'Plain Rice',
       selectedBankuCombo: 'Banku with Hot Pepper & Tilapia',
       selectedProteins: ['Goat Meat'],
       spiceLevel: 'Medium Hot',
@@ -723,14 +755,14 @@
       referralCode: '',
       isVendorUnlocked: false,
       dashboardFilter: 'ALL',
-      liveOrders: []
+      liveOrders: [],
+      pendingDeleteId: null
     };
 
     // -----------------------------------------------------------------------
     // 4. INITIALIZATION & FIREBASE REALTIME LISTENERS
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      // Load cached orders immediately for zero-lag startup
       state.liveOrders = getLocalCachedOrders();
 
       initFirebaseSync();
@@ -744,23 +776,17 @@
 
     function initFirebaseSync() {
       try {
-        if (typeof firebase === 'undefined') {
-          throw new Error('Firebase SDK not loaded');
-        }
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        firebaseDb = firebase.database();
-        ordersRef = firebaseDb.ref('kitchenSoulOrders');
+        const app = initializeApp(firebaseConfig);
+        firebaseDb = getDatabase(app);
+        ordersDbRef = ref(firebaseDb, 'kitchenSoulOrders');
 
-        // Monitor connection status
-        firebaseDb.ref('.info/connected').on('value', (snap) => {
-          isFirebaseConnected = snap.val() === true;
-          updateCloudBadge(isFirebaseConnected);
+        const connectedRef = ref(firebaseDb, '.info/connected');
+        onValue(connectedRef, (snap) => {
+          const isConnected = snap.val() === true;
+          updateCloudBadge(isConnected);
         });
 
-        // Listen for real-time order updates across all clients
-        ordersRef.on('value', (snapshot) => {
+        onValue(ordersDbRef, (snapshot) => {
           const val = snapshot.val();
           if (val) {
             const parsed = Object.keys(val).map(key => ({
@@ -768,17 +794,19 @@
               id: val[key].id || key,
               proteins: Array.isArray(val[key].proteins) ? val[key].proteins : ['As Specified']
             }));
-            // Sort newest first
             parsed.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
             state.liveOrders = parsed;
+            localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
           } else {
             state.liveOrders = [];
+            if (!initialSeedChecked && getLocalCachedOrders().length === 0) {
+              initialSeedChecked = true;
+              seedInitialDemoOrders();
+              return;
+            }
           }
 
-          // Keep localStorage cache synchronized as offline backup
-          localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
-
-          // Refresh any open views/modals dynamically
+          initialSeedChecked = true;
           updateMyOrdersBadge();
           if (!document.getElementById('vendorDashboardView').classList.contains('hidden')) {
             renderDashboardOrders();
@@ -793,6 +821,63 @@
       } catch (err) {
         console.warn('Running with local storage fallback:', err);
         updateCloudBadge(false);
+        if (getLocalCachedOrders().length === 0) {
+          seedInitialDemoOrders();
+        }
+      }
+    }
+
+    async function seedInitialDemoOrders() {
+      const demoOrders = [
+        {
+          id: 'KS-1042',
+          createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
+          clientName: 'Ama Serwaa',
+          clientPhone: '0244112233',
+          categoryLabel: 'Fufu or Omo Tuo',
+          mealSummary: 'Fufu with Abunubunu + Light Soup',
+          soups: ['Abunubunu', 'Light Soup'],
+          proteins: ['Goat Meat', 'Snails', 'Wele'],
+          spiceLevel: 'Extra Hot Pepper',
+          notes: 'Extra Hot Pepper • Soft fufu please',
+          budget: 150,
+          fulfillment: 'Delivery',
+          location: 'Gbetsiley Pure Oil, near Methodist Church',
+          referredBy: 'Efua',
+          source: 'Web + WhatsApp',
+          status: 'Cooking'
+        },
+        {
+          id: 'KS-1041',
+          createdAt: new Date(Date.now() - 1000 * 60 * 95).toISOString(),
+          clientName: 'Kofi Mensah',
+          clientPhone: '0558994411',
+          categoryLabel: 'Banku Specials',
+          mealSummary: 'Banku with Hot Pepper & Tilapia',
+          soups: [],
+          proteins: ['Extra Tilapia', 'Shito & Green Pepper'],
+          spiceLevel: 'Medium Hot',
+          notes: 'Medium Hot • Fresh grilled tilapia',
+          budget: 120,
+          fulfillment: 'Pickup',
+          location: 'Pickup at Gbetsiley Pure Oil',
+          referredBy: '',
+          source: 'Direct Dashboard',
+          status: 'Ready for Delivery/Pickup'
+        }
+      ];
+
+      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(demoOrders));
+      state.liveOrders = demoOrders;
+
+      if (ordersDbRef && firebaseDb) {
+        for (const item of demoOrders) {
+          try {
+            await set(ref(firebaseDb, `kitchenSoulOrders/${item.id}`), item);
+          } catch (e) {
+            console.warn('Could not seed order to Firebase:', e);
+          }
+        }
       }
     }
 
@@ -815,9 +900,9 @@
 
     function detectUrlReferral() {
       const params = new URLSearchParams(window.location.search);
-      const ref = params.get('ref');
-      if (ref && ref.trim().length > 0) {
-        const cleanRef = ref.trim();
+      const refParam = params.get('ref');
+      if (refParam && refParam.trim().length > 0) {
+        const cleanRef = refParam.trim();
         state.referralCode = cleanRef;
         document.getElementById('referrerBadgeName').textContent = cleanRef;
         document.getElementById('referralWelcomeBanner').classList.remove('hidden');
@@ -828,7 +913,7 @@
     // -----------------------------------------------------------------------
     // 5. STOREFRONT MENU BUILDER LOGIC
     // -----------------------------------------------------------------------
-    function selectCategory(catKey) {
+    window.selectCategory = function(catKey) {
       state.category = catKey;
 
       document.querySelectorAll('.category-tab').forEach(btn => {
@@ -846,13 +931,13 @@
       } else if (catKey === 'stews') {
         state.selectedProteins = ['Chicken'];
       } else if (catKey === 'banku') {
-        state.selectedProteins = ['Tilapia'];
+        state.selectedProteins = ['Extra Tilapia'];
       }
 
       renderCategoryOptions();
       renderProteinChips();
       updateLiveSummary();
-    }
+    };
 
     function renderCategoryOptions() {
       const container = document.getElementById('categoryOptionsContainer');
@@ -877,7 +962,7 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <label class="block text-xs font-bold uppercase tracking-wide text-stone-500">2. Choose Your Soup(s) (Select one or more)</label>
-              <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">${state.selectedSoups.length} selected</span>
+              <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">${state.selectedSoups.length} selected</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${data.soups.map(soup => {
@@ -900,16 +985,19 @@
         const data = MENU_DATA.stews;
         container.innerHTML = `
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">1. Choose Your Stew</label>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold uppercase tracking-wide text-stone-500">1. Choose Your Stew(s) (Select one or more)</label>
+              <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">${state.selectedStews.length} selected</span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${data.stews.map(stew => {
-                const active = state.selectedStew === stew.name;
+                const active = state.selectedStews.includes(stew.name);
                 return `
-                  <button type="button" onclick="setStew('${stew.name}')"
+                  <button type="button" onclick="toggleStew('${stew.name.replace(/'/g, "\\'")}')"
                     class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-sm text-stone-900">${stew.name}</span>
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
                     </div>
                     <p class="text-[11px] text-stone-500 mt-1">${stew.desc}</p>
                   </button>
@@ -920,7 +1008,7 @@
 
           <div>
             <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">2. Pair With (Optional Side)</label>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               ${data.sides.map(side => {
                 const active = state.selectedSide === side;
                 return `
@@ -974,13 +1062,13 @@
       }).join('');
     }
 
-    function setBase(base) {
+    window.setBase = function(base) {
       state.selectedBase = base;
       renderCategoryOptions();
       updateLiveSummary();
-    }
+    };
 
-    function toggleSoup(soup) {
+    window.toggleSoup = function(soup) {
       const idx = state.selectedSoups.indexOf(soup);
       if (idx > -1) {
         if (state.selectedSoups.length > 1) {
@@ -994,27 +1082,37 @@
       }
       renderCategoryOptions();
       updateLiveSummary();
-    }
+    };
 
-    function setStew(stew) {
-      state.selectedStew = stew;
+    window.toggleStew = function(stew) {
+      const idx = state.selectedStews.indexOf(stew);
+      if (idx > -1) {
+        if (state.selectedStews.length > 1) {
+          state.selectedStews.splice(idx, 1);
+        } else {
+          showToast('Please keep at least one stew selected.', 'info');
+          return;
+        }
+      } else {
+        state.selectedStews.push(stew);
+      }
       renderCategoryOptions();
       updateLiveSummary();
-    }
+    };
 
-    function setSide(side) {
+    window.setSide = function(side) {
       state.selectedSide = side;
       renderCategoryOptions();
       updateLiveSummary();
-    }
+    };
 
-    function setBankuCombo(combo) {
+    window.setBankuCombo = function(combo) {
       state.selectedBankuCombo = combo;
       renderCategoryOptions();
       updateLiveSummary();
-    }
+    };
 
-    function setSpiceLevel(level) {
+    window.setSpiceLevel = function(level) {
       state.spiceLevel = level;
       ['Mild Pepper', 'Medium Hot', 'Extra Hot Pepper'].forEach(lvl => {
         const btn = document.getElementById(`spice-${lvl}`);
@@ -1028,9 +1126,9 @@
         }
       });
       updateLiveSummary();
-    }
+    };
 
-    function toggleProtein(protein) {
+    window.toggleProtein = function(protein) {
       const idx = state.selectedProteins.indexOf(protein);
       if (idx > -1) {
         if (state.selectedProteins.length > 1) {
@@ -1043,14 +1141,14 @@
       }
       renderProteinChips();
       updateLiveSummary();
-    }
+    };
 
-    function setBudget(amount) {
+    window.setBudget = function(amount) {
       document.getElementById('budgetAmount').value = amount;
       updateLiveSummary();
-    }
+    };
 
-    function setFulfillment(mode) {
+    window.setFulfillment = function(mode) {
       state.fulfillment = mode;
       ['Delivery', 'Pickup'].forEach(m => {
         const btn = document.getElementById(`fulfill-${m}`);
@@ -1070,25 +1168,27 @@
         addrGroup.classList.remove('hidden');
       }
       updateLiveSummary();
-    }
+    };
 
     function getCurrentMealDescription() {
       if (state.category === 'fufu_omotuo') {
         const soupsJoined = state.selectedSoups.length > 0 ? state.selectedSoups.join(' + ') : 'Light Soup';
         return `${state.selectedBase} with ${soupsJoined}`;
       } else if (state.category === 'stews') {
-        return state.selectedSide === 'Stew Only (No Side)'
-          ? `${state.selectedStew} (Stew Only)`
-          : `${state.selectedStew} + ${state.selectedSide}`;
+        const stewsJoined = state.selectedStews.length > 0 ? state.selectedStews.join(' + ') : 'Palava Sauce';
+        return state.selectedSide === 'Stew Only'
+          ? `${stewsJoined} (Stew Only)`
+          : `${stewsJoined} + ${state.selectedSide}`;
       } else {
         return state.selectedBankuCombo;
       }
     }
 
-    function updateLiveSummary() {
+    window.updateLiveSummary = function() {
       const budgetInput = document.getElementById('budgetAmount');
       const helperNote = document.getElementById('budgetHelperNote');
       const rawBudget = parseFloat(budgetInput.value) || 0;
+      const refValue = (document.getElementById('referralInput')?.value || '').trim();
       state.budget = rawBudget;
 
       document.getElementById('summaryBudgetBadge').textContent = `Budget: ₵${rawBudget}`;
@@ -1110,19 +1210,20 @@
         <p><strong class="text-white">Meal:</strong> ${mealDesc}</p>
         <p><strong class="text-white">Proteins:</strong> ${proteinsText}</p>
         <p><strong class="text-white">Spice:</strong> ${state.spiceLevel} • <strong class="text-white">Method:</strong> ${fulfillText}</p>
+        ${refValue ? `<p class="text-amber-300 font-semibold">🎁 Referred by: ${refValue}</p>` : ''}
       `;
-    }
+    };
 
     // -----------------------------------------------------------------------
     // 6. DUAL ORDER SUBMISSION (FIREBASE REALTIME DB + WHATSAPP)
     // -----------------------------------------------------------------------
-    async function submitOrder(channel) {
+    window.submitOrder = async function(channel) {
       const budget = parseFloat(document.getElementById('budgetAmount').value);
       const clientName = document.getElementById('clientName').value.trim();
       const clientPhone = document.getElementById('clientPhone').value.trim();
       const deliveryLoc = document.getElementById('deliveryLocation').value.trim();
       const customNotes = document.getElementById('customNotes').value.trim();
-      const referral = document.getElementById('referralInput').value.trim();
+      const referredBy = document.getElementById('referralInput').value.trim();
 
       if (!budget || isNaN(budget) || budget < MIN_ORDER_BUDGET) {
         showToast('Minimum order budget is 100 GH₵. Please enter ₵100 or more.', 'error');
@@ -1168,15 +1269,13 @@
         budget,
         fulfillment: state.fulfillment,
         location: locationText,
-        referral,
-        source: channel === 'whatsapp' ? 'WhatsApp + Dashboard' : 'Direct Dashboard',
+        referredBy,
+        source: channel === 'whatsapp' ? 'Web + WhatsApp' : 'Direct Dashboard',
         status: 'Pending'
       };
 
-      // Write to Firebase Realtime Database ('kitchenSoulOrders') with localStorage fallback
       await persistOrderToCloudAndLocal(newOrder);
 
-      // Save order ID to this browser's "My Orders" tracker
       const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
       myIds.unshift(orderId);
       localStorage.setItem(STORAGE_KEY_MY_IDS, JSON.stringify(myIds));
@@ -1193,7 +1292,7 @@
           `*Client Budget:* GHS ₵${budget}`,
           `*Fulfillment:* ${state.fulfillment} (${locationText})`,
           customNotes ? `*Notes:* ${customNotes}` : null,
-          referral ? `*Referred By:* ${referral} 🎉` : null,
+          referredBy ? `*Referred By:* ${referredBy} 🎉` : null,
           ``,
           `Please confirm my order & portion details. Thank you!`
         ].filter(Boolean).join('\n');
@@ -1205,19 +1304,17 @@
         showToast(`Order ${orderId} sent directly to Kitchen Soul's live dashboard!`, 'success');
         openTrackerModal();
       }
-    }
+    };
 
     async function persistOrderToCloudAndLocal(orderObj) {
-      // Update local state & cache immediately
       const localOrders = getLocalCachedOrders();
       localOrders.unshift(orderObj);
       localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(localOrders));
       state.liveOrders = localOrders;
 
-      // Sync to Firebase Realtime Database under kitchenSoulOrders/<orderId>
-      if (ordersRef) {
+      if (firebaseDb) {
         try {
-          await ordersRef.child(orderObj.id).set(orderObj);
+          await set(ref(firebaseDb, `kitchenSoulOrders/${orderObj.id}`), orderObj);
         } catch (err) {
           console.error('Firebase write failed, kept in local cache:', err);
           showToast('Saved locally (will sync when connection resumes).', 'info');
@@ -1251,10 +1348,10 @@
     // -----------------------------------------------------------------------
     // 7. CLIENT ORDER TRACKER MODAL
     // -----------------------------------------------------------------------
-    function openTrackerModal() {
+    window.openTrackerModal = function() {
       renderClientTrackerList();
       document.getElementById('trackerModal').classList.remove('hidden');
-    }
+    };
 
     function renderClientTrackerList() {
       const myIds = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_IDS) || '[]');
@@ -1281,7 +1378,7 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${statusColor}">${order.status}</span>
               </div>
               <p class="text-sm font-bold text-stone-900">${order.mealSummary}</p>
-              <p class="text-xs text-stone-600">Proteins: ${order.proteins.join(', ')}</p>
+              <p class="text-xs text-stone-600">Proteins: ${(order.proteins || []).join(', ')}</p>
               <p class="text-[11px] text-stone-500">${order.fulfillment}: ${order.location}</p>
               <div class="pt-1 flex items-center justify-between">
                 <span class="text-[11px] text-stone-400">${formatTimeAgo(order.createdAt)}</span>
@@ -1298,7 +1395,7 @@
     // -----------------------------------------------------------------------
     // 8. REFERRAL LINK GENERATOR & SHARING
     // -----------------------------------------------------------------------
-    function openReferralModal() {
+    window.openReferralModal = function() {
       const savedName = document.getElementById('clientName').value.trim();
       const refInput = document.getElementById('referrerNameInput');
       if (savedName && !refInput.value) {
@@ -1306,16 +1403,16 @@
       }
       updateReferralLinkPreview();
       document.getElementById('referralModal').classList.remove('hidden');
-    }
+    };
 
-    function updateReferralLinkPreview() {
-      const baseUrl = window.location.href.split('?')[0];
+    window.updateReferralLinkPreview = function() {
+      const baseUrl = window.location.origin + window.location.pathname;
       const name = document.getElementById('referrerNameInput').value.trim();
       const finalUrl = name ? `${baseUrl}?ref=${encodeURIComponent(name)}` : baseUrl;
       document.getElementById('generatedReferralUrl').value = finalUrl;
-    }
+    };
 
-    function copyReferralLink() {
+    window.copyReferralLink = function() {
       const input = document.getElementById('generatedReferralUrl');
       input.select();
       input.setSelectionRange(0, 99999);
@@ -1323,22 +1420,22 @@
         document.execCommand('copy');
         showToast('Referral link copied! Paste & share with your friends.', 'success');
       } catch (err) {
-        showToast('Press Ctrl+C / Cmd+C to copy the link.', 'info');
+        showToast('Select the link box and copy manually.', 'info');
       }
-    }
+    };
 
-    function shareReferralOnWhatsApp() {
+    window.shareReferralOnWhatsApp = function() {
       const link = document.getElementById('generatedReferralUrl').value;
       const name = document.getElementById('referrerNameInput').value.trim();
       const intro = name ? `Hey! ${name} here 🍲.` : `Hey! 🍲`;
       const msg = `${intro} If you're around Gbetsiley Pure Oil and craving authentic Fufu, Omo Tuo, Banku & Tilapia, or homemade Ghanaian stews cooked to match YOUR budget (starting from 100 GH₵), order from *Kitchen Soul*!\n\nTap my link to pick your meal & budget:\n${link}\n\nOr WhatsApp/Call: 0249758678`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
+    };
 
     // -----------------------------------------------------------------------
-    // 9. VENDOR DASHBOARD & AUTHENTICATION
+    // 9. VENDOR DASHBOARD & SILENT PIN AUTHENTICATION
     // -----------------------------------------------------------------------
-    function handleVendorToggle() {
+    window.handleVendorToggle = function() {
       const dashView = document.getElementById('vendorDashboardView');
       if (!dashView.classList.contains('hidden')) {
         switchView('storefront');
@@ -1352,21 +1449,22 @@
         document.getElementById('vendorPinModal').classList.remove('hidden');
         setTimeout(() => document.getElementById('vendorPinInput').focus(), 100);
       }
-    }
+    };
 
-    function verifyVendorPin() {
+    window.verifyVendorPin = function() {
       const entered = document.getElementById('vendorPinInput').value.trim();
-      if (entered === VENDOR_PIN) {
+      if (entered === OWNER_AUTH_CODE) {
         state.isVendorUnlocked = true;
         closeModal('vendorPinModal');
         switchView('dashboard');
         showToast('Welcome back to Kitchen Soul Dashboard!', 'success');
       } else {
-        showToast('Incorrect PIN. Please try again.', 'error');
+        showToast('Invalid PIN. Please try again.', 'error');
+        document.getElementById('vendorPinInput').value = '';
       }
-    }
+    };
 
-    function switchView(target) {
+    window.switchView = function(target) {
       const storeView = document.getElementById('storefrontView');
       const dashView = document.getElementById('vendorDashboardView');
       const navText = document.getElementById('vendorNavText');
@@ -1382,9 +1480,9 @@
         navText.textContent = state.isVendorUnlocked ? 'Dashboard' : 'Kitchen Login';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    };
 
-    function setDashboardFilter(filter) {
+    window.setDashboardFilter = function(filter) {
       state.dashboardFilter = filter;
       document.querySelectorAll('.dash-filter-btn').forEach(btn => {
         if (btn.dataset.filter === filter) {
@@ -1396,24 +1494,22 @@
         }
       });
       renderDashboardOrders();
-    }
+    };
 
-    function renderDashboardOrders() {
+    window.renderDashboardOrders = function() {
       const orders = getAllOrders();
       const search = (document.getElementById('dashboardSearch').value || '').toLowerCase();
 
-      // Update KPIs
       const totalOrders = orders.length;
-      const pendingCount = orders.filter(o => o.status === 'Pending' || o.status === 'Cooking').length;
+      const activeCount = orders.filter(o => ['Pending', 'Cooking', 'Ready for Delivery/Pickup'].includes(o.status)).length;
       const totalRevenue = orders.reduce((acc, o) => acc + (Number(o.budget) || 0), 0);
-      const referralCount = orders.filter(o => o.referral && o.referral.trim() !== '').length;
+      const referralCount = orders.filter(o => (o.referredBy || o.referral || '').trim() !== '').length;
 
       document.getElementById('kpiTotalOrders').textContent = totalOrders;
-      document.getElementById('kpiPendingOrders').textContent = pendingCount;
+      document.getElementById('kpiPendingOrders').textContent = activeCount;
       document.getElementById('kpiTotalRevenue').textContent = `₵${totalRevenue.toLocaleString()}`;
       document.getElementById('kpiReferralOrders').textContent = referralCount;
 
-      // Filter Orders
       const filtered = orders.filter(o => {
         const matchesStatus = state.dashboardFilter === 'ALL' || o.status === state.dashboardFilter;
         const matchesQuery =
@@ -1439,6 +1535,7 @@
       listContainer.innerHTML = filtered.map(order => {
         const badgeClass = getStatusBadgeClasses(order.status);
         const intlClientPhone = formatGhanaPhoneForWa(order.clientPhone || '');
+        const referrerTag = order.referredBy || order.referral || '';
         const statusMsg = encodeURIComponent(
           `Hello ${order.clientName}! Your Kitchen Soul order (${order.id}: ${order.mealSummary} - Budget ₵${order.budget}) is currently *${order.status}*. Thank you for ordering from Kitchen Soul!`
         );
@@ -1451,8 +1548,9 @@
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="font-extrabold text-xs px-2 py-0.5 rounded-md bg-soul-charcoal text-white">${order.id}</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-stone-100 text-stone-600">${order.source || 'Web'}</span>
                     <span class="text-xs text-stone-400 font-medium">${formatTimeAgo(order.createdAt)}</span>
-                    ${order.referral ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🎁 Ref: ${order.referral}</span>` : ''}
+                    ${referrerTag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🎁 Ref: ${referrerTag}</span>` : ''}
                   </div>
                   <h4 class="font-bold text-base text-stone-900 mt-1.5">${order.clientName} • <a href="tel:${order.clientPhone}" class="text-soul-terracotta underline">${order.clientPhone}</a></h4>
                 </div>
@@ -1479,7 +1577,7 @@
                   class="rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold text-stone-800 focus:border-soul-terracotta focus:outline-none">
                   <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
                   <option value="Cooking" ${order.status === 'Cooking' ? 'selected' : ''}>Cooking</option>
-                  <option value="Ready / Out" ${order.status === 'Ready / Out' ? 'selected' : ''}>Ready / Out</option>
+                  <option value="Ready for Delivery/Pickup" ${order.status === 'Ready for Delivery/Pickup' ? 'selected' : ''}>Ready for Delivery/Pickup</option>
                   <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
                 </select>
               </div>
@@ -1487,9 +1585,9 @@
               <div class="flex items-center gap-1.5">
                 <a href="https://wa.me/${intlClientPhone}?text=${statusMsg}" target="_blank" rel="noopener"
                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/30 text-emerald-950 font-bold text-xs transition">
-                  <span>WhatsApp Client</span>
+                  <span>WhatsApp Customer</span>
                 </a>
-                <button onclick="deleteOrder('${order.id}')" title="Remove Order" class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
+                <button onclick="promptDeleteOrder('${order.id}')" title="Remove Order" class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1497,10 +1595,9 @@
           </div>
         `;
       }).join('');
-    }
+    };
 
-    async function updateOrderStatus(orderId, newStatus) {
-      // Update locally immediately
+    window.updateOrderStatus = async function(orderId, newStatus) {
       const idx = state.liveOrders.findIndex(o => o.id === orderId);
       if (idx > -1) {
         state.liveOrders[idx].status = newStatus;
@@ -1508,10 +1605,9 @@
         renderDashboardOrders();
       }
 
-      // Sync status change to Firebase Realtime Database
-      if (ordersRef) {
+      if (firebaseDb) {
         try {
-          await ordersRef.child(orderId).update({ status: newStatus });
+          await update(ref(firebaseDb, `kitchenSoulOrders/${orderId}`), { status: newStatus });
           showToast(`Order ${orderId} synced to "${newStatus}"`, 'success');
         } catch (err) {
           console.error('Firebase status update failed:', err);
@@ -1520,36 +1616,47 @@
       } else {
         showToast(`Order ${orderId} updated to "${newStatus}"`, 'success');
       }
-    }
+    };
 
-    async function deleteOrder(orderId) {
+    window.promptDeleteOrder = function(orderId) {
+      state.pendingDeleteId = orderId;
+      document.getElementById('deleteTargetOrderId').textContent = orderId;
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    };
+
+    window.confirmDeleteOrder = async function() {
+      const orderId = state.pendingDeleteId;
+      if (!orderId) return;
+
       state.liveOrders = state.liveOrders.filter(o => o.id !== orderId);
       localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.liveOrders));
       renderDashboardOrders();
+      closeModal('deleteConfirmModal');
 
-      if (ordersRef) {
+      if (firebaseDb) {
         try {
-          await ordersRef.child(orderId).remove();
+          await remove(ref(firebaseDb, `kitchenSoulOrders/${orderId}`));
         } catch (err) {
           console.error('Firebase remove failed:', err);
         }
       }
+      state.pendingDeleteId = null;
       showToast(`Order ${orderId} removed from queue.`, 'info');
-    }
+    };
 
     // -----------------------------------------------------------------------
     // 10. VENDOR MANUAL WALK-IN / PHONE ORDER MODAL
     // -----------------------------------------------------------------------
-    function openWalkInModal() {
+    window.openWalkInModal = function() {
       document.getElementById('walkInName').value = '';
       document.getElementById('walkInPhone').value = '';
       document.getElementById('walkInMeal').value = '';
       document.getElementById('walkInBudget').value = '100';
       document.getElementById('walkInNotes').value = '';
       document.getElementById('walkInModal').classList.remove('hidden');
-    }
+    };
 
-    async function saveWalkInOrder() {
+    window.saveWalkInOrder = async function() {
       const name = document.getElementById('walkInName').value.trim();
       const phone = document.getElementById('walkInPhone').value.trim();
       const meal = document.getElementById('walkInMeal').value.trim();
@@ -1574,15 +1681,16 @@
         createdAt: new Date().toISOString(),
         clientName: name,
         clientPhone: phone,
-        categoryLabel: 'Walk-In / Phone Order',
+        categoryLabel: 'Walk-in / Phone Order',
         mealSummary: meal,
+        soups: [],
         proteins: ['As Specified'],
         notes,
         budget,
         fulfillment: fulfillment.startsWith('Pickup') ? 'Pickup' : 'Delivery',
         location: notes || fulfillment,
-        referral: '',
-        source: 'Owner Manual Entry',
+        referredBy: '',
+        source: 'Walk-in',
         status: 'Pending'
       };
 
@@ -1590,14 +1698,14 @@
       closeModal('walkInModal');
       renderDashboardOrders();
       showToast(`Logged live order ${orderId} for ${name}!`, 'success');
-    }
+    };
 
     // -----------------------------------------------------------------------
     // 11. HELPERS & UI UTILITIES
     // -----------------------------------------------------------------------
-    function closeModal(modalId) {
+    window.closeModal = function(modalId) {
       document.getElementById(modalId).classList.add('hidden');
-    }
+    };
 
     function getStatusBadgeClasses(status) {
       switch (status) {
@@ -1605,7 +1713,7 @@
           return 'bg-amber-100 text-amber-900 border border-amber-300';
         case 'Cooking':
           return 'bg-orange-100 text-orange-900 border border-orange-300';
-        case 'Ready / Out':
+        case 'Ready for Delivery/Pickup':
           return 'bg-blue-100 text-blue-900 border border-blue-300';
         case 'Completed':
           return 'bg-emerald-100 text-emerald-900 border border-emerald-300';
