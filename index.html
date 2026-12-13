@@ -713,7 +713,7 @@
     let state = {
       category: 'fufu_omotuo',
       selectedBase: 'Fufu',
-      selectedSoup: 'Abunubunu',
+      selectedSoups: ['Abunubunu'],
       selectedStew: 'Palava Sauce',
       selectedSide: 'Plain Boiled Rice',
       selectedBankuCombo: 'Banku with Hot Pepper & Tilapia',
@@ -876,16 +876,19 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wide text-stone-500 mb-2">2. Choose Your Soup</label>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-bold uppercase tracking-wide text-stone-500">2. Choose Your Soup(s) (Select one or more)</label>
+              <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">${state.selectedSoups.length} selected</span>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${data.soups.map(soup => {
-                const active = state.selectedSoup === soup.name;
+                const active = state.selectedSoups.includes(soup.name);
                 return `
-                  <button type="button" onclick="setSoup('${soup.name}')"
+                  <button type="button" onclick="toggleSoup('${soup.name.replace(/'/g, "\\'")}')"
                     class="option-card p-3.5 rounded-2xl border-2 text-left transition ${active ? 'border-amber-500 bg-amber-50/90 shadow-xs' : 'border-stone-200 bg-white hover:border-stone-300'}">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-sm text-stone-900">${soup.name}</span>
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold ${active ? 'bg-amber-500 text-stone-950' : 'border border-stone-300 text-transparent'}">✓</span>
                     </div>
                     <p class="text-[11px] text-stone-500 mt-1">${soup.desc}</p>
                   </button>
@@ -978,8 +981,18 @@
       updateLiveSummary();
     }
 
-    function setSoup(soup) {
-      state.selectedSoup = soup;
+    function toggleSoup(soup) {
+      const idx = state.selectedSoups.indexOf(soup);
+      if (idx > -1) {
+        if (state.selectedSoups.length > 1) {
+          state.selectedSoups.splice(idx, 1);
+        } else {
+          showToast('Please keep at least one soup selected.', 'info');
+          return;
+        }
+      } else {
+        state.selectedSoups.push(soup);
+      }
       renderCategoryOptions();
       updateLiveSummary();
     }
@@ -1062,7 +1075,8 @@
 
     function getCurrentMealDescription() {
       if (state.category === 'fufu_omotuo') {
-        return `${state.selectedBase} with ${state.selectedSoup}`;
+        const soupsJoined = state.selectedSoups.length > 0 ? state.selectedSoups.join(' + ') : 'Light Soup';
+        return `${state.selectedBase} with ${soupsJoined}`;
       } else if (state.category === 'stews') {
         return state.selectedSide === 'Stew Only (No Side)'
           ? `${state.selectedStew} (Stew Only)`
@@ -1131,6 +1145,10 @@
         document.getElementById('deliveryLocation').focus();
         return;
       }
+      if (state.category === 'fufu_omotuo' && (!state.selectedSoups || state.selectedSoups.length === 0)) {
+        showToast('Please select at least one soup for your Fufu / Omo Tuo order.', 'error');
+        return;
+      }
 
       const orderId = 'KS-' + Math.floor(1000 + Math.random() * 9000);
       const mealSummary = getCurrentMealDescription();
@@ -1144,6 +1162,7 @@
         clientPhone,
         categoryLabel: MENU_DATA[state.category].title,
         mealSummary,
+        soups: state.category === 'fufu_omotuo' ? [...state.selectedSoups] : [],
         proteins: [...state.selectedProteins],
         spiceLevel: state.spiceLevel,
         notes: combinedNotes,
