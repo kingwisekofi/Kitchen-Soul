@@ -535,7 +535,10 @@
         <button type="button" onclick="setDashboardFilter('Completed')" data-filter="Completed" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Completed</button>
         <button type="button" onclick="setDashboardFilter('Cancelled')" data-filter="Cancelled" class="dash-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Cancelled</button>
       </div>
-      <input type="text" id="dashboardSearch" oninput="renderDashboardOrders()" placeholder="Search client name, meal, or ID..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-soul-terracotta focus:outline-none sm:w-64" />
+      <div class="relative flex items-center sm:w-72">
+        <input type="search" id="dashboardSearch" name="ks_queue_filter_query" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" oninput="renderDashboardOrders()" placeholder="Search client name, meal, or ID..." class="w-full pl-3.5 pr-8 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-soul-terracotta focus:outline-none" />
+        <button type="button" id="clearDashboardSearchBtn" onclick="clearDashboardSearch()" title="Clear search" class="hidden absolute right-2.5 text-stone-400 hover:text-stone-700 font-bold text-xs px-1">✕</button>
+      </div>
     </div>
 
     <!-- Orders List Container -->
@@ -1903,13 +1906,27 @@
         storeView.classList.add('hidden');
         dashView.classList.remove('hidden');
         navText.textContent = 'Storefront';
-        renderDashboardOrders();
+        const searchEl = document.getElementById('dashboardSearch');
+        if (searchEl) searchEl.value = '';
+        setDashboardFilter('ALL');
       } else {
         dashView.classList.add('hidden');
         storeView.classList.remove('hidden');
         navText.textContent = state.isVendorUnlocked ? 'Dashboard' : 'Kitchen Login';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.clearDashboardSearch = function() {
+      const searchEl = document.getElementById('dashboardSearch');
+      if (searchEl) searchEl.value = '';
+      renderDashboardOrders();
+    };
+
+    window.resetDashboardFilters = function() {
+      const searchEl = document.getElementById('dashboardSearch');
+      if (searchEl) searchEl.value = '';
+      setDashboardFilter('ALL');
     };
 
     window.setDashboardFilter = function(filter) {
@@ -1928,7 +1945,15 @@
 
     window.renderDashboardOrders = function() {
       const orders = getAllOrdersForOwner();
-      const search = (document.getElementById('dashboardSearch').value || '').toLowerCase();
+      const searchInput = document.getElementById('dashboardSearch');
+      const rawSearch = searchInput ? searchInput.value : '';
+      const search = rawSearch.trim().toLowerCase();
+
+      const clearBtn = document.getElementById('clearDashboardSearchBtn');
+      if (clearBtn) {
+        if (rawSearch.length > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
 
       const validOrders = orders.filter(o => o.status !== 'Cancelled');
       const totalOrders = validOrders.length;
@@ -1941,9 +1966,25 @@
       document.getElementById('kpiTotalRevenue').textContent = `₵${totalRevenue.toLocaleString()}`;
       document.getElementById('kpiReferralOrders').textContent = referralCount;
 
+      // Update live counts on filter tabs so the owner always knows where orders are
+      const filterLabels = {
+        'ALL': `All (${orders.length})`,
+        'Pending': `Pending (${orders.filter(o => o.status === 'Pending').length})`,
+        'Cooking': `Cooking (${orders.filter(o => o.status === 'Cooking').length})`,
+        'Ready for Delivery/Pickup': `Ready (${orders.filter(o => o.status === 'Ready for Delivery/Pickup').length})`,
+        'Completed': `Completed (${orders.filter(o => o.status === 'Completed').length})`,
+        'Cancelled': `Cancelled (${orders.filter(o => o.status === 'Cancelled').length})`
+      };
+      document.querySelectorAll('.dash-filter-btn').forEach(btn => {
+        if (filterLabels[btn.dataset.filter]) {
+          btn.textContent = filterLabels[btn.dataset.filter];
+        }
+      });
+
       const filtered = orders.filter(o => {
         const matchesStatus = state.dashboardFilter === 'ALL' || o.status === state.dashboardFilter;
         const matchesQuery =
+          !search ||
           (o.clientName || '').toLowerCase().includes(search) ||
           (o.mealSummary || '').toLowerCase().includes(search) ||
           (o.id || '').toLowerCase().includes(search) ||
@@ -1953,11 +1994,13 @@
 
       const listContainer = document.getElementById('dashboardOrdersList');
       if (filtered.length === 0) {
+        const isFiltered = state.dashboardFilter !== 'ALL' || search.length > 0;
         listContainer.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-stone-200 space-y-2">
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-stone-200 space-y-3">
             <div class="text-4xl">📋</div>
-            <p class="font-bold text-stone-800">No orders in this view yet</p>
-            <p class="text-xs text-stone-500">New orders submitted by customers or logged manually will appear here automatically in real time.</p>
+            <p class="font-bold text-stone-800">${isFiltered ? 'No orders match your current filter or search' : 'No orders in this view yet'}</p>
+            <p class="text-xs text-stone-500">${isFiltered ? `Showing filter "${escapeHtml(state.dashboardFilter)}"${search ? ` with search "${escapeHtml(rawSearch.trim())}"` : ''}.` : 'New orders submitted by customers or logged manually will appear here automatically in real time.'}</p>
+            ${isFiltered ? `<button type="button" onclick="resetDashboardFilters()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-soul-charcoal hover:bg-stone-800 text-white text-xs font-bold transition">Show All Orders (${orders.length})</button>` : ''}
           </div>
         `;
         return;
